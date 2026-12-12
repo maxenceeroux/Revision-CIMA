@@ -115,7 +115,7 @@ function ForgotPassword({ initialEmail }: { initialEmail: string }) {
           <Field label="Email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="prenom.nom@ecole.fr" />
           {sent && (
             <p role="status" className="rounded-xl bg-ok-soft px-3 py-2 text-sm text-ok">
-              Si un compte existe avec cette adresse, un email vient d’être envoyé. Ouvre le lien sur cet appareil (pense aux spams).
+              Si un compte existe avec cette adresse, un email vient d’être envoyé. Il arrive presque toujours dans les <strong>courriers indésirables / spams</strong> : regarde là-bas. Ouvre le lien dans ce même navigateur.
             </p>
           )}
           <ErrorBox error={error} />
