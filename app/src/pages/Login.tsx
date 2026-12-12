@@ -15,31 +15,21 @@ const PERKS: { icon: IconName; title: string; text: string }[] = [
 ]
 
 /** Carte de démo qui se retourne en boucle (statique si « réduire les animations »). */
-function FlipPreview() {
+function TeaserVideo() {
+  const base = import.meta.env.BASE_URL
   return (
-    <div className="mx-auto w-full max-w-[18rem] [perspective:1200px]" aria-hidden="true">
-      <motion.div
-        className="relative h-44 [transform-style:preserve-3d]"
-        initial={{ rotateY: 0 }}
-        animate={{ rotateY: [0, 0, 180, 180, 360] }}
-        transition={{ duration: 7, times: [0, 0.35, 0.5, 0.85, 1], ease: 'easeInOut', repeat: Infinity }}
-      >
-        <div className="backface-hidden absolute inset-0 flex flex-col rounded-3xl border border-line bg-surface p-5 shadow-card">
-          <span className="w-fit rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">P2 · Section A</span>
-          <p className="mt-3 text-[15px] font-semibold leading-snug">Target cost = target selling price − … ?</p>
-          <div className="mt-auto flex gap-2 text-xs text-muted">
-            <span className="rounded-lg border border-line px-2 py-1">Toucher pour répondre</span>
-          </div>
-        </div>
-        <div className="backface-hidden absolute inset-0 flex flex-col rounded-3xl border border-ok/30 bg-ok-soft p-5 shadow-card [transform:rotateY(180deg)]">
-          <span className="flex items-center gap-1.5 text-sm font-semibold text-ok">
-            <Icon name="check" size={18} /> Bonne réponse
-          </span>
-          <p className="mt-3 text-[15px] font-semibold leading-snug text-fg">Target profit margin</p>
-          <p className="mt-auto text-xs text-muted">+10 XP · revue dans 4 jours</p>
-        </div>
-      </motion.div>
-    </div>
+    <figure className="mx-auto w-full max-w-[300px]">
+      <video
+        className="aspect-[9/16] w-full rounded-3xl border border-line bg-black shadow-card"
+        src={`${base}teaser.mp4`}
+        poster={`${base}teaser-poster.jpg`}
+        controls
+        playsInline
+        preload="none"
+        aria-label="Vidéo de présentation de l'app (1 minute)"
+      />
+      <figcaption className="mt-2 text-center text-xs text-muted">L'app en 1 minute</figcaption>
+    </figure>
   )
 }
 
@@ -282,7 +272,7 @@ export default function Login() {
           <p className="mt-4 max-w-md text-lg text-muted">Des cartes à retourner, des fiches claires et des examens blancs pour décrocher le P2, à ton rythme.</p>
 
           <div className="mt-8">
-            <FlipPreview />
+            <TeaserVideo />
           </div>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
