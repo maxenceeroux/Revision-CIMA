@@ -80,7 +80,7 @@
           "title": "Facts that tell a story",
           "title_fr": "Des faits qui racontent",
           "body_md": "A good fact sheet is not a copy. It links facts to likely questions.\n\n- Revenue up but margin down: cost control issue (P2, F2).\n- A new plant being planned: investment appraisal (E2, P2).\n- A director with a personal link to a supplier: ethics flag.\n\nWrite the **so what** next to each fact.",
-          "body_fr_md": "Une bonne fiche n'est pas une copie : elle relie les faits aux questions probables. CA en hausse mais marge en baisse : maîtrise des coûts (P2, F2). Projet d'usine : appréciation d'investissement (E2, P2). Un dirigeant lié à un fournisseur : alerte éthique. Notez le **so what** à côté de chaque fait."
+          "body_fr_md": "Une bonne fiche n'est pas une copie : elle relie les faits aux questions probables. CA en hausse mais marge en baisse : maîtrise des coûts (P2, F2). Projet d'usine : évaluation d'investissement (E2, P2). Un dirigeant lié à un fournisseur : alerte éthique. Notez la **conséquence** (so what) à côté de chaque fait."
         },
         {
           "type": "check",
@@ -108,7 +108,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors (Motors) and battery packs (Batteries). Your colleague has drafted a fact sheet.\n\nVersion 1: eight pages copied from the pre-seen with highlights.\nVersion 2: one page, with ratios, risks, people, and three predicted unseen events (e.g. a supplier dispute, a cost overrun, a bid request).\n\nWhich helps most on exam day?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Un collègue a préparé une fiche.\n\nVersion 1 : huit pages copiées du pre-seen avec surlignage.\nVersion 2 : une page, avec ratios, risques, personnes et trois événements inédits prévus (litige fournisseur, dépassement de coût, appel d'offres).\n\nLaquelle aide le plus le jour J ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Un collègue a préparé une fiche.\n\nVersion 1 : huit pages copiées du pre-seen avec surlignage.\nVersion 2 : une page, avec ratios, risques, personnes et trois événements inédits prévus (litige fournisseur, dépassement de coût, appel d'offres).\n\nLaquelle aide le plus le jour J ?",
           "qtype": "mcq",
           "question": "Which fact sheet is better?",
           "question_fr": "Quelle fiche est meilleure ?",
@@ -133,7 +133,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors (Motors) and battery packs (Batteries). In your notes you listed: 'Operations Director Priya Nair owns the Dunmore plant. Plant utilisation 68%.'\n\nHow should you extend this line to make it exam-useful?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Dans vos notes : « La directrice des opérations Priya Nair dirige l'usine de Dunmore. Taux d'utilisation 68 %. »\n\nComment compléter cette ligne pour qu'elle serve à l'examen ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Dans vos notes : « La directrice des opérations Priya Nair dirige l'usine de Dunmore. Taux d'utilisation 68 %. »\n\nComment compléter cette ligne pour qu'elle serve à l'examen ?",
           "qtype": "mcq",
           "question": "Best extension?",
           "question_fr": "Meilleure extension ?",
@@ -147,7 +147,7 @@
             "Ajouter une définition de la capacité",
             "Rien",
             "Ajouter la date de naissance de Priya",
-            "Ajouter tendance, cause et tâches probables : « en baisse depuis 75 % ; coûts fixes mal absorbés ; tâche possible coût, make-or-buy ou capacité »"
+            "Ajouter tendance, cause et tâches probables : « en baisse depuis 75 % ; coûts fixes mal absorbés ; tâche possible coût, fabriquer ou acheter ou capacité »"
           ],
           "answer": [
             3
@@ -166,7 +166,7 @@
           "bullets_fr": [
             "Quatre couches : survol, lecture, annotation, synthèse.",
             "Fiche d'une page : modèle, produits, marchés, ratios, stratégie, risques, personnes.",
-            "Ajoutez un « so what » à chaque fait.",
+            "Ajoutez la conséquence (« so what ») à chaque fait.",
             "Ne recopiez pas le pre-seen : il est à l'écran de toute façon."
           ],
           "trap_fr": "Relire sans annoter, puis figer sur un terme inconnu."
@@ -370,7 +370,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors (Motors) and battery packs (Batteries). The FD, Marcus Hale, asks: 'Why are we worried about performance if revenue grew 12%?'\n\nWhich reply would score most?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Le DF, Marcus Hale, demande : « Pourquoi s'inquiéter de la performance alors que le CA a progressé de 12 % ? »\n\nQuelle réponse rapporterait le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Le DF, Marcus Hale, demande : « Pourquoi s'inquiéter de la performance alors que le CA a progressé de 12 % ? »\n\nQuelle réponse rapporterait le plus ?",
           "qtype": "mcq",
           "question": "Which reply scores best?",
           "question_fr": "Quelle réponse est la meilleure ?",
@@ -382,7 +382,7 @@
           ],
           "options_fr": [
             "« La croissance est une bonne nouvelle, aucune inquiétude. »",
-            "« Croissance n'est pas profit. La marge est passée de 11,0 % à 9,0 % et le ROCE de 13,75 % à 10,5 % : chaque livre investie rapporte moins. Je recommande une revue des coûts avant tout capex. »",
+            "« Croissance n'est pas profit. La marge est passée de 11,0 % à 9,0 % et le ROCE de 13,75 % à 10,5 % : chaque livre investie rapporte moins. Je recommande une revue des coûts avant toute nouvelle dépense d'investissement. »",
             "« Le ROCE est le résultat d'exploitation sur les capitaux engagés. »",
             "« La performance se mesure de plusieurs façons. »"
           ],
@@ -461,7 +461,7 @@
             {
               "qtype": "mcq",
               "question": "Margin falls while revenue grows. Which is the best insight?",
-              "question_fr": "La marge baisse alors que le CA croît. Quel est le meilleur insight ?",
+              "question_fr": "La marge baisse alors que le CA croît. Quelle est la meilleure analyse (insight) ?",
               "options": [
                 "Costs are growing faster than sales",
                 "Prices must have risen",
@@ -533,7 +533,7 @@
             "F2 only"
           ],
           "options_fr": [
-            "E2/P2 (appréciation de projet) et F2 (financement)",
+            "E2/P2 (évaluation de projet) et F2 (financement)",
             "Aucune",
             "P2 seul pour le coût",
             "F2 seul"
@@ -542,7 +542,7 @@
             0
           ],
           "explanation_en": "Project appraisal plus funding choice.",
-          "explanation_fr": "Appréciation de projet plus choix de financement."
+          "explanation_fr": "Évaluation de projet plus choix de financement."
         },
         {
           "type": "concept",
@@ -573,7 +573,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors (Motors) and battery packs (Batteries). The pre-seen says: 'Priya Nair's brother owns Northway Castings, KD's main casing supplier. Northway's price is 8% above the market quote received last year.'\n\nWhich note on your fact sheet is best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Le pre-seen dit : « Le frère de Priya Nair possède Northway Castings, principal fournisseur de boîtiers de KD. Le prix de Northway est 8 % au-dessus du devis de marché de l'an dernier. »\n\nQuelle note de fiche est la meilleure ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Le pre-seen dit : « Le frère de Priya Nair possède Northway Castings, principal fournisseur de boîtiers de KD. Le prix de Northway est 8 % au-dessus du devis de marché de l'an dernier. »\n\nQuelle note de fiche est la meilleure ?",
           "qtype": "mcq",
           "question": "Best fact-sheet note?",
           "question_fr": "Meilleure note de fiche ?",
@@ -585,7 +585,7 @@
           ],
           "options_fr": [
             "« Les boîtiers sont importants »",
-            "« Conflit d'intérêts + surcoût de 8 % : alerte éthique (objectivité) ; tâche possible make-or-buy / achats ; devis indépendant nécessaire »",
+            "« Conflit d'intérêts + surcoût de 8 % : alerte éthique (objectivité) ; tâche possible fabriquer ou acheter / achats ; devis indépendant nécessaire »",
             "« Northway est un fournisseur »",
             "« Priya a un frère »"
           ],
@@ -598,7 +598,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors (Motors) and battery packs (Batteries). Your list of predicted unseen events for Kestrel includes: (1) a key customer demands a 5% price cut; (2) a project overspends; (3) the board asks about sustainability reporting.\n\nHow should you use this list?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Votre liste d'événements inédits prévus pour Kestrel : (1) un client clé exige 5 % de baisse de prix ; (2) un projet dépasse son budget ; (3) le conseil interroge sur le reporting de durabilité.\n\nComment utiliser cette liste ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs (Motors) et de batteries (Batteries) de vélos électriques. Votre liste d'événements inédits prévus pour Kestrel : (1) un client clé exige 5 % de baisse de prix ; (2) un projet dépasse son budget ; (3) le conseil interroge sur le reporting de durabilité.\n\nComment utiliser cette liste ?",
           "qtype": "mcq",
           "question": "Best use of the list?",
           "question_fr": "Meilleur usage de la liste ?",

@@ -134,7 +134,7 @@
               "formula": "(520,000+64,000+12,000-88,000) x 0.2+6,000",
               "value": 107600,
               "unit": "$",
-              "explain_fr": "Plus la sous-provision N-1. Dr Tax expense 107,600 / Cr Tax payable 107,600.",
+              "explain_fr": "Plus la sous-provision N-1. Dr Charge d'impôt 107 600 / Cr Dette d'impôt exigible 107 600.",
               "blank": false,
               "tolerance": 0
             }
@@ -346,7 +346,7 @@
           "title": "Liabilities and the DTA",
           "title_fr": "Passifs et actif d'IDF",
           "body_md": "**Tax base of a liability = CA - amounts deductible in future.**\n\nA provision of $40,000 deductible only when paid: TB = nil. Deductible difference $40,000, **DTA = $40,000 x rate**, recognised only if future taxable profit is probable.\n\nNo discounting. Use the rate enacted (or substantively enacted) at the reporting date.",
-          "body_fr_md": "Base fiscale d'un passif = VC - montants déductibles à l'avenir. Provision de 40 000 $ déductible au paiement : BF nulle ; différence déductible 40 000 ; AID = 40 000 x taux, si bénéfice futur probable. Pas d'actualisation ; taux adopté à la clôture.",
+          "body_fr_md": "Base fiscale d'un passif = VC - montants déductibles à l'avenir. Provision de 40 000 $ déductible au paiement : BF nulle ; différence déductible 40 000 ; actif d'IDF = 40 000 x taux, si bénéfice futur probable. Pas d'actualisation ; taux adopté à la clôture.",
           "key_terms": [
             {
               "en": "Deductible difference",
@@ -410,7 +410,7 @@
               "formula": "(250,000-180,000) x 0.25-12,000",
               "value": 5500,
               "unit": "$",
-              "explain_fr": "On comptabilise la VARIATION : Dr Tax expense / Cr DTL 5,500.",
+              "explain_fr": "On comptabilise la VARIATION : Dr Charge d'impôt / Cr Passif d'IDF 5 500.",
               "blank": false,
               "tolerance": 0
             }
@@ -638,8 +638,8 @@
           "type": "worked",
           "title": "Building the full charge",
           "title_fr": "Construire la charge complète",
-          "context_md": "Nuvo Co: current tax $85,000. Opening DTL $40,000. At year end the plant temporary difference is $220,000 and land has been revalued by $80,000. Rate 25%.",
-          "context_fr_md": "Nuvo Co : impôt exigible 85 000 $. IDF passif initial 40 000 $. En fin d'année, différence temporelle sur la machine 220 000 $ et terrain réévalué de 80 000 $. Taux 25 %.",
+          "context_md": "Nuvo Co: current tax $85,000. Opening DTL $40,000 (all on plant). At year end the plant temporary difference is $220,000 and land has been revalued by $80,000. Rate 25%.",
+          "context_fr_md": "Nuvo Co : impôt exigible 85 000 $. IDF passif initial 40 000 $ (entièrement sur la machine). En fin d'année, différence temporelle sur la machine 220 000 $ et terrain réévalué de 80 000 $. Taux 25 %.",
           "rows": [
             {
               "label": "DTL on plant",
@@ -677,7 +677,7 @@
               "formula": "220,000 x 0.25-40,000",
               "value": 15000,
               "unit": "$",
-              "explain_fr": "Variation sur la machine seulement : 55,000 - 40,000.",
+              "explain_fr": "Variation sur la machine seulement : 55 000 - 40 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -687,7 +687,7 @@
               "formula": "85,000+220,000 x 0.25-40,000",
               "value": 100000,
               "unit": "$",
-              "explain_fr": "Exigible + IDF en résultat. Dr Tax expense 100,000 / Cr Tax payable 85,000 / Cr DTL 15,000.",
+              "explain_fr": "Exigible + IDF en résultat. Dr Charge d'impôt 100 000 / Cr Dette d'impôt exigible 85 000 / Cr Passif d'IDF 15 000.",
               "blank": false,
               "tolerance": 0
             }
@@ -697,8 +697,8 @@
           "type": "worked",
           "title": "Your turn: same structure",
           "title_fr": "À vous : même structure",
-          "context_md": "Orla Co: current tax $60,000. Opening DTL $30,000. Plant temporary difference at year end $160,000; land revalued up by $50,000. Rate 20%.",
-          "context_fr_md": "Orla Co : impôt exigible 60 000 $. IDF initial 30 000 $. Différence sur machine 160 000 $ ; terrain réévalué de 50 000 $. Taux 20 %.",
+          "context_md": "Orla Co: current tax $60,000. Opening DTL $30,000 (all on plant). Plant temporary difference at year end $160,000; land revalued up by $50,000. Rate 20%.",
+          "context_fr_md": "Orla Co : impôt exigible 60 000 $. IDF initial 30 000 $ (entièrement sur la machine). Différence sur machine 160 000 $ ; terrain réévalué de 50 000 $. Taux 20 %.",
           "rows": [
             {
               "label": "DTL on plant",

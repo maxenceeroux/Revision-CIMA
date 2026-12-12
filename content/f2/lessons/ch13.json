@@ -114,7 +114,7 @@
               "formula": "0.3 x 140,000",
               "value": 42000,
               "unit": "$",
-              "explain_fr": "Dr Investment 42,000 / Cr Share of profit of associate 42,000.",
+              "explain_fr": "Dr Participation 42 000 / Cr Quote-part du résultat de l'associée 42 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -124,7 +124,7 @@
               "formula": "0.3 x 50,000",
               "value": 15000,
               "unit": "$",
-              "explain_fr": "Dr Cash 15,000 / Cr Investment 15,000.",
+              "explain_fr": "Dr Banque 15 000 / Cr Participation 15 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -405,7 +405,7 @@
               "formula": "0.25 x 160,000-0.25 x 16,000",
               "value": 36000,
               "unit": "$",
-              "explain_fr": "Dr Share of profit 4,000 / Cr Group inventory 4,000.",
+              "explain_fr": "Dr Quote-part du résultat 4 000 / Cr Stocks du groupe 4 000.",
               "blank": false,
               "tolerance": 0
             }
@@ -444,7 +444,7 @@
               "formula": "400,000+0.35 x 240,000 x 9/12-(90,000-60,000) x 0.35",
               "value": 452500,
               "unit": "$",
-              "explain_fr": "Dr Cost of sales / Cr Investment : le PUP réduit la participation.",
+              "explain_fr": "Dr Coût des ventes / Cr Participation : le PUP réduit la participation.",
               "blank": true,
               "tolerance": 0
             }

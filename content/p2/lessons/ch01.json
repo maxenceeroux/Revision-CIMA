@@ -40,7 +40,7 @@
           "title": "Activities cause costs",
           "title_fr": "Les activités causent les coûts",
           "body_md": "Traditional absorption spreads overheads on **volume** (hours or units). ABC works in 3 steps:\n1. Group overheads into **activity cost pools** (set-ups, inspections, orders).\n2. Find the **cost driver** of each pool: the thing that makes the cost rise.\n3. Charge products for the driver units they actually consume.\n\nResult: complex, low-volume products carry more cost; simple, high-volume ones carry less.",
-          "body_fr_md": "L'absorption traditionnelle répartit les frais selon le **volume**. L'ABC procède en 3 étapes : (1) regrouper les frais en pools d'activités, (2) trouver l'inducteur de chaque pool (ce qui fait monter le coût), (3) facturer aux produits les unités d'inducteur réellement consommées. Les produits complexes à faible volume coûtent plus cher, les produits simples à gros volume moins cher.",
+          "body_fr_md": "L'absorption traditionnelle répartit les frais selon le **volume**. L'ABC procède en 3 étapes : (1) regrouper les frais en pools d'activités, (2) trouver l'inducteur de chaque pool (ce qui fait monter le coût), (3) imputer aux produits les unités d'inducteur réellement consommées. Les produits complexes à faible volume coûtent plus cher, les produits simples à gros volume moins cher.",
           "key_terms": [
             {
               "en": "Cost driver",

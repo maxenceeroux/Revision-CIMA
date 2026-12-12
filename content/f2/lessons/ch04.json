@@ -207,7 +207,7 @@
               "tolerance": 0,
               "unit": "shares",
               "explanation_en": "1,000,000 + 500,000 x 6/12 = 1,250,000.",
-              "explanation_fr": "1 000 000 + 500 000 x 6/12."
+              "explanation_fr": "1 000 000 + 500 000 x 6/12 = 1 250 000."
             },
             {
               "qtype": "numeric",
@@ -490,7 +490,7 @@
               "tolerance": 0,
               "unit": "shares",
               "explanation_en": "2,000,000 x 5/4 = 2,500,000.",
-              "explanation_fr": "2 000 000 x 5/4."
+              "explanation_fr": "2 000 000 x 5/4 = 2 500 000."
             },
             {
               "qtype": "numeric",
@@ -787,7 +787,7 @@
     {
       "id": "f2-ch04-l4",
       "title": "Diluted EPS: options and warrants",
-      "title_fr": "BPA dilué : options et bons",
+      "title_fr": "BPA dilué : options et bons de souscription",
       "objective_fr": "Calculer les actions gratuites implicites des options.",
       "minutes": 5,
       "steps": [
@@ -817,7 +817,7 @@
         {
           "type": "concept",
           "title": "Options and warrants",
-          "title_fr": "Options et bons",
+          "title_fr": "Options et bons de souscription",
           "body_md": "Options are exercised at a price below fair value (FV). The cash paid buys shares at FV, so only the **free element** is dilutive:\n\n**Free shares = options x (FV - exercise price) / FV**\n\nAdd only these to the denominator; **earnings do not change**. Use the **average** FV for the period.",
           "body_fr_md": "Les options sont exercées sous la juste valeur (FV). Le cash versé achète des actions à la FV : seul l'élément gratuit dilue. Actions gratuites = options x (FV - prix d'exercice) / FV. Dénominateur seulement ; le résultat ne change pas. On utilise la FV moyenne de la période.",
           "key_terms": [

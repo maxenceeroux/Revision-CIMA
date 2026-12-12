@@ -20,12 +20,12 @@
     "explanation_en": "% change in quantity = 1,000 / 5,000 = 20%. % change in price = 2 / 8 = 25%. PED = 20% / 25% = 0.80. Below 1, so demand is inelastic.",
     "explanation_fr": "Variation de la quantité = 20 %, variation du prix = 25 %. PED = 20/25 = 0,80 < 1 : demande inélastique.",
     "trap": "1,25 = prix / quantité inversés (on divise la variation du prix par celle de la quantité).",
-    "question_fr": "Kestrel Ltd a augmenté le prix de sa lampe de bureau de $8.00 à $10.00. Les ventes mensuelles sont passées de 5,000 à 4,000 unités.\nQuelle est l'élasticité-prix de la demande (price elasticity of demand), en ignorant le signe, et comment qualifie-t-on la demande ?",
+    "question_fr": "Kestrel Ltd a augmenté le prix de sa lampe de bureau de 8,00 $ à 10,00 $. Les ventes mensuelles sont passées de 5 000 à 4 000 unités.\nQuelle est l'élasticité-prix de la demande (price elasticity of demand), en ignorant le signe, et comment qualifie-t-on la demande ?",
     "options_fr": [
-      "0.80 – élastique",
-      "1.25 – élastique",
-      "0.80 – inélastique",
-      "1.25 – inélastique"
+      "0,80 – élastique",
+      "1,25 – élastique",
+      "0,80 – inélastique",
+      "1,25 – inélastique"
     ]
   },
   {
@@ -132,7 +132,7 @@
     "explanation_en": "b = 2 / 100 = 0.02. a = 50 + 0.02 × 2,000 = 90, so P = 90 – 0.02Q. MR = 90 – 0.04Q. Set MR = MC: 90 – 0.04Q = 30, Q = 1,500. P = 90 – 0.02 × 1,500 = $60.",
     "explanation_fr": "b = 2/100 = 0,02 ; a = 50 + 0,02 × 2 000 = 90. RM = 90 – 0,04Q = 30 → Q = 1 500 ; P = 90 – 30 = 60 $.",
     "trap": "Oublier le facteur 2 dans RM (RM = a – bQ) donne Q = 3 000 et P = 30 $, soit le coût variable : aucune marge.",
-    "question_fr": "Heron Co vend 2,000 unités par mois au prix de $50. Une étude montre que chaque hausse de prix de $2 réduit la demande de 100 unités (et chaque baisse de $2 l'augmente de 100 unités). Le coût variable est de $30 par unité.\nQuel est le prix de vente unitaire qui maximise le profit ($) ?"
+    "question_fr": "Heron Co vend 2 000 unités par mois au prix de 50 $. Une étude montre que chaque hausse de prix de 2 $ réduit la demande de 100 unités (et chaque baisse de 2 $ l'augmente de 100 unités). Le coût variable est de 30 $ par unité.\nQuel est le prix de vente unitaire qui maximise le profit ($) ?"
   },
   {
     "id": "p2-ch07-006",
@@ -155,12 +155,12 @@
     "explanation_en": "b = 1 / 800 = 0.00125, a = 40,000 / 800 = $50. MR = 50 – 0.0025Q = 18, so Q = 12,800 units (price $34).",
     "explanation_fr": "b = 1/800 = 0,00125 ; a = 40 000/800 = 50 $. RM = 50 – 0,0025Q = 18 → Q = 12 800 unités (prix 34 $).",
     "trap": "25 600 = on a posé P = CM au lieu de RM = CM (oubli du 2b). 20 000 = quantité qui maximise le CA (RM = 0), pas le profit.",
-    "question_fr": "La demande maximale du produit Z est de 40,000 unités par an (à un prix nul). La demande baisse de 800 unités pour chaque hausse de prix de $1. Le coût marginal (marginal cost) est constant à $18 par unité.\nQuelle est la quantité qui maximise le profit ?",
+    "question_fr": "La demande maximale du produit Z est de 40 000 unités par an (à un prix nul). La demande baisse de 800 unités pour chaque hausse de prix de 1 $. Le coût marginal (marginal cost) est constant à 18 $ par unité.\nQuelle est la quantité qui maximise le profit ?",
     "options_fr": [
-      "12,800 unités",
-      "25,600 unités",
-      "6,400 unités",
-      "20,000 unités"
+      "12 800 unités",
+      "25 600 unités",
+      "6 400 unités",
+      "20 000 unités"
     ]
   },
   {
@@ -180,7 +180,7 @@
     "explanation_en": "MR = 150 – 0.02Q. MR = MC: 150 – 0.02Q = 40, Q = 5,500. P = 150 – 55 = $95. Contribution = (95 – 40) × 5,500 = $302,500. Profit = 302,500 – 180,000 = $122,500.",
     "explanation_fr": "RM = 150 – 0,02Q = 40 → Q = 5 500 ; P = 95 $. Marge = 55 × 5 500 = 302 500 $ ; profit = 302 500 – 180 000 = 122 500 $.",
     "trap": "S'arrêter à la marge sur coûts variables (302 500 $) sans déduire les coûts fixes.",
-    "question_fr": "Plover Ltd fait face à la fonction de demande P = 150 – 0.01Q, où P est le prix en $ et Q le nombre d'unités annuelles. Le coût variable est de $40 par unité et les coûts fixes annuels de $180,000.\nQuel est le profit annuel maximal ($) ?"
+    "question_fr": "Plover Ltd fait face à la fonction de demande P = 150 – 0,01Q, où P est le prix en $ et Q le nombre d'unités annuelles. Le coût variable est de 40 $ par unité et les coûts fixes annuels de 180 000 $.\nQuel est le profit annuel maximal ($) ?"
   },
   {
     "id": "p2-ch07-008",
@@ -203,12 +203,12 @@
     "explanation_en": "For P = a – bQ, MR = a – 2bQ. Here a = 200 and b = 0.04, so MR = 200 – 0.08Q.",
     "explanation_fr": "Si P = a – bQ, alors RM = a – 2bQ : même ordonnée à l'origine, pente doublée → RM = 200 – 0,08Q.",
     "trap": "Diviser la pente par 2 au lieu de la multiplier (0,02).",
-    "question_fr": "La fonction de demande d'un produit est P = 200 – 0.04Q.\nQuelle est la fonction de recette marginale (marginal revenue) ?",
+    "question_fr": "La fonction de demande d'un produit est P = 200 – 0,04Q.\nQuelle est la fonction de recette marginale (marginal revenue) ?",
     "options_fr": [
-      "MR = 400 – 0.08Q",
-      "MR = 200 – 0.02Q",
-      "MR = 200 – 0.08Q",
-      "MR = 100 – 0.04Q"
+      "RM = 400 – 0,08Q",
+      "RM = 200 – 0,02Q",
+      "RM = 200 – 0,08Q",
+      "RM = 100 – 0,04Q"
     ]
   },
   {
@@ -286,7 +286,7 @@
     "explanation_en": "Full cost = 24 + 16 = $40. Price = 40 × 1.25 = $50.",
     "explanation_fr": "Coût complet = 24 + 16 = 40 $. Prix = 40 × 1,25 = 50 $.",
     "trap": "Appliquer la marge au seul coût variable (24 × 1,25 = 30 $).",
-    "question_fr": "Un produit a un coût variable de $24 par unité et absorbe $16 de frais généraux fixes par unité. L'entreprise fixe ses prix au coût complet majoré (full cost-plus) d'une marge (mark-up) de 25%.\nQuel est le prix de vente unitaire ($) ?"
+    "question_fr": "Un produit a un coût variable de 24 $ par unité et absorbe 16 $ de frais généraux fixes par unité. L'entreprise fixe ses prix au coût complet majoré (full cost-plus) d'une marge (mark-up) de 25 %.\nQuel est le prix de vente unitaire ($) ?"
   },
   {
     "id": "p2-ch07-012",
@@ -309,12 +309,12 @@
     "explanation_en": "Marginal (variable) cost = 14 + 30 + 6 = $50. Price = 50 × 1.6 = $80. Fixed overhead is excluded from the cost base.",
     "explanation_fr": "Coût marginal = 14 + 30 + 6 = 50 $. Prix = 50 × 1,6 = 80 $. Les frais fixes absorbés sont exclus.",
     "trap": "112 $ = marge appliquée au coût complet (70 $). 70,40 $ = oubli des frais variables.",
-    "question_fr": "Données de coût unitaire d'un banc de jardin :\n\n| Élément | $ |\n|---|---|\n| Matières directes | 14 |\n| Main-d'œuvre directe (2 h à $15) | 30 |\n| Frais généraux variables | 6 |\n| Frais généraux fixes absorbés | 20 |\n\nL'entreprise fixe ses prix au coût marginal majoré (marginal cost-plus) de 60%. Quel est le prix de vente ?",
+    "question_fr": "Données de coût unitaire d'un banc de jardin :\n\n| Élément | $ |\n|---|---|\n| Matières directes | 14 |\n| Main-d'œuvre directe (2 h à 15 $) | 30 |\n| Frais généraux variables | 6 |\n| Frais généraux fixes absorbés | 20 |\n\nL'entreprise fixe ses prix au coût marginal majoré (marginal cost-plus) de 60 %. Quel est le prix de vente ?",
     "options_fr": [
-      "$50.00",
-      "$70.40",
-      "$112.00",
-      "$80.00"
+      "50,00 $",
+      "70,40 $",
+      "112,00 $",
+      "80,00 $"
     ]
   },
   {
@@ -338,12 +338,12 @@
     "explanation_en": "A 20% margin means cost = 80% of price. Price = 72 / 0.80 = $90 (profit $18 = 20% of $90).",
     "explanation_fr": "Marge de 20 % sur le prix : coût = 80 % du prix. Prix = 72 / 0,8 = 90 $.",
     "trap": "86,40 $ = majoration (mark-up) de 20 % sur le coût, pas une marge sur le prix.",
-    "question_fr": "Un composant a un coût complet (full cost) de $72. L'entreprise souhaite une MARGE (margin) de 20% sur le prix de vente.\nQuel prix doit-elle pratiquer ?",
+    "question_fr": "Un composant a un coût complet (full cost) de 72 $. L'entreprise souhaite une MARGE (margin) de 20 % sur le prix de vente.\nQuel prix doit-elle pratiquer ?",
     "options_fr": [
-      "$86.40",
-      "$90.00",
-      "$96.00",
-      "$57.60"
+      "86,40 $",
+      "90,00 $",
+      "96,00 $",
+      "57,60 $"
     ]
   },
   {
@@ -458,7 +458,7 @@
     "explanation_en": "The same service is sold at different prices according to when it is used (off-peak), which is time-based discrimination. It helps fill capacity when fixed costs are high.",
     "explanation_fr": "Même service vendu à des prix différents selon le moment (heures creuses) : discrimination temporelle, utile quand les coûts fixes sont élevés.",
     "trap": "'Type de client' : le tarif ne dépend pas de qui est le client (étudiant, senior) mais du créneau.",
-    "question_fr": "Un centre d'escalade facture 40% de moins les séances réservées entre 10:00 et 15:00 en semaine.\nSur quelle base repose cette discrimination par les prix (price discrimination) ?",
+    "question_fr": "Un centre d'escalade facture 40 % de moins les séances réservées entre 10 h et 15 h en semaine.\nSur quelle base repose cette discrimination par les prix (price discrimination) ?",
     "options_fr": [
       "Le moment (temps)",
       "Le type de client",
@@ -671,6 +671,6 @@
     "explanation_en": "% rise in volume = 1.5 × 10% = 15%, so sales = 11,500 units. New price = $18. Revenue = 11,500 × 18 = $207,000 (up from $200,000, as demand is elastic).",
     "explanation_fr": "Hausse des volumes = 1,5 × 10 % = 15 % → 11 500 unités. Prix = 18 $. CA = 11 500 × 18 = 207 000 $.",
     "trap": "Garder l'ancien prix (11 500 × 20 = 230 000 $).",
-    "question_fr": "Les ventes hebdomadaires d'un produit sont de 10,000 unités à $20 chacune. Son élasticité-prix de la demande (price elasticity of demand) est de 1.5. L'entreprise baisse son prix de 10%.\nQuel sera le chiffre d'affaires hebdomadaire total après la baisse de prix ($) ?"
+    "question_fr": "Les ventes hebdomadaires d'un produit sont de 10 000 unités à 20 $ chacune. Son élasticité-prix de la demande (price elasticity of demand) est de 1,5. L'entreprise baisse son prix de 10 %.\nQuel sera le chiffre d'affaires hebdomadaire total après la baisse de prix ($) ?"
   }
 ]

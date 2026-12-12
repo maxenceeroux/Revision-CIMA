@@ -770,7 +770,7 @@
           "title": "Where the uplift appears",
           "title_fr": "Où figure la plus-value",
           "body_md": "On the consolidated statement of financial position, the asset is shown at **book value + uplift - cumulative extra depreciation**.\n\nIn the consolidation: **Dr Plant (uplift) / Cr Reserves-at-acquisition adjustment**, then **Dr Retained earnings / Cr Plant** for cumulative extra depreciation.",
-          "body_fr_md": "Au bilan consolidé : valeur comptable + plus-value - amortissement supplémentaire cumulé. Écritures : Dr Immobilisation / Cr écart d'acquisition (actif net à la JV) ; puis Dr Réserves / Cr Immobilisation pour l'amortissement cumulé."
+          "body_fr_md": "Au bilan consolidé : valeur comptable + plus-value - amortissement supplémentaire cumulé. Écritures : Dr Immobilisation / Cr Calcul du goodwill (actif net à la juste valeur à l'acquisition) ; puis Dr Réserves / Cr Immobilisation pour l'amortissement cumulé."
         },
         {
           "type": "case",
@@ -897,7 +897,7 @@
           "title": "Unrealised profit (PUP)",
           "title_fr": "Le profit non réalisé (PUP)",
           "body_md": "**PUP = goods still held x profit %.**\n- Margin on sales: x margin.\n- Mark-up on cost: x mark-up/(100 + mark-up).\n\nEntry: **Dr Retained earnings of the SELLER (cost of sales) / Cr Inventory.**\n\nIf the **parent** sells: all against the parent. If the **subsidiary** sells: shared with NCI.",
-          "body_fr_md": "PUP = stock restant x % de profit (marge sur ventes, ou taux de marque x m/(100+m)). Écriture : Dr Réserves du VENDEUR / Cr Stocks. Si la mère vend : tout à la mère. Si la filiale vend : partagé avec le NCI.",
+          "body_fr_md": "PUP = stock restant x % de profit (marge sur prix de vente : x taux ; marge sur coût : x m/(100+m)). Écriture : Dr Réserves du VENDEUR / Cr Stocks. Si la mère vend : tout à la mère. Si la filiale vend : partagé avec le NCI.",
           "key_terms": [
             {
               "en": "Unrealised profit",
@@ -905,7 +905,7 @@
             },
             {
               "en": "Mark-up",
-              "fr": "taux de marque"
+              "fr": "marge sur coût"
             }
           ]
         },
@@ -913,7 +913,7 @@
           "type": "check",
           "qtype": "numeric",
           "question": "Goods bought at cost $80,000 and sold at 25% mark-up on cost for $100,000 are all still held. PUP?",
-          "question_fr": "Marchandises achetées 80 000 $ et revendues avec 25 % de marque sur le coût pour 100 000 $, encore en stock. PUP ?",
+          "question_fr": "Marchandises achetées 80 000 $ et revendues avec une marge de 25 % sur le coût pour 100 000 $, encore en stock. PUP ?",
           "answer": [
             20000
           ],
@@ -945,7 +945,7 @@
               "formula": "120,000/2 x 0.25",
               "value": 15000,
               "unit": "$",
-              "explain_fr": "x marge 25 %. Dr P retained earnings 15,000 / Cr Inventory 15,000.",
+              "explain_fr": "x marge 25 %. Dr Réserves de P 15 000 / Cr Stocks 15 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -966,7 +966,7 @@
           "title": "Your turn: subsidiary sells",
           "title_fr": "À vous : la filiale vend",
           "context_md": "S (75% owned by P) sold goods to P at a mark-up of 20% on cost. Goods still held by P at year end are at a selling price of $72,000.",
-          "context_fr_md": "S (détenue à 75 % par P) a vendu à P avec 20 % de marque sur le coût. Les biens encore détenus par P valent 72 000 $ au prix de vente.",
+          "context_fr_md": "S (détenue à 75 % par P) a vendu à P avec une marge de 20 % sur le coût. Les biens encore détenus par P valent 72 000 $ au prix de vente.",
           "rows": [
             {
               "label": "PUP",
@@ -1041,7 +1041,7 @@
             "Goodwill impairment: all to parent if proportionate NCI; shared if fair value NCI."
           ],
           "bullets_fr": [
-            "PUP = stock restant x % de profit ; marque : m/(100+m).",
+            "PUP = stock restant x % de profit ; marge sur coût : m/(100+m).",
             "Réserves du vendeur débitées ; stock crédité.",
             "Filiale vendeuse : le NCI partage.",
             "Dépréciation : tout à la mère si NCI quote-part ; partagée si NCI à la JV."

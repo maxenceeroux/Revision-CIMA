@@ -125,7 +125,7 @@
               "formula": "160,000",
               "value": 160000,
               "unit": "$",
-              "explain_fr": "Seulement les coûts engagés après que tous les critères sont remplis. Dr Intangible 160,000 / Cr Cash 160,000.",
+              "explain_fr": "Seulement les coûts engagés après que tous les critères sont remplis. Dr Immobilisation incorporelle 160 000 / Cr Banque 160 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -135,7 +135,7 @@
               "formula": "70,000+45,000",
               "value": 115000,
               "unit": "$",
-              "explain_fr": "Recherche + développement antérieur. Dr Expenses 115,000 / Cr Cash 115,000.",
+              "explain_fr": "Recherche + développement antérieur. Dr Charges 115 000 / Cr Banque 115 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -155,7 +155,7 @@
               "formula": "160,000/5 x 9/12",
               "value": 24000,
               "unit": "$",
-              "explain_fr": "Prorata : avril à décembre. Dr Amortisation expense / Cr Accumulated amortisation.",
+              "explain_fr": "Prorata : avril à décembre. Dr Dotation aux amortissements / Cr Amortissements cumulés.",
               "blank": false,
               "tolerance": 0
             },
@@ -355,8 +355,8 @@
           "type": "concept",
           "title": "Amortising a finite life",
           "title_fr": "Amortir une durée finie",
-          "body_md": "Amortise over the **useful life** (not the legal life if shorter), starting when the asset is **available for use**.\n\n**Annual charge = (cost - residual value) / useful life.**\n\nResidual value is normally nil. Method reflects the pattern of benefits (straight line if unknown). Dr Amortisation expense / Cr Accumulated amortisation.",
-          "body_fr_md": "On amortit sur la durée d'utilité (pas la durée légale si elle est plus courte), dès la mise en service. Charge = (coût - valeur résiduelle) / durée. Valeur résiduelle normalement nulle. Méthode = rythme des avantages (linéaire par défaut).",
+          "body_md": "Amortise over the **useful life** (never longer than the legal life), starting when the asset is **available for use**.\n\n**Annual charge = (cost - residual value) / useful life.**\n\nResidual value is normally nil. Method reflects the pattern of benefits (straight line if unknown). Dr Amortisation expense / Cr Accumulated amortisation.",
+          "body_fr_md": "On amortit sur la durée d'utilité (jamais plus longue que la durée légale), dès la mise en service. Charge = (coût - valeur résiduelle) / durée. Valeur résiduelle normalement nulle. Méthode = rythme des avantages (linéaire par défaut).",
           "key_terms": [
             {
               "en": "Useful life",
@@ -741,7 +741,7 @@
               "formula": "420,000-(500,000-3 x 500,000/10)",
               "value": 70000,
               "unit": "$",
-              "explain_fr": "Juste valeur - VNC. Dr Licence 70,000 / Cr Surplus (OCI) 70,000.",
+              "explain_fr": "Juste valeur - VNC. Dr Licence 70 000 / Cr Écart de réévaluation (OCI) 70 000.",
               "blank": false,
               "tolerance": 0
             },

@@ -73,15 +73,15 @@
           "answer": [
             3
           ],
-          "explanation_en": "Standard costing is reactive cost-plus; target costing starts from the market.",
-          "explanation_fr": "Le coût standard est réactif (coût majoré) ; le coût cible part du marché."
+          "explanation_en": "Cost-plus pricing is reactive (cost first, then price); target costing starts from the market price.",
+          "explanation_fr": "La tarification au coût majoré est réactive (le coût d'abord, puis le prix) ; le coût cible part du prix du marché."
         },
         {
           "type": "concept",
           "title": "Mark-up or margin?",
-          "title_fr": "Taux de marque ou marge ?",
+          "title_fr": "Majoration ou marge ?",
           "body_md": "Read the wording:\n- **Mark-up 20% on cost**: price = cost x 1.2, so **cost = price / 1.2**.\n- **Margin 20% on price**: profit = 20% of price, so **cost = price x 0.8**.\n\nWith a **process loss** of 10%, input needed is net / 0.9 (divide by yield), not net x 1.1.",
-          "body_fr_md": "Taux de marque sur le coût 20 % : prix = coût x 1,2, donc coût = prix / 1,2. Marge de 20 % sur le prix : coût = prix x 0,8. Avec une perte de 10 % au traitement, la matière à acheter = net / 0,9 (on divise par le rendement), pas net x 1,1."
+          "body_fr_md": "Majoration de 20 % sur le coût : prix = coût x 1,2, donc coût = prix / 1,2. Marge de 20 % sur le prix : coût = prix x 0,8. Avec une perte de 10 % au traitement, la matière à acheter = net / 0,9 (on divise par le rendement), pas net x 1,1."
         },
         {
           "type": "check",
@@ -93,7 +93,7 @@
           ],
           "tolerance": 0,
           "explanation_en": "90 x (1 - 0.2) = $72. A mark-up of 20% on cost would give 90 / 1.2 = $75.",
-          "explanation_fr": "90 x (1 - 0,2) = 72 $. Un taux de marque de 20 % sur le coût donnerait 90 / 1,2 = 75 $.",
+          "explanation_fr": "90 x (1 - 0,2) = 72 $. Une majoration de 20 % sur le coût donnerait 90 / 1,2 = 75 $.",
           "unit": "$"
         },
         {
@@ -150,7 +150,7 @@
           "title": "Your turn: cost gap",
           "title_fr": "À vous : écart de coût",
           "context_md": "Price $66; mark-up 10% on cost. Material 36 net with a 10% process loss. Labour 2 hours per unit. Estimated cost of the current design: $63.",
-          "context_fr_md": "Prix 66 $ ; taux de marque 10 % sur le coût. Matière 36 net, perte 10 %. Main-d'œuvre 2 heures par unité. Coût estimé du design actuel : 63 $.",
+          "context_fr_md": "Prix 66 $ ; majoration de 10 % sur le coût. Matière 36 net, perte 10 %. Main-d'œuvre 2 heures par unité. Coût estimé du design actuel : 63 $.",
           "rows": [
             {
               "label": "Target cost",
@@ -158,7 +158,7 @@
               "formula": "66 / 1.1",
               "value": 60,
               "unit": "$",
-              "explain_fr": "Marque sur le coût : on divise par 1,1.",
+              "explain_fr": "Majoration sur le coût : on divise par 1,1.",
               "blank": false,
               "tolerance": 0
             },
@@ -230,7 +230,7 @@
           "bullets_fr": [
             "Coût cible = prix - profit exigé, avant la conception.",
             "Écart = coût estimé - coût cible ; on le comble par les coûts.",
-            "Marque sur le coût : diviser par (1 + m). Marge sur prix : multiplier par (1 - m).",
+            "Majoration sur le coût : diviser par (1 + m). Marge sur prix : multiplier par (1 - m).",
             "Perte : diviser par le rendement."
           ],
           "trap_fr": "90 / 1,2 = 75 mais 90 x 0,8 = 72."
@@ -241,7 +241,7 @@
             {
               "qtype": "numeric",
               "question": "Price $150, mark-up 25% on cost. Target cost?",
-              "question_fr": "Prix 150 $, taux de marque 25 % sur le coût. Coût cible ?",
+              "question_fr": "Prix 150 $, majoration de 25 % sur le coût. Coût cible ?",
               "answer": [
                 120
               ],
@@ -494,7 +494,7 @@
             "Aucun : au-dessus de 0,8 c'est bon",
             "Augmenter le prix de la vitesse",
             "La vitesse : ratio le plus élevé",
-            "Le style : il coûte plus que ce que valent les clients"
+            "Le style : il coûte plus que la valeur que lui accordent les clients"
           ],
           "answer": [
             3

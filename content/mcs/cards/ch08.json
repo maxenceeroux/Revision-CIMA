@@ -89,7 +89,7 @@
     "topic": "Common mistakes and exam-day checklist",
     "type": "mcq",
     "difficulty": 2,
-    "question": "Unseen email hints the CEO wants a favourable figure suppressed. Priority?",
+    "question": "Unseen email hints the CEO wants an unfavourable figure suppressed. Priority?",
     "options": [
       "Do as asked",
       "Address the ethical issue and keep accurate reporting",
@@ -101,7 +101,7 @@
     ],
     "explanation_en": "Integrity and objectivity override pressure.",
     "explanation_fr": "Intégrité et objectivité priment sur la pression.",
-    "question_fr": "L'email unseen laisse entendre que le DG veut masquer un chiffre. Priorité ?",
+    "question_fr": "L'email unseen laisse entendre que le DG veut masquer un chiffre défavorable. Priorité ?",
     "options_fr": [
       "Obéir",
       "Traiter l'enjeu éthique et conserver un reporting exact",
@@ -134,7 +134,7 @@
       "Revoir légèrement la fiche puis se reposer",
       "Apprendre de la nouvelle théorie toute la nuit",
       "Ne pas dormir",
-      "Rédiger des blancs jusqu'à l'aube"
+      "Rédiger des examens blancs jusqu'à l'aube"
     ]
   },
   {
@@ -159,7 +159,7 @@
     ],
     "explanation_en": "Logistics and calm over last-minute cramming.",
     "explanation_fr": "Logistique et calme plutôt que bachotage.",
-    "question_fr": "Éléments de la checklist du jour J :",
+    "question_fr": "Éléments de la liste de contrôle du jour J :",
     "options_fr": [
       "Pièce d'identité valide",
       "Nouvelles formules apprises le matin",
@@ -288,7 +288,7 @@
     "question_fr": "Quel état d'esprit rapporte des points ?",
     "options_fr": [
       "Penser en étudiant qui récite",
-      "Penser en Finance Manager qui conseille l'entreprise",
+      "Penser en responsable financier qui conseille l'entreprise",
       "Penser en critique de l'examinateur",
       "Penser en spectateur"
     ]

@@ -144,7 +144,7 @@
             "La valeur dépasse prix, coût, profit ou trésorerie.",
             "Les gains à court terme peuvent détruire la valeur à long terme."
           ],
-          "trap_fr": "Creating = partenaires, ressources, processus ; delivering = segments et canaux."
+          "trap_fr": "Créer = partenaires, ressources, processus ; livrer = segments et canaux."
         },
         {
           "type": "quiz",
@@ -379,7 +379,7 @@
             {
               "qtype": "multi",
               "question": "Which THREE attributes rank stakeholders for value creation?",
-              "question_fr": "Quels attributs servent à classer les parties prenantes ?",
+              "question_fr": "Quels sont les TROIS attributs servant à classer les parties prenantes ?",
               "options": [
                 "Age",
                 "Power",
@@ -403,7 +403,7 @@
             {
               "qtype": "truefalse",
               "question": "Suppliers mainly contribute resources, and expect custom and cash flow in return.",
-              "question_fr": "Les fournisseurs attendent surtout du chiffre d'affaires et des flux réguliers et apportent des ressources.",
+              "question_fr": "Les fournisseurs apportent surtout des ressources et attendent en retour des commandes et des flux de trésorerie.",
               "options": [
                 "True",
                 "False"
@@ -532,7 +532,7 @@
           "title": "Five models",
           "title_fr": "Cinq modèles",
           "body_md": "Christison and Choo: **mission** (why), **business** (what), **value**, **operating** (how: processes, data, technology, people, governance) and **transformation** (change).\n\nBusiness model = WHAT; operating model = HOW.",
-          "body_fr_md": "Christison et Choo : modèle de **mission** (pourquoi), **business** (quoi), **valeur**, **opérationnel** (comment : processus, données, technologie, personnes, gouvernance) et **transformation** (changement).\n\nModèle économique = QUOI ; modèle opérationnel = COMMENT.",
+          "body_fr_md": "Christison et Choo : modèle de **mission** (pourquoi), **économique** (quoi), **valeur**, **opérationnel** (comment : processus, données, technologie, personnes, gouvernance) et **transformation** (changement).\n\nModèle économique = QUOI ; modèle opérationnel = COMMENT.",
           "key_terms": [
             {
               "en": "operating model",
@@ -605,7 +605,7 @@
             {
               "qtype": "multi",
               "question": "Which TWO are normal ways of sharing residual value?",
-              "question_fr": "Lesquels sont deux façons normales de partager la valeur résiduelle ?",
+              "question_fr": "Quelles sont les DEUX façons normales de partager la valeur résiduelle ?",
               "options": [
                 "Tax",
                 "Dividends",
@@ -625,8 +625,8 @@
             },
             {
               "qtype": "truefalse",
-              "question": "Value is captured when the customer pays for the value delivered.",
-              "question_fr": "La valeur est captée quand le client paie la valeur livrée.",
+              "question": "Value is captured when the revenue earned from delivering value exceeds the cost of creating it.",
+              "question_fr": "La valeur est captée quand les revenus tirés de la livraison de valeur dépassent le coût de sa création.",
               "options": [
                 "True",
                 "False"
@@ -638,8 +638,8 @@
               "answer": [
                 0
               ],
-              "explanation_en": "Capture follows delivery via the revenue model.",
-              "explanation_fr": "La captation suit la livraison via le modèle de revenus."
+              "explanation_en": "The surplus of revenue over creation cost is the residual value captured.",
+              "explanation_fr": "L'excédent des revenus sur le coût de création est la valeur résiduelle captée."
             }
           ]
         }

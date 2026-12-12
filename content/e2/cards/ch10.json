@@ -536,7 +536,7 @@
     ],
     "explanation_en": "TARA: Transfer low likelihood / high impact; Avoid high likelihood / high impact; Reduce high likelihood / low impact; Accept low likelihood / low impact.",
     "explanation_fr": "TARA : transférer (faible probabilité, fort impact), éviter (forte, fort), réduire (forte, faible), accepter (faible, faible).",
-    "trap": "Accept : réservé aux risques à faible probabilité ET faible impact.",
+    "trap": "Accepter : réservé aux risques à faible probabilité ET faible impact.",
     "question_fr": "Un risque de projet a une forte probabilité de survenir mais un faible impact s'il se réalise.\nSelon l'approche TARA, comment faut-il le gérer ?",
     "options_fr": [
       "Transférer (transfer)",
@@ -630,7 +630,7 @@
       2
     ],
     "explanation_en": "Buffering pads original estimates. It is simplistic and not encouraged, as it builds slack into the programme and can cause complacency. Scenario planning tests alternative sets of circumstances instead.",
-    "explanation_fr": "Le buffering ajoute du jeu aux estimations ; il est déconseillé car il accumule des marges et favorise la complaisance.",
+    "explanation_fr": "L'ajout de tampons (buffering) ajoute du jeu aux estimations ; il est déconseillé car il accumule des marges et favorise la complaisance.",
     "question_fr": "Un chef de projet ajoute une marge artificielle aux estimations des activités risquées pour protéger la date d'achèvement.\nComment s'appelle cette technique et quel est son principal inconvénient ?",
     "options_fr": [
       "Planification par scénarios : elle ignore les autres issues",

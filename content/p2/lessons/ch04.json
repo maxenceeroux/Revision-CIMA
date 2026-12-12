@@ -40,7 +40,7 @@
           "title": "Future, incremental, cash",
           "title_fr": "Futur, différentiel, monétaire",
           "body_md": "A **relevant cost** is a **future, incremental, cash** cost: it only arises if the decision is taken.\n\n**Not relevant**: sunk costs, committed costs (already contracted), depreciation (not cash), apportioned fixed overheads that do not change, notional costs.\n\nAsk: 'Will this cash flow differ if I say yes rather than no?'",
-          "body_fr_md": "Un coût pertinent est futur, différentiel et monétaire : il n'apparaît que si la décision est prise. Non pertinents : coûts irrécupérables, coûts engagés (déjà contractés), amortissement (non monétaire), frais fixes répartis qui ne changent pas, coûts notionnels. Question à se poser : ce flux de trésorerie sera-t-il différent si je dis oui plutôt que non ?",
+          "body_fr_md": "Un coût pertinent est futur, différentiel et monétaire : il n'apparaît que si la décision est prise. Non pertinents : coûts irrécupérables, coûts engagés (déjà contractés), amortissement (non monétaire), frais fixes répartis qui ne changent pas, coûts notionnels (supplétifs). Question à se poser : ce flux de trésorerie sera-t-il différent si je dis oui plutôt que non ?",
           "key_terms": [
             {
               "en": "Sunk cost",
@@ -680,7 +680,7 @@
                 "un coût réparti",
                 "l'écart de coût total entre deux options",
                 "un coût irrécupérable",
-                "un coût notionnel"
+                "un coût notionnel (supplétif)"
               ],
               "answer": [
                 1

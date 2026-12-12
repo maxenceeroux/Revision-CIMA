@@ -14,8 +14,8 @@
     "tolerance": 10,
     "unit": "$",
     "explanation_en": "PV of inflows: 45,000 x 0.893 + 55,000 x 0.797 + 60,000 x 0.712 + 40,000 x 0.636 = 152,180. NPV = 152,180 - 150,000 = 2,180. Positive, so accept.",
-    "explanation_fr": "VA des flux = 152,180 $ ; VAN = 152,180 - 150 000 = 2,180 $. VAN positive : projet acceptable.",
-    "question_fr": "Corvo Co envisage un projet coûtant 150 000 $ en date 0. Les flux de trésorerie nets entrants sont attendus en fin de chaque année comme suit :\n\n| Année | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $ | 45,000 | 55,000 | 60,000 | 40,000 |\n\nLe coût du capital (cost of capital) est de 12 %. À l'aide des tables d'actualisation, quelle est la VAN (valeur actuelle nette, net present value – NPV) du projet (en $) ?"
+    "explanation_fr": "VA des flux = 152 180 $ ; VAN = 152 180 - 150 000 = 2 180 $. VAN positive : projet acceptable.",
+    "question_fr": "Corvo Co envisage un projet coûtant 150 000 $ en date 0. Les flux de trésorerie nets entrants sont attendus en fin de chaque année comme suit :\n\n| Année | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $ | 45 000 | 55 000 | 60 000 | 40 000 |\n\nLe coût du capital (cost of capital) est de 12 %. À l'aide des tables d'actualisation, quelle est la VAN (valeur actuelle nette, net present value – NPV) du projet (en $) ?"
   },
   {
     "id": "p2-ch05-002",
@@ -32,7 +32,7 @@
     "tolerance": 60,
     "unit": "$",
     "explanation_en": "Annuity factor years 1-6 at 9% = sum of the discount factors = 4.485. PV = 28,000 x 4.485 = 125,580.",
-    "explanation_fr": "Facteur d'annuité 1-6 ans à 9 % = 4.485. VA = 28 000 x 4.485 = 125,580 $.",
+    "explanation_fr": "Facteur d'annuité 1-6 ans à 9 % = 4,485. VA = 28 000 x 4,485 = 125 580 $.",
     "trap": "Utiliser le seul facteur de l'année 6 (0,596) au lieu de la somme des facteurs.",
     "question_fr": "Un projet générera 28 000 $ à la fin de chacune des années 1 à 6. Le coût du capital (cost of capital) est de 9 %.\n\nQuelle est la valeur actuelle (present value) (en $) de ces encaissements ?"
   },
@@ -55,7 +55,7 @@
       2
     ],
     "explanation_en": "Perpetuity formula gives value one year before the first receipt: 24,000 / 0.08 = 300,000 at time 2. Discount 2 years: 300,000 x 0.857 = 257,100.",
-    "explanation_fr": "La formule de perpétuité donne la valeur un an avant le premier flux, soit en t=2 : 300,000 $. Actualiser sur 2 ans : x 0.857 = 257,100 $.",
+    "explanation_fr": "La formule de perpétuité donne la valeur un an avant le premier flux, soit en t=2 : 300 000 $. Actualiser sur 2 ans : x 0,857 = 257 100 $.",
     "trap": "Actualiser sur 3 ans (année du premier flux) : la perpétuité est déjà valorisée en t=2.",
     "question_fr": "Une licence rapportera 24 000 $ par an à perpétuité (perpetuity), le premier encaissement intervenant à la fin de l'année 3. Le coût du capital est de 8 %.\n\nQuelle est la valeur actuelle (present value) de la licence aujourd'hui ?",
     "options_fr": [
@@ -80,7 +80,7 @@
     "tolerance": 0.1,
     "unit": "%",
     "explanation_en": "IRR = L + [NL / (NL - NH)] x (H - L) = 10 + [18,400 / (18,400 + 6,200)] x 8 = 16.0%.",
-    "explanation_fr": "TRI = 10 + 18 400 / (18 400 + 6 200) x 8 = 16.0 %. Attention : on additionne les valeurs absolues des deux VAN.",
+    "explanation_fr": "TRI = 10 + 18 400 / (18 400 + 6 200) x 8 = 16,0 %. Attention : on additionne les valeurs absolues des deux VAN.",
     "trap": "Diviser par (18 400 - 6 200) au lieu de 24 600, ce qui donne un TRI supérieur à 18 %, impossible.",
     "question_fr": "Un projet a une VAN (NPV) de +18 400 $ à un taux d'actualisation de 10 % et une VAN de -6 200 $ à 18 %.\n\nPar interpolation linéaire, quel est le TRI (taux de rendement interne, internal rate of return – IRR) du projet (en %, à une décimale) ?"
   },
@@ -128,9 +128,9 @@
     "tolerance": 0.2,
     "unit": "%",
     "explanation_en": "Compound inflows to T4 at 9%: 15,000 x 1.09^3 + 20,000 x 1.09^2 + 25,000 x 1.09 + 10,000 = 80,437. MIRR = (80,437 / 50,000)^(1/4) - 1 = 12.6%. (Same result with (PV inflows / PV outflows)^(1/n) x 1.09 - 1.)",
-    "explanation_fr": "Capitaliser les entrées en T4 à 9 % : 80,437 $. MIRR = (80,437 / 50 000)^(1/4) - 1 = 12.6 %. Hypothèse : réinvestissement au coût du capital.",
+    "explanation_fr": "Capitaliser les entrées en T4 à 9 % : 80 437 $. MIRR = (80 437 / 50 000)^(1/4) - 1 = 12,6 %. Hypothèse : réinvestissement au coût du capital.",
     "trap": "Utiliser la somme non capitalisée des entrées (70 000 $), ce qui sous-estime le MIRR.",
-    "question_fr": "Un projet présente les flux de trésorerie suivants ($) :\n\n| T0 | T1 | T2 | T3 | T4 |\n|---|---|---|---|---|\n| (50,000) | 15,000 | 20,000 | 25,000 | 10,000 |\n\nLe coût du capital est de 9 %. Quel est le TRIM (taux de rendement interne modifié, modified internal rate of return – MIRR) (en %, à une décimale) ?"
+    "question_fr": "Un projet présente les flux de trésorerie suivants ($) :\n\n| T0 | T1 | T2 | T3 | T4 |\n|---|---|---|---|---|\n| (50 000) | 15 000 | 20 000 | 25 000 | 10 000 |\n\nLe coût du capital est de 9 %. Quel est le TRIM (taux de rendement interne modifié, modified internal rate of return – MIRR) (en %, à une décimale) ?"
   },
   {
     "id": "p2-ch05-007",
@@ -206,8 +206,8 @@
     "tolerance": 80,
     "unit": "$",
     "explanation_en": "The tables cannot be used. Discount factor year 3 = 1 / (1.06 x 1.10 x 1.14) = 0.7523. PV = 80,000 x 0.7523 = 60,185.",
-    "explanation_fr": "Taux variables : pas de tables. FA année 3 = 1 / (1,06 x 1,10 x 1,14) = 0.7523. VA = 60,185 $.",
-    "trap": "Actualiser au seul taux de l'année 3 (14 %, FA 0.675) : 54,000 $.",
+    "explanation_fr": "Taux variables : pas de tables. FA année 3 = 1 / (1,06 x 1,10 x 1,14) = 0,7523. VA = 60 185 $.",
+    "trap": "Actualiser au seul taux de l'année 3 (14 %, FA 0,675) : 54 000 $.",
     "question_fr": "Lomax Co prévoit un coût du capital de 6 % en année 1, 10 % en année 2 et 14 % en année 3.\n\nQuelle est la valeur actuelle (present value) (en $) d'un encaissement de 80 000 $ reçu à la fin de l'année 3 ?"
   },
   {
@@ -229,7 +229,7 @@
       2
     ],
     "explanation_en": "Monthly rate = (1.12)^(1/12) - 1 = 0.95%. Dividing 12% by 12 ignores compounding within the year.",
-    "explanation_fr": "Taux mensuel = 1,12^(1/12) - 1 = 0.95 %. Diviser 12 % par 12 oublie la capitalisation.",
+    "explanation_fr": "Taux mensuel = 1,12^(1/12) - 1 = 0,95 %. Diviser 12 % par 12 oublie la capitalisation.",
     "trap": "1,00 % : diviser simplement le taux annuel par 12.",
     "question_fr": "Le coût du capital annuel d'une entreprise est de 12 %. Un contrat de location exige des paiements mensuels. Quel taux d'actualisation mensuel faut-il utiliser ?",
     "options_fr": [
@@ -254,7 +254,7 @@
     "tolerance": 0.01,
     "unit": "%",
     "explanation_en": "Annual rate = 1.025^4 - 1 = 10.38%.",
-    "explanation_fr": "Taux annuel équivalent = 1,025^4 - 1 = 10.38 % (et non 10 %).",
+    "explanation_fr": "Taux annuel équivalent = 1,025^4 - 1 = 10,38 % (et non 10 %).",
     "trap": "10 % : multiplier par 4 sans capitaliser.",
     "question_fr": "Une banque facture des intérêts de 2,5 % par trimestre, capitalisés trimestriellement. Quel est le taux annuel équivalent (equivalent annual rate) (en %, à deux décimales) ?"
   },
@@ -274,7 +274,7 @@
     "unit": "$000",
     "explanation_en": "Rank by profitability index (NPV / investment): Q 0.40, S 0.36, P 0.30, R 0.25. Invest in Q (250) and S (150), then 300/400 of P. NPV = 100 + 54 + 0.75 x 120 = 244.",
     "explanation_fr": "Classer par indice de profitabilité : Q 0,40 ; S 0,36 ; P 0,30 ; R 0,25. Q + S + 75 % de P = 244 k$.",
-    "trap": "Classer par VAN absolue (P, Q puis 1/6 de R) : 232.5 k$.",
+    "trap": "Classer par VAN absolue (P, Q puis 1/6 de R) : 232,5 k$.",
     "question_fr": "Seuls 700 000 $ sont disponibles pour investir en T0 (rationnement du capital, capital rationing). Les projets suivants sont divisibles et indépendants :\n\n| Projet | Investissement en T0 (000 $) | VAN (000 $) |\n|---|---|---|\n| P | 400 | 120 |\n| Q | 250 | 100 |\n| R | 300 | 75 |\n| S | 150 | 54 |\n\nQuelle est la VAN totale maximale (en milliers de $) pouvant être obtenue ?"
   },
   {
@@ -322,7 +322,7 @@
     "explanation_en": "PI = 42,000 / 175,000 = 0.24. It measures NPV earned per $1 of scarce capital.",
     "explanation_fr": "IP = VAN / investissement initial = 42 000 / 175 000 = 0,24 : VAN par dollar de capital rare.",
     "trap": "1,24 : c'est le DPBI (VA des entrées / investissement), autre indice.",
-    "question_fr": "Un projet nécessite un investissement de 175 000 $ en T0 et a une VAN de 42 000 $. En utilisant l'indice de rentabilité (profitability index – PI) défini comme VAN / investissement initial, quel est le PI (à deux décimales) ?"
+    "question_fr": "Un projet nécessite un investissement de 175 000 $ en T0 et a une VAN de 42 000 $. En utilisant l'indice de profitabilité (profitability index – PI) défini comme VAN / investissement initial, quel est le PI (à deux décimales) ?"
   },
   {
     "id": "p2-ch05-015",
@@ -396,7 +396,7 @@
       0
     ],
     "explanation_en": "An internally imposed limit is soft capital rationing. Hard capital rationing comes from external constraints, such as lenders refusing finance.",
-    "explanation_fr": "Limite imposée en interne : rationnement « soft ». Le rationnement « hard » vient de contraintes externes (marchés, banques).",
+    "explanation_fr": "Limite imposée en interne : rationnement souple (soft). Le rationnement strict (hard) vient de contraintes externes (marchés, banques).",
     "question_fr": "Le conseil d'administration de Tavi Co fixe une limite de 2 M$ aux dépenses d'investissement cette année pour que la direction reste concentrée, bien que les banques soient prêtes à prêter davantage. Il s'agit d'un exemple de :",
     "options_fr": [
       "Rationnement du capital souple (soft capital rationing)",
@@ -610,8 +610,8 @@
     "tolerance": 60,
     "unit": "$",
     "explanation_en": "Annuity factor years 3-7 = AF(1-7) - AF(1-2) = 4.867 - 1.735 = 3.132. PV = 30,000 x 3.132 = 93,960.",
-    "explanation_fr": "Facteur années 3 à 7 = AF(1-7) - AF(1-2) = 3.132. VA = 93,960 $.",
-    "trap": "Soustraire AF(1-3) au lieu de AF(1-2) : 71,430 $ (une année de trop retirée).",
+    "explanation_fr": "Facteur années 3 à 7 = AF(1-7) - AF(1-2) = 3,132. VA = 93 960 $.",
+    "trap": "Soustraire AF(1-3) au lieu de AF(1-2) : 71 400 $ (une année de trop retirée).",
     "question_fr": "Un contrat versera 30 000 $ à la fin de chacune des années 3 à 7 incluses. Le coût du capital est de 10 %.\n\nQuelle est la valeur actuelle (present value) (en $) des encaissements ?"
   },
   {
@@ -633,7 +633,7 @@
       2
     ],
     "explanation_en": "FV = 10,000 x 1.06^5 = 13,382.",
-    "explanation_fr": "Valeur acquise = 10 000 x 1,06^5 = 13,382 $.",
+    "explanation_fr": "Valeur acquise = 10 000 x 1,06^5 = 13 382 $.",
     "trap": "13 000 $ : intérêts simples (10 000 x 1,30).",
     "question_fr": "10 000 $ sont investis aujourd'hui à 6 % par an à intérêts composés. Quelle sera leur valeur après 5 ans ?",
     "options_fr": [

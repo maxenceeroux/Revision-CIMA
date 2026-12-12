@@ -917,10 +917,10 @@
             {
               "label": "Net investment after first rental",
               "label_fr": "Investissement net après le 1er loyer",
-              "formula": "10,000 x 0.909 + 10,000 x 0.826",
+              "formula": "10,000 / 1.10 + 10,000 / 1.10^2",
               "value": 17355,
               "unit": "$",
-              "explain_fr": "Seuls les 2 loyers restants sont actualisés.",
+              "explain_fr": "Seuls les 2 loyers restants sont actualisés (avec les facteurs arrondis 0,909 et 0,826 : 17 350).",
               "blank": false,
               "tolerance": 10
             },

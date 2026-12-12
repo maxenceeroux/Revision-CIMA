@@ -84,8 +84,8 @@
           "type": "concept",
           "title": "Steering committee and the accountant",
           "title_fr": "Comité de pilotage et comptable",
-          "body_md": "The **steering committee** takes high-level decisions; the board sits above it.\nThe project team has a dual role: team members keep their functional jobs.\n\nManagement accountants can be project manager, sponsor, team member, user, or supplier of financial information (cost-benefit, spend monitoring).",
-          "body_fr_md": "Le **comité de pilotage** prend les décisions de haut niveau ; le conseil est au-dessus.\nL'équipe projet a un double rôle : les membres gardent leur métier d'origine.\n\nLe comptable de gestion peut être chef de projet, sponsor, membre, utilisateur ou fournisseur d'informations financières (coûts-bénéfices, suivi des dépenses).",
+          "body_md": "The **steering committee** takes high-level decisions; in large projects a project board sits above it.\nThe project team has a dual role: team members keep their functional jobs.\n\nManagement accountants can be project manager, sponsor, team member, user, or supplier of financial information (cost-benefit, spend monitoring).",
+          "body_fr_md": "Le **comité de pilotage** prend les décisions de haut niveau ; dans les grands projets, un comité de direction du projet (project board) est au-dessus.\nL'équipe projet a un double rôle : les membres gardent leur métier d'origine.\n\nLe comptable de gestion peut être chef de projet, sponsor, membre, utilisateur ou fournisseur d'informations financières (coûts-bénéfices, suivi des dépenses).",
           "key_terms": [
             {
               "en": "Steering committee",
@@ -105,7 +105,7 @@
             "Supply cost-benefit and spend monitoring information"
           ],
           "options_fr": [
-            "Seulement présider le conseil",
+            "Seulement présider le comité de direction du projet",
             "Seulement auditer après coup",
             "Seulement observer",
             "Fournir analyses coûts-bénéfices et suivi des dépenses"
@@ -171,7 +171,7 @@
                 "Sponsor"
               ],
               "options_fr": [
-                "Le conseil",
+                "Le comité de direction du projet (project board)",
                 "Le champion",
                 "Le propriétaire",
                 "Le sponsor"
@@ -260,8 +260,8 @@
           "type": "concept",
           "title": "Mapping stakeholders",
           "title_fr": "Cartographier les parties prenantes",
-          "body_md": "First **identify** stakeholders, then **map** them by power and interest (Mendelow). High power and high interest: manage closely. High power, low interest: keep satisfied. Low power, high interest: keep informed. Low, low: monitor.",
-          "body_fr_md": "D'abord **identifier** les parties prenantes, puis les **cartographier** selon pouvoir et intérêt (Mendelow). Pouvoir et intérêt forts : gérer de près. Pouvoir fort, intérêt faible : tenir satisfait. Pouvoir faible, intérêt fort : informer. Faibles : surveiller.",
+          "body_md": "First **identify** stakeholders, then **map** them by power and interest (Mendelow). High power and high interest: manage closely. High power, low interest: keep satisfied. Low power, high interest: keep informed. Low, low: minimal effort.",
+          "body_fr_md": "D'abord **identifier** les parties prenantes, puis les **cartographier** selon pouvoir et intérêt (Mendelow). Pouvoir et intérêt forts : gérer de près. Pouvoir fort, intérêt faible : tenir satisfait. Pouvoir faible, intérêt fort : tenir informé. Faibles : effort minimal.",
           "key_terms": [
             {
               "en": "Stakeholder",
@@ -507,7 +507,7 @@
           "title": "Leading the project team",
           "title_fr": "Diriger l'équipe projet",
           "body_md": "Good practice: participative style, delegation, regular team and one-to-one meetings, Belbin balance, clear roles, and showing that contributions are valued.\n\nMatch leadership to Tuckman: forming needs direction; storming needs conflict skills; norming means passing control; adjourning means disbanding at closure.",
-          "body_fr_md": "Bonnes pratiques : style participatif, délégation, réunions d'équipe et individuelles régulières, équilibre Belbin, rôles clairs, reconnaissance des contributions.\n\nAdaptez-vous à Tuckman : forming demande de la direction ; storming des compétences de gestion de conflit ; norming = passer le contrôle ; adjourning = dissoudre à la clôture.",
+          "body_fr_md": "Bonnes pratiques : style participatif, délégation, réunions d'équipe et individuelles régulières, équilibre Belbin, rôles clairs, reconnaissance des contributions.\n\nAdaptez-vous à Tuckman : la formation (forming) demande de la direction ; la confrontation (storming) des compétences de gestion de conflit ; la normalisation (norming) = passer le contrôle ; la dissolution (adjourning) = dissoudre l'équipe à la clôture.",
           "key_terms": [
             {
               "en": "Participative style",
@@ -523,7 +523,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "Which leadership act fits the storming stage best?",
-          "question_fr": "Quel acte de leadership convient le mieux à la phase de storming ?",
+          "question_fr": "Quel acte de leadership convient le mieux à la phase de confrontation (storming) ?",
           "options": [
             "Handing over all control",
             "Giving precise orders only",
@@ -540,7 +540,7 @@
             3
           ],
           "explanation_en": "Storming needs conflict skills.",
-          "explanation_fr": "Storming demande des compétences de gestion de conflit."
+          "explanation_fr": "La confrontation demande des compétences de gestion de conflit."
         },
         {
           "type": "concept",
@@ -614,9 +614,9 @@
           ],
           "bullets_fr": [
             "Style participatif, délégation, réunions, équilibre Belbin.",
-            "Tuckman : forming direction, storming conflits, norming passer le contrôle, adjourning dissoudre.",
+            "Tuckman : formation = direction, confrontation = gestion des conflits, normalisation = passer le contrôle, dissolution = dissoudre l'équipe.",
             "Matrice = double rattachement.",
-            "Pour : expertise, communication latérale. Contre : confusion, conflits."
+            "Avantages : expertise, communication latérale. Inconvénients : confusion, conflits."
           ],
           "trap_fr": "Ne renversez pas avantages et inconvénients de la matrice."
         },
@@ -626,7 +626,7 @@
             {
               "qtype": "truefalse",
               "question": "In norming, the manager starts to pass control to the team.",
-              "question_fr": "En norming, le chef commence à passer le contrôle à l'équipe.",
+              "question_fr": "En phase de normalisation (norming), le chef commence à passer le contrôle à l'équipe.",
               "options": [
                 "True",
                 "False"

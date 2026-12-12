@@ -399,7 +399,7 @@
               "formula": "300,000+180,000-50,000+9,000-4,000",
               "value": 435000,
               "unit": "$",
-              "explain_fr": "Dr Cost of sales 5,000 / Cr Inventory 5,000.",
+              "explain_fr": "Dr Coût des ventes 5 000 / Cr Stocks 5 000.",
               "blank": false,
               "tolerance": 0
             }
@@ -602,7 +602,7 @@
           "title": "Group profit and attribution",
           "title_fr": "Résultat groupe et répartition",
           "context_md": "Rev Co (own profit after tax $350,000, excluding dividends from its subsidiary) owns 75% of Sax Co. Sax profit after tax $200,000. Extra depreciation $12,000. Sax sold goods to Rev with URP $8,000 at year end (no opening URP).",
-          "context_fr_md": "Rev Co (résultat net propre 350 000 $, hors dividendes de sa filiale) détient 75 % de Sax Co. Résultat net de Sax 200 000 $. Amortissement suppl. 12 000 $. Sax a vendu à Rev avec PUP 8 000 $ en fin d'année.",
+          "context_fr_md": "Rev Co (résultat net propre 350 000 $, hors dividendes de sa filiale) détient 75 % de Sax Co. Résultat net de Sax 200 000 $. Amortissement suppl. 12 000 $. Sax a vendu à Rev avec PUP 8 000 $ en fin d'année (pas de PUP initial).",
           "rows": [
             {
               "label": "Adjusted subsidiary profit",

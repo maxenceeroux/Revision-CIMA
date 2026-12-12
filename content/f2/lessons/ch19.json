@@ -288,7 +288,7 @@
           "title": "Liquidity and efficiency ratios",
           "title_fr": "Liquidité et efficacité",
           "body_md": "- Current ratio = CA / CL; **quick** = (CA - inventory) / CL\n- Inventory days = inventory / **cost of sales** x 365\n- Receivable days = receivables / **revenue** x 365\n- Payable days = payables / **cost of sales** x 365\n- **Working capital cycle** = inventory + receivable - payable days",
-          "body_fr_md": "Ratio courant = AC / PC ; rapide = (AC - stocks) / PC. Jours de stocks et de dettes sur coût des ventes ; jours de créances sur CA. Cycle = stocks + créances - dettes.",
+          "body_fr_md": "Ratio de liquidité générale = AC / PC ; liquidité réduite = (AC - stocks) / PC. Jours de stocks et de dettes sur coût des ventes ; jours de créances sur CA. Cycle = stocks + créances - dettes.",
           "key_terms": [
             {
               "en": "Working capital cycle",
@@ -308,8 +308,8 @@
             "Gearing"
           ],
           "options_fr": [
-            "Ratio rapide",
-            "Ratio courant",
+            "Ratio de liquidité réduite",
+            "Ratio de liquidité générale",
             "Couverture des intérêts",
             "Gearing"
           ],
@@ -317,7 +317,7 @@
             0
           ],
           "explanation_en": "Quick = (CA - inventory) / CL.",
-          "explanation_fr": "Rapide = (AC - stocks) / PC."
+          "explanation_fr": "Liquidité réduite = (AC - stocks) / PC."
         },
         {
           "type": "worked",
@@ -368,7 +368,7 @@
             },
             {
               "label": "Quick ratio",
-              "label_fr": "Ratio rapide",
+              "label_fr": "Ratio de liquidité réduite",
               "formula": "(240+400+60-240) / 500",
               "value": 0.92,
               "unit": "x",
@@ -462,7 +462,7 @@
           ],
           "bullets_fr": [
             "Créances : CA ; stocks et dettes : coût des ventes.",
-            "Le rapide exclut les stocks.",
+            "Le ratio de liquidité réduite exclut les stocks.",
             "Cycle = stocks + créances - dettes.",
             "Expliquer les tendances."
           ],
@@ -486,7 +486,7 @@
             {
               "qtype": "numeric",
               "question": "Current assets $540k incl. inventory $180k; CL $360k. Quick ratio?",
-              "question_fr": "AC 540 dont stocks 180 ; PC 360. Ratio rapide ?",
+              "question_fr": "AC 540 dont stocks 180 ; PC 360. Ratio de liquidité réduite ?",
               "answer": [
                 1.0
               ],
@@ -498,7 +498,7 @@
             {
               "qtype": "truefalse",
               "question": "A very high current ratio is always good.",
-              "question_fr": "Un ratio courant très élevé est toujours bon.",
+              "question_fr": "Un ratio de liquidité générale très élevé est toujours bon.",
               "options": [
                 "True",
                 "False"
@@ -816,7 +816,7 @@
           "options_fr": [
             "Stocks en baisse",
             "Ventes en baisse",
-            "Ratio courant en baisse et découvert en hausse",
+            "Ratio de liquidité générale en baisse et découvert en hausse",
             "Trésorerie en hausse"
           ],
           "answer": [
@@ -883,7 +883,7 @@
         {
           "type": "case",
           "scenario_md": "A company's profit before tax is $280k, including $30k of associate profit; tax is $50k.",
-          "scenario_fr_md": "PBT 280 k$ dont 30 k$ d'associée ; impôt 50 k$.",
+          "scenario_fr_md": "RAI 280 k$ dont 30 k$ d'associée ; impôt 50 k$.",
           "qtype": "numeric",
           "question": "What is the effective tax rate %?",
           "question_fr": "Quel est le taux d'impôt effectif % ?",
@@ -939,7 +939,7 @@
             {
               "qtype": "truefalse",
               "question": "A higher current ratio is always better.",
-              "question_fr": "Un ratio courant plus élevé est toujours meilleur.",
+              "question_fr": "Un ratio de liquidité générale plus élevé est toujours meilleur.",
               "options": [
                 "True",
                 "False"

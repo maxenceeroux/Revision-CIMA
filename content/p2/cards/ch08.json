@@ -20,7 +20,7 @@
     "explanation_en": "The manager controls revenues, costs AND investment in assets, which defines an investment centre. A profit centre manager controls revenues and costs but not capital investment.",
     "explanation_fr": "Le responsable maîtrise recettes, coûts ET investissements : centre d'investissement. Un centre de profit ne décide pas des investissements.",
     "trap": "Profit centre : oublier que l'autorité sur les investissements change la catégorie.",
-    "question_fr": "Le directeur de la division Nord d'Orca plc fixe les prix de vente, maîtrise les coûts d'exploitation et peut approuver des dépenses d'investissement jusqu'à $2m.\nDe quel type de centre de responsabilité (responsibility centre) s'agit-il ?",
+    "question_fr": "Le directeur de la division Nord d'Orca plc fixe les prix de vente, maîtrise les coûts d'exploitation et peut approuver des dépenses d'investissement jusqu'à 2 M$.\nDe quel type de centre de responsabilité (responsibility centre) s'agit-il ?",
     "options_fr": [
       "Centre de profit (profit centre)",
       "Centre de coûts (cost centre)",
@@ -158,7 +158,7 @@
     "explanation_en": "Capital employed = 340,000 + 45,000 + 38,000 – 23,000 = $400,000. ROI = 63,000 / 400,000 = 15.75%.",
     "explanation_fr": "Capitaux employés = 340 000 + 45 000 + 38 000 – 23 000 = 400 000 $. ROI = 63 000 / 400 000 = 15,75 %.",
     "trap": "Oublier de déduire les dettes fournisseurs (423 000 $ → 14,89 %).",
-    "question_fr": "La division T affiche un profit contrôlable (controllable profit) de $63,000. Ses actifs nets sont :\n\n| Élément | $ |\n|---|---|\n| Actifs non courants (VNC) | 340,000 |\n| Stocks | 45,000 |\n| Créances clients | 38,000 |\n| Dettes fournisseurs | (23,000) |\n\nQuel est le ROI (retour sur investissement) de la division (%, à 2 décimales) ?"
+    "question_fr": "La division T affiche un profit contrôlable (controllable profit) de 63 000 $. Ses actifs nets sont :\n\n| Élément | $ |\n|---|---|\n| Actifs non courants (VNC) | 340 000 |\n| Stocks | 45 000 |\n| Créances clients | 38 000 |\n| Dettes fournisseurs | (23 000) |\n\nQuel est le ROI (retour sur investissement) de la division (%, à 2 décimales) ?"
   },
   {
     "id": "p2-ch08-007",
@@ -177,7 +177,7 @@
     "explanation_en": "ROCE = operating profit margin × asset turnover = 12% × 1.5 = 18%.",
     "explanation_fr": "ROCE = marge opérationnelle × rotation des actifs = 12 % × 1,5 = 18 %.",
     "trap": "Additionner (13,5 %) ou diviser (8 %) au lieu de multiplier.",
-    "question_fr": "Une division a un taux de marge opérationnelle de 12% et une rotation des actifs (asset turnover) de 1.5 fois.\nQuelle est sa rentabilité des capitaux employés (ROCE) (%) ?"
+    "question_fr": "Une division a un taux de marge opérationnelle de 12 % et une rotation des actifs (asset turnover) de 1,5 fois.\nQuelle est sa rentabilité des capitaux employés (ROCE) (%) ?"
   },
   {
     "id": "p2-ch08-008",
@@ -198,7 +198,7 @@
       2
     ],
     "explanation_en": "The manager should be judged on items he or she controls. Traceable but uncontrollable costs and apportioned head-office costs are relevant to the division's performance, not the manager's.",
-    "explanation_fr": "Le manager est jugé sur le profit contrôlable. Les coûts traçables non contrôlables et les frais de siège concernent la division, pas le manager.",
+    "explanation_fr": "Le manager est jugé sur le profit contrôlable. Les coûts attribuables non contrôlables et les frais de siège concernent la division, pas le manager.",
     "trap": "Prendre le profit après frais de siège : utile pour juger la division, pas son responsable.",
     "question_fr": "Quel chiffre de profit est le plus approprié pour évaluer la performance d'un DIRECTEUR de division (par opposition à la division en tant qu'entité économique) ?",
     "options_fr": [
@@ -224,7 +224,7 @@
     "unit": "$",
     "explanation_en": "Imputed interest = 11% × 1,200,000 = $132,000. RI = 180,000 – 132,000 = $48,000.",
     "explanation_fr": "Charge de capital = 11 % × 1 200 000 = 132 000 $. RI = 180 000 – 132 000 = 48 000 $.",
-    "question_fr": "La division K a réalisé un profit contrôlable de $180,000 pour des capitaux employés de $1,200,000. Le coût du capital du groupe est de 11%.\nQuel est le revenu résiduel (residual income, RI) de la division ($) ?"
+    "question_fr": "La division K a réalisé un profit contrôlable de 180 000 $ pour des capitaux employés de 1 200 000 $. Le coût du capital du groupe est de 11 %.\nQuel est le revenu résiduel (residual income, RI) de la division ($) ?"
   },
   {
     "id": "p2-ch08-010",
@@ -247,7 +247,7 @@
     "explanation_en": "ROI: before 250/1,600 = 15.63%; after 290/1,900 = 15.26%, so it falls. RI: project RI = 40,000 – 12% × 300,000 = +$4,000, so RI rises. A manager judged on ROI may reject a project that adds value.",
     "explanation_fr": "ROI : 15,63 % → 15,26 % (baisse). RI du projet = 40 000 – 36 000 = +4 000 $ (hausse). Un manager jugé au ROI rejetterait un projet créateur de valeur.",
     "trap": "Comparer le rendement du projet (13,3 %) au ROI actuel et conclure que tout baisse, en oubliant le coût du capital (12 %).",
-    "question_fr": "La division M réalise un profit de $250,000 pour des capitaux employés de $1,600,000. Le taux d'intérêt imputé (imputed interest rate) est de 12%. Un nouveau projet nécessite $300,000 de capitaux et rapportera $40,000 par an.\nSi le projet est accepté, qu'advient-il du ROI et du RI (revenu résiduel) de la division ?",
+    "question_fr": "La division M réalise un profit de 250 000 $ pour des capitaux employés de 1 600 000 $. Le taux d'intérêt imputé (imputed interest rate) est de 12 %. Un nouveau projet nécessite 300 000 $ de capitaux et rapportera 40 000 $ par an.\nSi le projet est accepté, qu'advient-il du ROI et du RI (revenu résiduel) de la division ?",
     "options_fr": [
       "Le ROI et le RI baissent tous les deux",
       "Le ROI augmente ; le RI baisse",
@@ -362,7 +362,7 @@
     "explanation_en": "NOPAT = 398 + 140 (accounting depn) + 18 (provision) + 24 (interest) – 175 (economic depn) = 405. Capital charge = 9% × 3,100 = 279. EVA = 405 – 279 = $126,000.",
     "explanation_fr": "NOPAT = 398 + 140 + 18 + 24 – 175 = 405. Charge du capital = 9 % × 3 100 = 279 (valeur de remplacement). EVA = 126 k$.",
     "trap": "161 = amortissement comptable conservé ; 102 = intérêts non réintégrés ; 198 = capital à la valeur comptable.",
-    "question_fr": "Extrait des comptes de la division R (ignorer l'impôt) :\n\n| Élément | $000 |\n|---|---|\n| Chiffre d'affaires | 2,400 |\n| Coût des ventes | (1,300) |\n| Frais administratifs | (520) |\n| Amortissement comptable | (140) |\n| Augmentation de la provision pour créances douteuses | (18) |\n| Intérêts d'emprunt | (24) |\n| Résultat net | 398 |\n\nL'amortissement économique (economic depreciation) est de $175,000. Les capitaux employés d'ouverture sont de $2,300,000 en valeur comptable et de $3,100,000 en coût de remplacement. Le coût du capital est de 9%.\nQuelle est l'EVA (valeur économique ajoutée, economic value added) (en $000) ?",
+    "question_fr": "Extrait des comptes de la division R (ignorer l'impôt) :\n\n| Élément | 000 $ |\n|---|---|\n| Chiffre d'affaires | 2 400 |\n| Coût des ventes | (1 300) |\n| Frais administratifs | (520) |\n| Amortissement comptable | (140) |\n| Augmentation de la provision pour créances douteuses | (18) |\n| Intérêts d'emprunt | (24) |\n| Résultat net | 398 |\n\nL'amortissement économique (economic depreciation) est de 175 000 $. Les capitaux employés d'ouverture sont de 2 300 000 $ en valeur comptable et de 3 100 000 $ en coût de remplacement. Le coût du capital est de 9 %.\nQuelle est l'EVA (valeur économique ajoutée, economic value added) (en 000 $) ?",
     "options_fr": [
       "126",
       "161",
@@ -387,7 +387,7 @@
     "explanation_en": "Interest is added back net of tax because the cost of debt is included in the WACC: 80,000 × (1 – 0.25) = 60,000. NOPAT = 520,000 + 60,000 = $580,000.",
     "explanation_fr": "On réintègre les intérêts nets d'impôt (le coût de la dette est déjà dans le CMPC) : 80 000 × 0,75 = 60 000. NOPAT = 580 000 $.",
     "trap": "Réintégrer les intérêts bruts (600 000 $) : l'économie d'impôt est alors comptée deux fois.",
-    "question_fr": "Une société publie un résultat après impôt de $520,000 après déduction de $80,000 d'intérêts. Le taux d'impôt est de 25%. Il n'y a pas d'autres retraitements EVA.\nQuel est le NOPAT (résultat opérationnel net après impôt) ($) ?"
+    "question_fr": "Une société publie un résultat après impôt de 520 000 $ après déduction de 80 000 $ d'intérêts. Le taux d'impôt est de 25 %. Il n'y a pas d'autres retraitements EVA.\nQuel est le NOPAT (résultat opérationnel net après impôt) ($) ?"
   },
   {
     "id": "p2-ch08-016",
@@ -609,9 +609,9 @@
     "tolerance": 0,
     "unit": "$000",
     "explanation_en": "Controllable profit = 900 – 400 – 150 = 350. Traceable costs outside the manager's control and apportioned head-office costs are excluded.",
-    "explanation_fr": "Profit contrôlable = 900 – 400 – 150 = 350 k$. Les coûts traçables gérés par le siège et les frais de siège répartis sont exclus.",
-    "trap": "230 = coûts traçables déduits (profit de la division) ; 170 = frais de siège aussi déduits.",
-    "question_fr": "Données annuelles de la division Q :\n\n| Élément | $000 |\n|---|---|\n| Chiffre d'affaires | 900 |\n| Coûts variables | 400 |\n| Coûts fixes contrôlables | 150 |\n| Coûts fixes directement imputables contrôlés par le siège | 120 |\n| Frais du siège répartis | 60 |\n\nQuel est le profit contrôlable (controllable profit) (en $000) ?"
+    "explanation_fr": "Profit contrôlable = 900 – 400 – 150 = 350 k$. Les coûts attribuables gérés par le siège et les frais de siège répartis sont exclus.",
+    "trap": "230 = coûts attribuables déduits (profit de la division) ; 170 = frais de siège aussi déduits.",
+    "question_fr": "Données annuelles de la division Q :\n\n| Élément | 000 $ |\n|---|---|\n| Chiffre d'affaires | 900 |\n| Coûts variables | 400 |\n| Coûts fixes contrôlables | 150 |\n| Coûts fixes attribuables contrôlés par le siège | 120 |\n| Frais du siège répartis | 60 |\n\nQuel est le profit contrôlable (controllable profit) (en 000 $) ?"
   },
   {
     "id": "p2-ch08-024",
@@ -630,7 +630,7 @@
     "explanation_en": "Average capital employed = (800,000 + 1,000,000) / 2 = $900,000. ROI = 117,000 / 900,000 = 13%.",
     "explanation_fr": "Capital moyen = (800 000 + 1 000 000) / 2 = 900 000 $. ROI = 117 000 / 900 000 = 13 %.",
     "trap": "Utiliser le capital d'ouverture (14,63 %) ou de clôture (11,7 %).",
-    "question_fr": "Une division a réalisé un profit de $117,000. Ses capitaux employés étaient de $800,000 en début d'exercice et de $1,000,000 en fin d'exercice. La direction mesure le ROI (retour sur investissement) sur les capitaux employés MOYENS.\nQuel est le ROI (%) ?"
+    "question_fr": "Une division a réalisé un profit de 117 000 $. Ses capitaux employés étaient de 800 000 $ en début d'exercice et de 1 000 000 $ en fin d'exercice. La direction mesure le ROI (retour sur investissement) sur les capitaux employés MOYENS.\nQuel est le ROI (%) ?"
   },
   {
     "id": "p2-ch08-025",
@@ -651,14 +651,14 @@
       1
     ],
     "explanation_en": "Quick ratio = (current assets – inventory) / current liabilities = (360,000 – 150,000) / 240,000 = 0.875, about 0.88.",
-    "explanation_fr": "Ratio de liquidité immédiate = (actif courant – stocks) / passif courant = 210 000 / 240 000 = 0,875 ≈ 0,88.",
+    "explanation_fr": "Ratio de liquidité réduite = (actif courant – stocks) / passif courant = 210 000 / 240 000 = 0,875 ≈ 0,88.",
     "trap": "1,50 = ratio de liquidité générale (stocks non retirés).",
-    "question_fr": "Une division a des actifs courants de $360,000, dont $150,000 de stocks. Les passifs courants s'élèvent à $240,000.\nQuel est son ratio de liquidité réduite (quick / acid test ratio) ?",
+    "question_fr": "Une division a des actifs courants de 360 000 $, dont 150 000 $ de stocks. Les passifs courants s'élèvent à 240 000 $.\nQuel est son ratio de liquidité réduite (quick / acid test ratio) ?",
     "options_fr": [
-      "0.63",
-      "0.88",
-      "1.50",
-      "2.40"
+      "0,63",
+      "0,88",
+      "1,50",
+      "2,40"
     ]
   }
 ]

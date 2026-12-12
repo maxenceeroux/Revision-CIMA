@@ -48,7 +48,7 @@
     ],
     "explanation_en": "Semantic noise arises when sender and receiver understand words differently, for example through jargon, dialects or ambiguous words. Psychological noise concerns attitudes or emotions such as anger or prejudice.",
     "explanation_fr": "Le bruit sémantique naît d'une compréhension différente des mots (jargon, dialectes). Le bruit psychologique concerne émotions et attitudes.",
-    "trap": "Psychological noise : ici ce n'est pas l'état d'esprit mais le vocabulaire qui bloque.",
+    "trap": "Bruit psychologique : ici ce n'est pas l'état d'esprit mais le vocabulaire qui bloque.",
     "question_fr": "Un responsable financier remplit sa présentation au conseil de jargon comptable technique. Les administrateurs non financiers ne comprennent pas plusieurs termes.\nDe quel type de bruit (noise) s'agit-il ?",
     "options_fr": [
       "Bruit physiologique (physiological noise)",
@@ -267,7 +267,7 @@
     ],
     "explanation_en": "Commitment relies on the human desire for consistency: obtaining early support makes it harder for people to withdraw later. Reciprocity relies on returning favours.",
     "explanation_fr": "L'engagement repose sur le besoin de cohérence : un accord initial rend le retrait plus difficile. La réciprocité repose sur le fait de rendre des faveurs.",
-    "trap": "Reciprocity : ici on ne rend aucune faveur.",
+    "trap": "Réciprocité : ici on ne rend aucune faveur.",
     "question_fr": "Un chef de projet obtient d'un collègue qu'il accepte tôt une petite tâche pour une nouvelle initiative, sachant que l'on n'aime pas se dédire après avoir manifesté un intérêt.\nQuel principe de Cialdini cela illustre-t-il ?",
     "options_fr": [
       "Réciprocité (reciprocity)",
@@ -299,7 +299,7 @@
     ],
     "explanation_en": "The six principles are reciprocity, commitment, social proof, liking, authority and scarcity. Coercion and compromise are not among them.",
     "explanation_fr": "Les six principes : réciprocité, engagement, preuve sociale, sympathie, autorité, rareté.",
-    "trap": "Coercion : la persuasion peut s'en approcher, mais ce n'est pas un principe de Cialdini.",
+    "trap": "Coercition : la persuasion peut s'en approcher, mais ce n'est pas un principe de Cialdini.",
     "question_fr": "Lesquels des éléments suivants font partie des six principes d'influence de Cialdini ?\nSélectionnez TOUTES les bonnes réponses.",
     "options_fr": [
       "Sympathie (liking)",
@@ -382,7 +382,7 @@
     "explanation_en": "Range per unit = 97 - 84 = $13. Over 2,500 units = 13 × 2,500 = $32,500. Any price between $84 and $97 leaves both sides better off than walking away.",
     "explanation_fr": "Fourchette par unité = 97 - 84 = 13 $. Sur 2 500 unités : 32 500 $.",
     "trap": "Oublier de multiplier par le volume (13 $).",
-    "question_fr": "Un fournisseur accepte un prix minimum de $84 par unité. Le prix maximum acceptable pour l'acheteur est de $97 par unité. La commande porte sur 2 500 unités.\nQuelle est la valeur totale ($) de la fourchette dans laquelle un accord mutuellement acceptable existe (marge de négociation) ?"
+    "question_fr": "Un fournisseur accepte un prix minimum de 84 $ par unité. Le prix maximum acceptable pour l'acheteur est de 97 $ par unité. La commande porte sur 2 500 unités.\nQuelle est la valeur totale ($) de la fourchette dans laquelle un accord mutuellement acceptable existe (marge de négociation) ?"
   },
   {
     "id": "e2-ch08-015",
@@ -457,7 +457,7 @@
     ],
     "explanation_en": "Compromising means moderate assertiveness and cooperativeness: each party gives something up and meets halfway. Collaborating seeks a creative win-win through joint problem solving.",
     "explanation_fr": "Le compromis : assertivité et coopération moyennes, chacun cède un peu. La collaboration cherche un vrai gagnant-gagnant.",
-    "trap": "Collaborating : on confond le compromis avec le gagnant-gagnant.",
+    "trap": "Collaboration : on confond le compromis avec le gagnant-gagnant.",
     "question_fr": "Deux managers sont en désaccord sur un budget. Chacun renonce à une partie de ses demandes et ils s'accordent sur une position intermédiaire, alors qu'un meilleur résultat pour les deux était peut-être possible.\nQuel mode de Thomas-Kilmann est-ce ?",
     "options_fr": [
       "Évitement (avoiding)",
@@ -486,7 +486,7 @@
     ],
     "explanation_en": "Accommodating means yielding: low assertiveness, high cooperativeness. Avoiding is low on both dimensions, simply delaying or ignoring the conflict.",
     "explanation_fr": "Accommodation = céder (faible assertivité, forte coopération). L'évitement est faible sur les deux axes.",
-    "trap": "Avoiding : on y retrouve la faible assertivité, mais sans coopération.",
+    "trap": "Évitement : on y retrouve la faible assertivité, mais sans coopération.",
     "question_fr": "Un manager a un fort intérêt dans l'issue d'un différend, mais choisit de faire passer les intérêts de l'autre partie en premier et cède.\nSur la grille de Thomas-Kilmann, il s'agit d'une faible assertivité et d'une forte coopération. De quel mode s'agit-il ?",
     "options_fr": [
       "Collaboration (collaborating)",
@@ -519,7 +519,7 @@
     ],
     "explanation_en": "Mainwaring's four strategies are stimulation and orchestration, suppression, reduction and resolution. Resolution tackles root causes, reduction builds on common ground, and suppression is usually short-term.",
     "explanation_fr": "Les quatre : stimulation, suppression, réduction, résolution. La résolution traite les causes profondes ; la suppression n'est que de court terme.",
-    "trap": "Cocher 'outsourcing' : n'existe pas dans le modèle.",
+    "trap": "Cocher l'externalisation : elle n'existe pas dans le modèle.",
     "question_fr": "Lesquelles des stratégies suivantes font partie des quatre grandes stratégies de gestion du conflit de Mainwaring ?\nSélectionnez TOUTES les bonnes réponses.",
     "options_fr": [
       "Résolution du conflit",

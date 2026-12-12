@@ -16,7 +16,7 @@
     "explanation_en": "Materials 4 × 9,000 = 36,000; labour 6 × 9,000 = 54,000. Overheads: variable rate = 6,000 / 2,000 = $3 per unit, fixed = 50,000 – 30,000 = 20,000, so 20,000 + 27,000 = 47,000. Admin 20,000. Total = $157,000.",
     "explanation_fr": "Matières 36 000 ; main-d'œuvre 54 000 ; frais : 3 $/u variable + 20 000 fixes = 47 000 ; administration 20 000. Total = 157 000 $.",
     "trap": "Flexer tous les coûts à 90 % (153 000 $) : les frais fixes ne varient pas.",
-    "question_fr": "Budget de la division F pour 10,000 unités :\n\n| Coût | $ |\n|---|---|\n| Matières directes (variables) | 40,000 |\n| Main-d'œuvre directe (variable) | 60,000 |\n| Frais généraux de production (semi-variables) | 50,000 |\n| Administration (fixe) | 20,000 |\n| Total | 170,000 |\n\nÀ 8,000 unités, les frais généraux de production étaient prévus à $44,000. La production réelle a été de 9,000 unités.\nQuel est le coût total du budget flexible (flexed budget) pour 9,000 unités ($) ?"
+    "question_fr": "Budget de la division F pour 10 000 unités :\n\n| Coût | $ |\n|---|---|\n| Matières directes (variables) | 40 000 |\n| Main-d'œuvre directe (variable) | 60 000 |\n| Frais généraux de production (semi-variables) | 50 000 |\n| Administration (fixe) | 20 000 |\n| Total | 170 000 |\n\nÀ 8 000 unités, les frais généraux de production étaient prévus à 44 000 $. La production réelle a été de 9 000 unités.\nQuel est le coût total du budget flexible (flexed budget) pour 9 000 unités ($) ?"
   },
   {
     "id": "p2-ch09-002",
@@ -39,12 +39,12 @@
     "explanation_en": "Flexed budget = $157,000 (see variable/fixed split). Actual $161,500 exceeds it by $4,500, an adverse variance. Comparing with the fixed budget ($170,000) gives a misleading $8,500 favourable variance.",
     "explanation_fr": "Budget flexé = 157 000 $ ; réel 161 500 $ → écart défavorable de 4 500 $. Le budget fixe (170 000 $) donnerait un faux écart favorable de 8 500 $.",
     "trap": "8 500 $ favorable = comparaison avec le budget fixe : on oublie que l'activité a baissé.",
-    "question_fr": "Budget de la division F pour 10,000 unités :\n\n| Coût | $ |\n|---|---|\n| Matières directes (variables) | 40,000 |\n| Main-d'œuvre directe (variable) | 60,000 |\n| Frais généraux de production (semi-variables) | 50,000 |\n| Administration (fixe) | 20,000 |\n| Total | 170,000 |\n\nÀ 8,000 unités, les frais généraux de production étaient prévus à $44,000. La production réelle a été de 9,000 unités.\nLe coût total réel a été de $161,500. Quel est l'écart sur coût total lorsque la performance est correctement mesurée par rapport au budget flexible (flexed budget) ?",
+    "question_fr": "Budget de la division F pour 10 000 unités :\n\n| Coût | $ |\n|---|---|\n| Matières directes (variables) | 40 000 |\n| Main-d'œuvre directe (variable) | 60 000 |\n| Frais généraux de production (semi-variables) | 50 000 |\n| Administration (fixe) | 20 000 |\n| Total | 170 000 |\n\nÀ 8 000 unités, les frais généraux de production étaient prévus à 44 000 $. La production réelle a été de 9 000 unités.\nLe coût total réel a été de 161 500 $. Quel est l'écart sur coût total lorsque la performance est correctement mesurée par rapport au budget flexible (flexed budget) ?",
     "options_fr": [
-      "$4,500 défavorable",
-      "$13,000 défavorable",
-      "$8,500 favorable",
-      "$4,500 favorable"
+      "4 500 $ défavorable",
+      "13 000 $ défavorable",
+      "8 500 $ favorable",
+      "4 500 $ favorable"
     ]
   },
   {
@@ -64,7 +64,7 @@
     "explanation_en": "High-low: variable cost = (46,000 – 33,600) / (10,000 – 6,000) = $3.10 per unit. Fixed = 46,000 – 31,000 = $15,000. At 8,500: 15,000 + 3.10 × 8,500 = $41,350.",
     "explanation_fr": "Méthode des extrêmes : variable = 12 400 / 4 000 = 3,10 $/u ; fixe = 15 000 $. À 8 500 u : 15 000 + 26 350 = 41 350 $.",
     "trap": "Proportionnaliser tout le coût : 46 000 × 0,85 = 39 100 $.",
-    "question_fr": "Les frais généraux d'un service étaient de $33,600 pour 6,000 unités et de $46,000 pour 10,000 unités. Le comportement des coûts est linéaire sur cette plage.\nQuelle est l'enveloppe de frais généraux du budget flexible (flexed overhead allowance) pour 8,500 unités ($) ?"
+    "question_fr": "Les frais généraux d'un service étaient de 33 600 $ pour 6 000 unités et de 46 000 $ pour 10 000 unités. Le comportement des coûts est linéaire sur cette plage.\nQuelle est l'enveloppe de frais généraux du budget flexible (flexed overhead allowance) pour 8 500 unités ($) ?"
   },
   {
     "id": "p2-ch09-004",
@@ -287,7 +287,7 @@
     ],
     "explanation_en": "Effectiveness links outputs with objectives: it shows to what extent the college achieves its aim of getting students into work.",
     "explanation_fr": "L'efficacité relie les résultats aux objectifs : dans quelle mesure l'école atteint son but d'insertion professionnelle.",
-    "question_fr": "Un établissement de formation financé par l'État publie le pourcentage de diplômés en emploi six mois après la fin de leur formation, comparé à son objectif de 80%.\nLequel des 3E (3Es) cet indicateur mesure-t-il ?",
+    "question_fr": "Un établissement de formation financé par l'État publie le pourcentage de diplômés en emploi six mois après la fin de leur formation, comparé à son objectif de 80 %.\nLequel des 3E (3Es) cet indicateur mesure-t-il ?",
     "options_fr": [
       "Efficience (efficiency)",
       "Efficacité (effectiveness)",
@@ -316,8 +316,8 @@
       1,
       4
     ],
-    "explanation_en": "The first three improve economy, efficiency and effectiveness respectively. Cutting quality below objectives harms effectiveness, and spending to protect a budget wastes resources.",
-    "explanation_fr": "Les trois premiers améliorent économie, efficience et efficacité. Baisser la qualité sous les objectifs nuit à l'efficacité ; dépenser pour protéger le budget est du gaspillage.",
+    "explanation_en": "Options A, B and E improve economy, efficiency and effectiveness respectively. Cutting quality below objectives harms effectiveness, and spending to protect a budget wastes resources.",
+    "explanation_fr": "Les options A, B et E améliorent respectivement l'économie, l'efficience et l'efficacité. Baisser la qualité sous les objectifs nuit à l'efficacité ; dépenser pour protéger le budget est du gaspillage.",
     "trap": "Réduire les coûts au détriment des objectifs : économie apparente, mais efficacité dégradée.",
     "question_fr": "Lesquelles des actions suivantes d'une association caritative vont dans le sens d'une meilleure optimisation des ressources (value for money) ?\nSélectionnez TOUTES les bonnes réponses.",
     "options_fr": [
@@ -520,7 +520,7 @@
     ],
     "explanation_en": "The balanced scorecard combines financial measures of past performance with three non-financial perspectives that drive future performance: customer, internal business process, and learning and growth.",
     "explanation_fr": "Quatre axes : financier, client, processus internes, apprentissage et croissance.",
-    "trap": "Les 3E relèvent de la valeur pour l'argent (secteur non marchand), pas du tableau de bord prospectif.",
+    "trap": "Les 3E relèvent de l'optimisation des ressources (value for money, secteur non marchand), pas du tableau de bord prospectif.",
     "question_fr": "Quelle liste donne les quatre perspectives du tableau de bord prospectif (balanced scorecard) de Kaplan et Norton ?",
     "options_fr": [
       "Financière ; clients ; concurrents ; environnementale",
@@ -656,7 +656,7 @@
     "explanation_en": "Retention = members kept from the opening base / opening members = (1,200 – 150) / 1,200 = 87.5%. New joiners measure acquisition, not retention.",
     "explanation_fr": "Fidélisation = (1 200 – 150) / 1 200 = 87,5 %. Les nouveaux membres mesurent l'acquisition, pas la fidélisation.",
     "trap": "Inclure les nouveaux membres : 1 350 / 1 200 = 112,5 %.",
-    "question_fr": "Une salle de sport a commencé l'année avec 1,200 adhérents. Au cours de l'année, 150 de ces adhérents sont partis et 300 nouveaux adhérents se sont inscrits.\nQuel est le taux de fidélisation des clients (customer retention rate) (%, à 1 décimale) ?"
+    "question_fr": "Une salle de sport a commencé l'année avec 1 200 adhérents. Au cours de l'année, 150 de ces adhérents sont partis et 300 nouveaux adhérents se sont inscrits.\nQuel est le taux de fidélisation des clients (customer retention rate) (%, à 1 décimale) ?"
   },
   {
     "id": "p2-ch09-025",

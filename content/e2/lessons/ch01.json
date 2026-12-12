@@ -73,7 +73,7 @@
         {
           "type": "concept",
           "title": "Two defining traits",
-          "title_fr": "Deux traits définissants",
+          "title_fr": "Deux traits distinctifs",
           "body_md": "**Orchestration**: formal or informal coordination of participants, often by one lead firm.\n\n**Mutuality**: shared ideals, standards and goals.\n\nMemory: orchestration = *who coordinates*; mutuality = *what we share*.",
           "body_fr_md": "**Orchestration** : coordination formelle ou informelle des participants, souvent par une entreprise pilote.\n\n**Mutualité** : idéaux, normes et objectifs partagés.\n\nRepère : orchestration = *qui coordonne* ; mutualité = *ce qu'on partage*.",
           "key_terms": [
@@ -115,7 +115,7 @@
           "scenario_fr_md": "Vous conseillez Voltix, qui gère une appli fixant règles, horaires et paiements entre conducteurs de voitures électriques, propriétaires de bornes et assureurs. Voltix décide qui peut participer et comment.",
           "qtype": "mcq",
           "question": "Which defining trait does Voltix's role illustrate?",
-          "question_fr": "Quel trait définissant le rôle de Voltix illustre-t-il ?",
+          "question_fr": "Quel trait distinctif d'un écosystème le rôle de Voltix illustre-t-il ?",
           "options": [
             "Linear value creation",
             "Mutuality",
@@ -591,7 +591,7 @@
             "Regulation is hard: speed, workarounds, diversity, blurred jurisdictions."
           ],
           "bullets_fr": [
-            "Archétype = orchestration x complexité.",
+            "Archétype = orchestration x complexité (Shark Tank, Hornet's Nest, Wolf Pack, Lion's Pride).",
             "Complexité élevée = barrières élevées = rôle sûr.",
             "Régulation difficile : vitesse, contournements, diversité, juridictions floues."
           ],

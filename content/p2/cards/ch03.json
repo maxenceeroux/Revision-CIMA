@@ -85,7 +85,7 @@
       1
     ],
     "explanation_en": "In target costing the price is set by the market and the margin by shareholders, so the gap must be closed through cost: redesign, value engineering, cheaper materials, standard parts or productivity gains.",
-    "explanation_fr": "Le prix est fixé par le marché et la marge par les actionnaires : l'écart se comble par les coûts (re-conception, analyse de la valeur, composants standards, productivité).",
+    "explanation_fr": "Le prix est fixé par le marché et la marge par les actionnaires : l'écart se comble par les coûts (refonte, ingénierie de la valeur, matières moins chères, composants standards, productivité).",
     "question_fr": "Une entreprise sur un marché concurrentiel, avec des actionnaires exigeants, constate un écart de coût sur un nouveau produit. Quelle action est un moyen légitime de combler cet écart ?",
     "options_fr": [
       "Baisser le prix de vente pour gagner du volume",
@@ -229,7 +229,7 @@
     "question_fr": "Qu'est-ce que le « Genka Kaizen » dans la gestion des coûts japonaise ?",
     "options_fr": [
       "Une méthode de fixation des prix fondée sur le coût complet majoré d'une marge",
-      "Une méthode d'ingénierie de la valeur utilisée au stade de la conception du concept",
+      "Une méthode d'ingénierie de la valeur utilisée au stade de la conception préliminaire (concept design)",
       "Un nom japonais pour le coût standard",
       "La poursuite de la réduction du coût cible pendant la production, avec des objectifs redéfinis régulièrement (souvent tous les six mois ou tous les mois)"
     ]
@@ -396,7 +396,7 @@
       "Approvisionnements",
       "Infrastructure de l'entreprise",
       "Production",
-      "Logistique externe",
+      "Logistique aval",
       "Développement technologique",
       "Gestion des ressources humaines"
     ]
@@ -425,8 +425,8 @@
     "question_fr": "Un fabricant de matériel de jardin exploite un entrepôt de produits finis et planifie ses propres camionnettes de livraison vers les clients. Dans la chaîne de valeur de Porter, ces éléments relèvent de :",
     "options_fr": [
       "Les approvisionnements (procurement)",
-      "La logistique interne (inbound logistics)",
-      "La logistique externe (outbound logistics)",
+      "La logistique amont (inbound logistics)",
+      "La logistique aval (outbound logistics)",
       "La production (operations)"
     ]
   },
@@ -545,7 +545,7 @@
       1
     ],
     "explanation_en": "In the introduction stage demand is low and advertising is heavy. The aim is to reach critical mass within a set period.",
-    "explanation_fr": "En phase d'introduction : demande faible, publicité forte, objectif d'atteindre la masse critique dans un délai donné.",
+    "explanation_fr": "En phase de lancement (introduction) : demande faible, publicité forte, objectif d'atteindre la masse critique dans un délai donné.",
     "question_fr": "À quelle étape du cycle de vie du produit celui-ci doit-il atteindre la « masse critique », c'est-à-dire le volume de ventes nécessaire pour être viable à moyen terme ?",
     "options_fr": [
       "Développement",

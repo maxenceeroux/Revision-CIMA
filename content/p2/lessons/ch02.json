@@ -468,7 +468,7 @@
             2
           ],
           "explanation_en": "Output of the whole system equals output of its bottleneck.",
-          "explanation_fr": "La production de l'ensemble égale celle de son goulet d'étranglement."
+          "explanation_fr": "La production de l'ensemble égale celle de son goulot d'étranglement."
         },
         {
           "type": "concept",
@@ -483,7 +483,7 @@
             },
             {
               "en": "Bottleneck",
-              "fr": "goulet d'étranglement"
+              "fr": "goulot d'étranglement"
             }
           ],
           "analogy_fr": "Un sablier : le goulot fixe le débit de sable, quelle que soit la taille du haut."
@@ -516,7 +516,7 @@
           "title": "The TPAR",
           "title_fr": "Le ratio TPAR",
           "body_md": "- Return per factory hour = throughput per unit / bottleneck hours per unit\n- Cost per factory hour = total factory costs / total bottleneck hours available\n- **TPAR = return per hour / cost per hour**\n\nTPAR above 1: the product earns more than the factory costs. Below 1: it loses money. Divide by bottleneck time, **not** total time.",
-          "body_fr_md": "Rendement par heure = débit unitaire / heures de goulet par unité. Coût par heure = coûts d'usine totaux / heures de goulet disponibles. TPAR = rendement par heure / coût par heure. Au-dessus de 1, le produit gagne plus que ce que coûte l'usine ; en dessous, il perd de l'argent. On divise par le temps du goulet, pas le temps total.",
+          "body_fr_md": "Rendement par heure = débit unitaire / heures de goulet par unité. Coût par heure = coûts d'usine totaux / heures de goulot disponibles. TPAR = rendement par heure / coût par heure. Au-dessus de 1, le produit gagne plus que ce que coûte l'usine ; en dessous, il perd de l'argent. On divise par le temps du goulet, pas le temps total.",
           "key_terms": [
             {
               "en": "TPAR",
@@ -607,7 +607,7 @@
               "label": "Return per hour",
               "label_fr": "Rendement par heure",
               "formula": "21.60 / 0.6",
-              "value": 36.00000000000001,
+              "value": 36.0,
               "unit": "$",
               "explain_fr": "Divisé par 0,6 heure.",
               "blank": true,
@@ -617,7 +617,7 @@
               "label": "TPAR",
               "label_fr": "TPAR",
               "formula": "36 / 30",
-              "value": 1.2000000000000002,
+              "value": 1.2,
               "unit": "",
               "explain_fr": "Rendement / coût par heure.",
               "blank": true,

@@ -179,7 +179,7 @@
             "WBS d'abord ; CBS en dernier.",
             "Lot + énoncé des travaux = qui, quoi, quand.",
             "Gantt : prévu vs réel, pas l'avancement ni les dépendances.",
-            "L'histogramme montre les pics ; les gates sont go/no-go."
+            "L'histogramme montre les pics ; les points de contrôle décident de la poursuite (go/no-go)."
           ],
           "trap_fr": "Le CBS ne démarre pas la planification, le WBS si."
         },
@@ -199,7 +199,7 @@
               "options_fr": [
                 "CBS",
                 "WBS",
-                "Gate",
+                "Point de contrôle",
                 "Histogramme"
               ],
               "answer": [
@@ -516,7 +516,7 @@
       "id": "e2-ch10-l3",
       "title": "PERT and time risk",
       "title_fr": "PERT et risque de délai",
-      "objective_fr": "Calculer un temps espéré et une variance PERT et situer la bufferisation.",
+      "objective_fr": "Calculer un temps espéré et une variance PERT et situer l'ajout de tampons (buffering).",
       "minutes": 5,
       "steps": [
         {
@@ -665,7 +665,7 @@
           "title": "Other time-risk tools",
           "title_fr": "Autres outils de risque de délai",
           "body_md": "**Scenario planning** prepares for several futures. **Buffering** adds extra time to tasks; it is discouraged because it hides slack and breeds complacency.\n\nRisk means probabilities are known; **uncertainty** means they are not, so use contingency plans.",
-          "body_fr_md": "La **planification par scénarios** prépare plusieurs futurs. La **bufferisation** ajoute du temps aux tâches ; elle est déconseillée car elle cache la marge et encourage la complaisance.\n\nRisque : probabilités connues ; **incertitude** : inconnues, d'où les plans de contingence."
+          "body_fr_md": "La **planification par scénarios** prépare plusieurs futurs. L'**ajout de tampons** (buffering) rallonge la durée des tâches ; il est déconseillé car il cache la marge et encourage la complaisance.\n\nRisque : probabilités connues ; **incertitude** : inconnues, d'où les plans de contingence."
         },
         {
           "type": "case",
@@ -694,9 +694,9 @@
             "Temps espéré = (O + 4M + P) / 6.",
             "Variance = ((P - O) / 6) au carré.",
             "Risque : probabilités connues ; incertitude : inconnues.",
-            "La bufferisation cache la marge ; à éviter."
+            "L'ajout de tampons cache la marge ; à éviter."
           ],
-          "trap_fr": "X4 sur la durée probable, pas une moyenne simple."
+          "trap_fr": "Coefficient 4 sur la durée probable, pas une moyenne simple."
         },
         {
           "type": "quiz",
@@ -728,7 +728,7 @@
             {
               "qtype": "truefalse",
               "question": "Buffering is encouraged because it makes slack visible.",
-              "question_fr": "La bufferisation est encouragée car elle rend la marge visible.",
+              "question_fr": "L'ajout de tampons est encouragé car il rend la marge visible.",
               "options": [
                 "True",
                 "False"
@@ -741,7 +741,7 @@
                 1
               ],
               "explanation_en": "It hides slack and breeds complacency.",
-              "explanation_fr": "Elle cache la marge et favorise la complaisance."
+              "explanation_fr": "Il cache la marge et favorise la complaisance."
             }
           ]
         }
@@ -915,8 +915,8 @@
             "Uncertainty needs a contingency plan."
           ],
           "bullets_fr": [
-            "Transférer : faible proba, fort impact.",
-            "Éviter : fort, fort. Réduire : forte proba, faible impact. Accepter : faible, faible.",
+            "Transférer : faible probabilité, fort impact.",
+            "Éviter : fort, fort. Réduire : forte probabilité, faible impact. Accepter : faible, faible.",
             "PRINCE2 = processus ; PMBOK = boîte à outils.",
             "L'incertitude exige un plan de contingence."
           ],

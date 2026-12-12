@@ -867,8 +867,8 @@
           "type": "concept",
           "title": "Building the factors",
           "title_fr": "Construire les facteurs",
-          "body_md": "**DF(n) = DF(n-1) / (1 + r of year n)**, with DF(0) = 1.\n\nWith 8%, 10%, 12%:\n- DF1 = 1 / 1.08 = 0.9259\n- DF2 = 0.9259 / 1.10 = 0.8417\n- DF3 = 0.8417 / 1.12 = 0.7515\n\nNever use the average of the rates.",
-          "body_fr_md": "FA(n) = FA(n-1) / (1 + taux de l'année n), avec FA(0) = 1. Avec 8 %, 10 %, 12 % : FA1 = 0,9259 ; FA2 = 0,8417 ; FA3 = 0,7515. Ne jamais utiliser la moyenne des taux."
+          "body_md": "**DF(n) = DF(n-1) / (1 + r of year n)**, with DF(0) = 1.\n\nWith 8%, 10%, 12%:\n- DF1 = 1 / 1.08 = 0.9259\n- DF2 = 1 / (1.08 x 1.10) = 0.8418\n- DF3 = 0.8418 / 1.12 = 0.7516\n\nNever use the average of the rates.",
+          "body_fr_md": "FA(n) = FA(n-1) / (1 + taux de l'année n), avec FA(0) = 1. Avec 8 %, 10 %, 12 % : FA1 = 0,9259 ; FA2 = 0,8418 ; FA3 = 0,7516. Ne jamais utiliser la moyenne des taux."
         },
         {
           "type": "check",
@@ -902,7 +902,7 @@
             {
               "label": "DF year 2",
               "label_fr": "FA année 2",
-              "formula": "0.9259 / 1.10",
+              "formula": "1 / (1.08 x 1.10)",
               "value": 0.8418,
               "unit": "",
               "explain_fr": "On enchaîne.",
@@ -912,7 +912,7 @@
             {
               "label": "DF year 3",
               "label_fr": "FA année 3",
-              "formula": "0.8417 / 1.12",
+              "formula": "0.8418 / 1.12",
               "value": 0.7516,
               "unit": "",
               "explain_fr": "On enchaîne.",

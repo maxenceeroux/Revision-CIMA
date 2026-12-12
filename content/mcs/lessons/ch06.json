@@ -85,7 +85,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Analyse why Motors profit fell.' Facts: Revenue +12%, material costs +18%, labour costs +9%.\n\nWhich answer matches the verb?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Analysez pourquoi le profit de Motors a baissé. » Faits : CA +12 %, matières +18 %, main-d'œuvre +9 %.\n\nQuelle réponse correspond au verbe ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Analysez pourquoi le profit de Motors a baissé. » Faits : CA +12 %, matières +18 %, main-d'œuvre +9 %.\n\nQuelle réponse correspond au verbe ?",
           "qtype": "mcq",
           "question": "Which answer fits 'analyse'?",
           "question_fr": "Quelle réponse correspond à « analyser » ?",
@@ -111,7 +111,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "'Advise the board whether to approve the plant.' The minimum acceptable ending is:",
-          "question_fr": "« Conseillez le conseil sur l'approbation de l'usine. » La fin minimale acceptable est :",
+          "question_fr": "« Conseillez les administrateurs sur l'approbation de l'usine. » La fin minimale acceptable est :",
           "options": [
             "A list of risks only",
             "A clear yes/no/conditional decision",
@@ -243,7 +243,7 @@
             0
           ],
           "explanation_en": "Discuss is two-sided.",
-          "explanation_fr": "Discuss est bilatéral."
+          "explanation_fr": "Discuss exige d'examiner le pour et le contre."
         },
         {
           "type": "concept",
@@ -288,7 +288,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Prioritise three options to improve profit: (A) raise motor prices 3%, (B) cut casing costs by renegotiating, (C) delay the plant.' Criteria you chose: size of effect, speed, risk.\n\nWhich answer scores most?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Hiérarchisez trois options pour améliorer le profit : (A) +3 % de prix sur les moteurs, (B) renégocier les boîtiers, (C) retarder l'usine. » Critères choisis : ampleur, rapidité, risque.\n\nQuelle réponse rapporte le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Hiérarchisez trois options pour améliorer le profit : (A) +3 % de prix sur les moteurs, (B) renégocier les boîtiers, (C) retarder l'usine. » Critères choisis : ampleur, rapidité, risque.\n\nQuelle réponse rapporte le plus ?",
           "qtype": "mcq",
           "question": "Which answer is best?",
           "question_fr": "Quelle réponse est la meilleure ?",
@@ -302,7 +302,7 @@
             "« Les trois sont de bonnes idées. »",
             "« Option A. »",
             "« Chaque option a des coûts et des bénéfices. »",
-            "« 1) B : environ 225 000 par an, rapide et peu risqué. 2) A : effet plus grand mais risque de demande. 3) C : économise du cash mais pas de profit, coût stratégique. Je recommande de lancer B maintenant et de tester A. »"
+            "« 1) B : environ 225 000 par an, rapide et peu risqué. 2) A : effet plus grand mais risque de demande. 3) C : économise de la trésorerie mais pas de profit, coût stratégique. Je recommande de lancer B maintenant et de tester A. »"
           ],
           "answer": [
             3
@@ -473,7 +473,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "'Explain the issue and advise the board.' How many parts?",
-          "question_fr": "« Expliquez le problème et conseillez le conseil. » Combien de parties ?",
+          "question_fr": "« Expliquez le problème et conseillez les administrateurs. » Combien de parties ?",
           "options": [
             "None",
             "Three",
@@ -514,7 +514,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Assess the supplier's 3-year offer and advise Anna whether to accept.' Draft A discusses pros and cons only. Draft B does that and ends 'I advise accepting, with a volume-flex clause'.\n\nWhich draft scores more?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Appréciez l'offre de 3 ans du fournisseur et conseillez Anna sur l'acceptation. » Le brouillon A ne discute que des avantages et inconvénients. Le B le fait et termine par « Je conseille d'accepter avec une clause de souplesse de volume ».\n\nQuel brouillon rapporte le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Appréciez l'offre de 3 ans du fournisseur et conseillez Anna sur l'acceptation. » Le brouillon A ne discute que des avantages et inconvénients. Le B le fait et termine par « Je conseille d'accepter avec une clause de souplesse de volume ».\n\nQuel brouillon rapporte le plus ?",
           "qtype": "mcq",
           "question": "Which draft scores more?",
           "question_fr": "Quel brouillon rapporte le plus ?",
@@ -539,7 +539,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Calculate the saving from outsourcing casings (250,000 units; 7.10 internal vs 6.20 external) and explain whether it justifies the move.'\n\nWhich answer is best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Calculez l'économie de l'externalisation des boîtiers (250 000 unités ; 7,10 en interne contre 6,20 en externe) et expliquez si elle justifie le changement. »\n\nQuelle réponse est la meilleure ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Calculez l'économie de l'externalisation des boîtiers (250 000 unités ; 7,10 en interne contre 6,20 en externe) et expliquez si elle justifie le changement. »\n\nQuelle réponse est la meilleure ?",
           "qtype": "mcq",
           "question": "Best answer?",
           "question_fr": "Meilleure réponse ?",

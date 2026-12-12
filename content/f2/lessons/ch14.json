@@ -33,7 +33,7 @@
             1
           ],
           "explanation_en": "c/f = b/f + TCI - dividends, so b/f = 900 - 150 + 50 = 800.",
-          "explanation_fr": "c/f = o/v + RGT - dividendes, donc o/v = 900 - 150 + 50 = 800."
+          "explanation_fr": "clôture = ouverture + RGT - dividendes, donc ouverture = 900 - 150 + 50 = 800."
         },
         {
           "type": "concept",
@@ -81,7 +81,7 @@
           "title": "Parent's equity b/f",
           "title_fr": "Capitaux propres d'ouverture du parent",
           "body_md": "**Parent b/f = parent's own equity + P% x (subsidiary's opening net assets - net assets at acquisition)**.\n\nUse the subsidiary's net assets at the OPENING date, not the closing date. Deduct the parent's share of any goodwill impairment to date.\n\nNCI b/f = NCI at acquisition + NCI% x the same movement.",
-          "body_fr_md": "Parent o/v = capitaux propres du parent + P % x (actif net d'ouverture de la filiale - actif net à l'acquisition). On utilise l'actif net à l'OUVERTURE, pas à la clôture. NCI o/v = NCI à l'acquisition + NCI % x la même variation."
+          "body_fr_md": "Parent (ouverture) = capitaux propres du parent + P % x (actif net d'ouverture de la filiale - actif net à l'acquisition). On utilise l'actif net à l'OUVERTURE, pas à la clôture. On déduit la quote-part du parent dans les dépréciations de goodwill cumulées. NCI d'ouverture = NCI à l'acquisition + NCI % x la même variation."
         },
         {
           "type": "check",
@@ -248,9 +248,9 @@
             "Closing NCI agrees to the consolidated SOFP."
           ],
           "bullets_fr": [
-            "c/f = o/v + résultat global - dividendes.",
-            "Le o/v du parent utilise l'actif net de la filiale à l'OUVERTURE.",
-            "NCI o/v = NCI à l'acquisition + NCI % x variation post-acquisition.",
+            "Clôture = ouverture + résultat global - dividendes.",
+            "Le solde d'ouverture du parent utilise l'actif net de la filiale à l'OUVERTURE.",
+            "NCI d'ouverture = NCI à l'acquisition + NCI % x variation post-acquisition.",
             "Le NCI de clôture concorde avec le bilan consolidé."
           ],
           "trap_fr": "Ne jamais utiliser l'actif net de clôture pour le solde d'ouverture."
@@ -439,7 +439,7 @@
               "formula": "1000+((500-64)+0.8 x 200)-120",
               "value": 1476.0,
               "unit": "$k",
-              "explain_fr": "o/v + RGT - dividende du parent.",
+              "explain_fr": "Ouverture + RGT - dividende du parent.",
               "blank": false,
               "tolerance": 0
             }
@@ -488,7 +488,7 @@
               "formula": "700+((400-56)+0.7 x 150)-90",
               "value": 1059.0,
               "unit": "$k",
-              "explain_fr": "o/v + RGT - dividende.",
+              "explain_fr": "Ouverture + RGT - dividende.",
               "blank": true,
               "tolerance": 0
             },
@@ -498,7 +498,7 @@
               "formula": "130+0.3 x 150-0.3 x 80",
               "value": 151.0,
               "unit": "$k",
-              "explain_fr": "o/v + RGT - dividende NCI.",
+              "explain_fr": "Ouverture + RGT - dividende NCI.",
               "blank": true,
               "tolerance": 0
             }
@@ -761,7 +761,7 @@
           "title": "Acquisition in the year",
           "title_fr": "Acquisition en cours d'exercice",
           "body_md": "When the subsidiary is acquired during the year:\n- only **post-acquisition** results are included;\n- NCI b/f is nil;\n- **NCI at acquisition** appears as an extra line in the NCI column;\n- parent equity b/f is the parent's own equity.",
-          "body_fr_md": "Si la filiale est acquise dans l'exercice : seuls les résultats postérieurs à l'acquisition sont inclus ; NCI d'ouverture nul ; le NCI à l'acquisition apparaît comme une ligne supplémentaire dans la colonne NCI."
+          "body_fr_md": "Si la filiale est acquise dans l'exercice : seuls les résultats postérieurs à l'acquisition sont inclus ; NCI d'ouverture nul ; le NCI à l'acquisition apparaît comme une ligne supplémentaire dans la colonne NCI ; les capitaux propres d'ouverture du parent sont ses propres capitaux propres."
         },
         {
           "type": "check",

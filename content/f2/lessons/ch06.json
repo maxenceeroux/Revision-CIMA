@@ -15,7 +15,7 @@
         {
           "type": "pretest",
           "qtype": "mcq",
-          "question": "A travel agency sells a $50,000 holiday package on behalf of an airline and keeps a 10% fee. How much revenue does the agency report?",
+          "question": "A travel agency sells $50,000 of tickets on behalf of an airline and keeps a 10% fee. How much revenue does the agency report?",
           "question_fr": "Une agence vend pour 50 000 $ de billets pour le compte d'une compagnie et garde 10 %. Quel produit l'agence enregistre-t-elle ?",
           "options": [
             "$45,000",

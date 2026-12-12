@@ -32,8 +32,8 @@
           "answer": [
             2
           ],
-          "explanation_en": "Planning takes roughly 10-15% of task time (read 3-5 + plan 3-5).",
-          "explanation_fr": "La planification prend environ 10-15 % du temps (lire 3-5 + plan 3-5)."
+          "explanation_en": "Reading (3-5 min) plus planning (3-5 min) takes about 6-9 minutes, roughly 15-20% of a 45-minute task.",
+          "explanation_fr": "Lecture (3-5 min) plus plan (3-5 min) : environ 6 à 9 minutes, soit 15-20 % d'une tâche de 45 minutes."
         },
         {
           "type": "concept",
@@ -98,7 +98,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. You have 45 minutes for a task on Priya Nair's request to cut Motors costs by 8%. Candidate A spends 22 minutes planning a perfect structure and has 15 minutes to write. Candidate B spends 8 minutes on read and plan, writes for 33 minutes, rereads for 4.\n\nWhich approach earns more marks?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez 45 minutes pour une tâche sur la demande de Priya Nair de réduire de 8 % les coûts de Motors. Le candidat A passe 22 minutes à planifier et n'a que 15 minutes pour écrire. Le candidat B passe 8 minutes à lire et planifier, écrit 33 minutes, relit 4.\n\nQuelle approche rapporte le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez 45 minutes pour une tâche sur la demande de Priya Nair de réduire de 8 % les coûts de Motors. Le candidat A passe 22 minutes à planifier et n'a que 15 minutes pour écrire. Le candidat B passe 8 minutes à lire et planifier, écrit 33 minutes, relit 4.\n\nQuelle approche rapporte le plus ?",
           "qtype": "mcq",
           "question": "Which candidate scores more?",
           "question_fr": "Quel candidat obtient le plus de points ?",
@@ -314,7 +314,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. The clock shows 6 minutes left in a task. Requirement 3 (worth 10 marks) is untouched: 'Recommend next steps for the Dunmore cost review.'\n\nWhich finish is best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Il reste 6 minutes. La consigne 3 (10 points) n'est pas traitée : « Recommandez les prochaines étapes de la revue des coûts de Dunmore. »\n\nQuelle fin est la meilleure ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Il reste 6 minutes. La consigne 3 (10 points) n'est pas traitée : « Recommandez les prochaines étapes de la revue des coûts de Dunmore. »\n\nQuelle fin est la meilleure ?",
           "qtype": "mcq",
           "question": "Best finish?",
           "question_fr": "Meilleure fin ?",
@@ -466,12 +466,12 @@
           "title": "Type it, don't handwrite it",
           "title_fr": "Taper, pas écrire à la main",
           "body_md": "The exam is typed. Practise writing full answers on a keyboard under a timer.\n\n- Aim for fluent typing: you lose marks if your hands cannot keep up with your ideas.\n- Use short paragraphs, bold key words only if allowed, and clear headings for reports.\n- Re-read the requested **format** before you start: email, memo or report.",
-          "body_fr_md": "L'examen se passe au clavier. Entraînez-vous à rédiger des réponses complètes chronométrées. Une frappe fluide évite de perdre des points quand les mains ne suivent pas les idées. Paragraphes courts, titres clairs pour un rapport. Relisez le **format** demandé avant de commencer : email, note ou rapport."
+          "body_fr_md": "L'examen se passe au clavier. Entraînez-vous à rédiger des réponses complètes chronométrées. Une frappe fluide évite de perdre des points quand les mains ne suivent pas les idées. Paragraphes courts, gras pour les mots-clés seulement si l'outil le permet, titres clairs pour un rapport. Relisez le **format** demandé avant de commencer : email, note ou rapport."
         },
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Write an email to Anna Lindqvist recommending whether Kestrel should delay the battery plant.' A candidate sends a headed report with sections 1 to 5.\n\nWhat is the main problem?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Écrivez un email à Anna Lindqvist recommandant de retarder ou non l'usine de batteries. » Un candidat envoie un rapport à titres numérotés 1 à 5.\n\nQuel est le problème principal ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Écrivez un email à Anna Lindqvist recommandant de retarder ou non l'usine de batteries. » Un candidat envoie un rapport à titres numérotés 1 à 5.\n\nQuel est le problème principal ?",
           "qtype": "mcq",
           "question": "What is the problem?",
           "question_fr": "Quel est le problème ?",
@@ -496,7 +496,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. You are halfway through an answer when a new thought contradicts your earlier point.\n\nWhat is the best handling?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous êtes à mi-réponse quand une idée nouvelle contredit un point précédent.\n\nQuelle conduite est la meilleure ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous êtes à mi-réponse quand une idée nouvelle contredit un point précédent.\n\nQuelle conduite est la meilleure ?",
           "qtype": "mcq",
           "question": "Best handling?",
           "question_fr": "Meilleure conduite ?",

@@ -78,7 +78,7 @@
     "explanation_en": "The project owner is the person for whom the project is carried out. They care about end results, scope and functionality more than budget, and usually sit on the steering committee.",
     "explanation_fr": "Le propriétaire est celui pour qui le projet est réalisé ; il se soucie du résultat, du périmètre et des fonctionnalités plus que du budget.",
     "trap": "Sponsor : celui-ci finance et décide, le propriétaire exprime le besoin.",
-    "question_fr": "Le responsable du service pour lequel un système est développé se préoccupe surtout du périmètre et des fonctionnalités livrées pour répondre aux besoins du service, plutôt que du budget. Elle siège au comité de pilotage.\nQuel rôle de projet occupe-t-elle ?",
+    "question_fr": "La responsable du service pour lequel un système est développé se préoccupe surtout du périmètre et des fonctionnalités livrées pour répondre aux besoins du service, plutôt que du budget. Elle siège au comité de pilotage.\nQuel rôle de projet occupe-t-elle ?",
     "options_fr": [
       "Propriétaire du projet (project owner)",
       "Champion du projet",
@@ -138,7 +138,7 @@
       2
     ],
     "explanation_en": "Smaller projects have one or the other. In larger projects the board sits above the steering committee, meets less often and takes the high-level decisions. The project manager reports progress to them.",
-    "explanation_fr": "Dans les grands projets, le board est au-dessus du comité de pilotage, se réunit moins souvent et prend les décisions de haut niveau.",
+    "explanation_fr": "Dans les grands projets, le project board est au-dessus du comité de pilotage, se réunit moins souvent et prend les décisions de haut niveau.",
     "question_fr": "Dans un grand projet doté à la fois d'un comité de direction (project board) et d'un comité de pilotage (steering committee), quelle est leur position hiérarchique ?",
     "options_fr": [
       "C'est le même organe sous deux noms",
@@ -262,7 +262,7 @@
     ],
     "explanation_en": "Mediation is assisted negotiation by a neutral third party. Partnering builds communication links towards a common goal; compromise means both parties sacrifice something.",
     "explanation_fr": "La médiation est une négociation assistée par un tiers neutre. Le partenariat crée des liens de communication vers un but commun.",
-    "trap": "Partnering : il n'implique pas de tiers neutre.",
+    "trap": "Partenariat : il n'implique pas de tiers neutre.",
     "question_fr": "Un tiers neutre intervient pour aider deux parties prenantes à parvenir à une solution mutuellement acceptable sur un différend. Le tiers n'impose pas de décision.\nDe quelle technique de gestion des litiges s'agit-il ?",
     "options_fr": [
       "Négociation directe",
@@ -542,6 +542,6 @@
     "explanation_en": "Cost = 5 × 40% × 8 × $3,500 = 5 × 0.4 × 8 × 3,500 = $56,000.",
     "explanation_fr": "Coût = 5 × 40 % × 8 × 3 500 = 56 000 $.",
     "trap": "Oublier le taux d'affectation de 40 % (140 000 $).",
-    "question_fr": "Une équipe projet de 5 membres consacre chacun 40 % de son temps au projet pendant 8 mois. Le coût mensuel moyen par membre est de $3,500.\nQuel est le coût total du temps de l'équipe sur le projet ($) ?"
+    "question_fr": "Chacun des 5 membres d'une équipe projet consacre 40 % de son temps au projet pendant 8 mois. Le coût mensuel moyen par membre est de $3,500.\nQuel est le coût total du temps de l'équipe sur le projet ($) ?"
   }
 ]

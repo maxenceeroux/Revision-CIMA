@@ -349,7 +349,7 @@
           "title": "Control value: your turn",
           "title_fr": "Valeur d'un contrôle : à vous",
           "context_md": "A risk has an 8% yearly chance of a $500,000 loss. A control cuts the chance to 2% and costs $25,000 a year.",
-          "context_fr_md": "Un risque a 8 % de chances par an d'une perte de 500 000 $. Un contrôle ramène la probabilité à 2% et coûte 25 000 $ par an.",
+          "context_fr_md": "Un risque a 8 % de chances par an d'une perte de 500 000 $. Un contrôle ramène la probabilité à 2 % et coûte 25 000 $ par an.",
           "rows": [
             {
               "label": "Expected loss before",
@@ -672,7 +672,7 @@
             {
               "qtype": "mcq",
               "question": "Reviewing your own earlier work is a:",
-              "question_fr": "Revoir son propre travail est une menace d':",
+              "question_fr": "Revoir son propre travail est une menace de type :",
               "options": [
                 "Self-review threat",
                 "Advocacy threat",

@@ -18,7 +18,7 @@
       2
     ],
     "explanation_en": "The MCS simulates a Finance Manager, usually a management accountant who turns long-term strategy into medium-term plans.",
-    "explanation_fr": "Le MCS simule un Finance Manager, qui traduit la stratégie long terme en plans à moyen terme.",
+    "explanation_fr": "Le MCS simule un responsable financier (Finance Manager), généralement un contrôleur de gestion, qui traduit la stratégie long terme en plans à moyen terme.",
     "question_fr": "L'étude de cas Management place le candidat dans quel rôle ?",
     "options_fr": [
       "Auditeur externe",
@@ -146,7 +146,7 @@
       3
     ],
     "explanation_en": "The five are: add value, implement decisions, manage performance and costs, measure performance, manage stakeholders. Statutory audit is not one.",
-    "explanation_fr": "Les cinq : créer de la valeur, mettre en oeuvre les décisions, gérer performance et coûts, mesurer la performance, gérer les parties prenantes. L'audit légal n'en fait pas partie.",
+    "explanation_fr": "Les cinq : créer de la valeur, mettre en œuvre les décisions, gérer performance et coûts, mesurer la performance, gérer les parties prenantes. L'audit légal n'en fait pas partie.",
     "question_fr": "Lesquelles font partie des cinq activités clés évaluées au MCS ?",
     "options_fr": [
       "Préparer des opinions d'audit légal",
@@ -205,7 +205,7 @@
     "explanation_fr": "Les correcteurs cherchent : informations du cas, analyse de leur sens, influence par argumentation, impact via recommandations claires.",
     "question_fr": "Que signifient les « 4i » dans la notation du MCS ?",
     "options_fr": [
-      "Identifier, Interpréter, Mettre en oeuvre, Améliorer",
+      "Identifier, Interpréter, Mettre en œuvre, Améliorer",
       "Information, Insight, Influence, Impact",
       "Enjeu, Impact, Intérêt, Idées",
       "Entrée, Intelligence, Intégrité, Innovation"

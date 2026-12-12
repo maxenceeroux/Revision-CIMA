@@ -247,7 +247,7 @@
     "answer": [
       1
     ],
-    "explanation_en": "Build suits opportunities close to the core, where control matters and costs can be minimised. The second and third options describe buy; the last describes partner.",
+    "explanation_en": "Build suits opportunities close to the core, where control matters and costs can be minimised. The first and third options describe buy; the last describes partner.",
     "explanation_fr": "Construire convient aux opportunités proches du cœur de métier, où le contrôle compte. Les options 1 et 3 décrivent plutôt l'achat, la dernière l'association.",
     "question_fr": "Quand la voie « construire » (build) vers un nouveau modèle économique est-elle la plus susceptible d'être la meilleure ?",
     "options_fr": [
@@ -305,7 +305,7 @@
     ],
     "explanation_en": "Mirrored design builds on the finding that about 90% of new business models are not new, so it creatively imitates patterns from other industries.",
     "explanation_fr": "La conception en miroir part du constat qu'environ 90 % des nouveaux modèles ne sont pas nouveaux et imite de façon créative des schémas d'autres secteurs.",
-    "trap": "Unorthodox design : celle-ci remet en cause la logique du secteur au lieu de copier.",
+    "trap": "Conception non orthodoxe : celle-ci remet en cause la logique du secteur au lieu de copier.",
     "question_fr": "Une équipe stratégique crée un nouveau modèle en copiant des schémas qui fonctionnent déjà dans d'autres secteurs, en partant du principe que la plupart des nouveaux modèles ne sont pas vraiment nouveaux.\nQuelle méthodologie de conception est-ce ?",
     "options_fr": [
       "Conception pilotée par l'épicentre",
@@ -418,7 +418,7 @@
     ],
     "explanation_en": "Open and liquid models look outward to create an ecosystem that enriches the customer proposition, built around a sharing customer and a constant flow of dialogue with the outside world (Facebook, PayPal).",
     "explanation_fr": "Le modèle ouvert et fluide regarde vers l'extérieur pour créer un écosystème enrichissant l'offre, autour d'un client qui partage et d'un dialogue permanent.",
-    "trap": "Data-powered : l'app collecte des données, mais l'élément distinctif ici est le dialogue avec la communauté.",
+    "trap": "Piloté par les données : l'app collecte des données, mais l'élément distinctif ici est le dialogue avec la communauté.",
     "question_fr": "Une application de fitness récompense ses abonnés par des réductions et des articles de marque lorsqu'ils proposent des améliorations, et échange constamment des idées avec des utilisateurs externes pour enrichir son offre.\nQuel modèle opérationnel numérique est principalement utilisé ?",
     "options_fr": [
       "Piloté par les données",

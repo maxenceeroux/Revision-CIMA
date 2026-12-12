@@ -169,7 +169,7 @@
     ],
     "explanation_en": "The five stages are initiating, planning, executing, controlling and closing. It places more emphasis on planning and controlling than the Gido and Clements model.",
     "explanation_fr": "Cinq étapes : initialisation, planification, exécution, pilotage, clôture.",
-    "trap": "Cocher 'marketing' : ce n'est pas une étape du cycle de vie d'un projet.",
+    "trap": "Cocher « marketing » : ce n'est pas une étape du cycle de vie d'un projet.",
     "question_fr": "Lesquelles des étapes suivantes font partie du cycle de vie en cinq étapes fondé sur les domaines de processus du Project Management Institute ?\nSélectionnez TOUTES les bonnes réponses.",
     "options_fr": [
       "Exécution (executing)",
@@ -227,7 +227,7 @@
     ],
     "explanation_en": "Social (operational) feasibility covers the effect on people, skills, jobs and the community, and whether the project fits the organisation's operations and goals.",
     "explanation_fr": "La faisabilité sociale couvre l'effet sur les personnes, emplois et la communauté, ainsi que l'adéquation avec l'activité.",
-    "trap": "Ecological : on pense à l'impact local, mais la question porte sur l'emploi.",
+    "trap": "Écologique : on pense à l'impact local, mais la question porte sur l'emploi.",
     "question_fr": "Le conseil d'une société craint que le déménagement de son usine entraîne de nombreuses pertes d'emplois dans la ville où elle est le premier employeur, nuisant à sa réputation.\nQuel type de faisabilité est principalement en jeu ?",
     "options_fr": [
       "Faisabilité technique",
@@ -355,7 +355,7 @@
     ],
     "explanation_en": "The quality plan sets out customers, expected outcomes, acceptance criteria and test and audit arrangements. The communication plan identifies key people, concerns and methods of communication.",
     "explanation_fr": "Le plan qualité fixe clients, résultats attendus, critères d'acceptation, tests et audit. Le plan de communication traite des acteurs et canaux.",
-    "trap": "Communication plan : il traite des messages et canaux, pas des critères d'acceptation.",
+    "trap": "Plan de communication : il traite des messages et canaux, pas des critères d'acceptation.",
     "question_fr": "Quel plan de projet identifie les clients du projet, les résultats attendus de chacun et les critères d'acceptation convenus avec eux ?",
     "options_fr": [
       "Plan qualité",

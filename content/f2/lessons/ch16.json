@@ -40,7 +40,7 @@
           "title": "Functional currency and closing rate method",
           "title_fr": "Monnaie fonctionnelle et cours de clôture",
           "body_md": "IAS 21: the functional currency is that of the entity's primary economic environment. If it differs from the group's presentation currency, translate:\n\n| Item | Rate |\n|---|---|\n| Income and expenses | **Average** |\n| Assets, liabilities, goodwill | **Closing** |\n| Equity at acquisition | Acquisition rate |",
-          "body_fr_md": "IAS 21 : la monnaie fonctionnelle est celle de l'environnement économique principal. Pour consolider, on convertit : produits et charges au cours moyen ; actifs, passifs et goodwill au cours de clôture.",
+          "body_fr_md": "IAS 21 : la monnaie fonctionnelle est celle de l'environnement économique principal. Pour consolider, on convertit : produits et charges au cours moyen ; actifs, passifs et goodwill au cours de clôture ; capitaux propres à l'acquisition au cours d'acquisition.",
           "key_terms": [
             {
               "en": "Functional currency",
@@ -187,7 +187,7 @@
             "Fair value adjustments are translated with net assets."
           ],
           "bullets_fr": [
-            "Cours en devise par $1 : on divise.",
+            "Cours en devise pour 1 $ : on divise.",
             "Produits et charges : moyen.",
             "Actifs, passifs, goodwill : clôture.",
             "Ajustements de juste valeur : avec les actifs nets."
@@ -546,7 +546,7 @@
           "title": "Goodwill exchange difference",
           "title_fr": "Écart de change sur goodwill",
           "body_md": "Goodwill is an asset of the foreign operation, so is translated at **closing rate**.\n\n**Difference = closing goodwill at closing rate - opening goodwill at opening rate** (adjust for impairment at average rate if any).\n\nIt goes to OCI too.",
-          "body_fr_md": "Le goodwill est un actif de l'entité étrangère, converti au cours de clôture. Écart = goodwill de clôture au cours de clôture - goodwill d'ouverture au cours d'ouverture (impairment au cours moyen s'il y en a). Il va en OCI."
+          "body_fr_md": "Le goodwill est un actif de l'entité étrangère, converti au cours de clôture. Écart = goodwill de clôture au cours de clôture - goodwill d'ouverture au cours d'ouverture (dépréciation au cours moyen s'il y en a). Il va en OCI."
         },
         {
           "type": "check",

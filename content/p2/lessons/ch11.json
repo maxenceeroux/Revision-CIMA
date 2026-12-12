@@ -51,7 +51,7 @@
               "fr": "délai de récupération"
             }
           ],
-          "analogy_fr": "Lancer un dé truqué ou non, vous connaissez les chances (risque). Parier sur la météo dans 10 ans : incertitude."
+          "analogy_fr": "Lancer un dé : vous connaissez les chances (risque). Parier sur la météo dans 10 ans : incertitude."
         },
         {
           "type": "check",
@@ -961,7 +961,7 @@
           "type": "check",
           "qtype": "truefalse",
           "question": "At a chance node (circle), the manager keeps the best branch.",
-          "question_fr": "À un noeud aléatoire (cercle), le manager garde la meilleure branche.",
+          "question_fr": "À un nœud aléatoire (cercle), le manager garde la meilleure branche.",
           "options": [
             "True",
             "False"
@@ -1336,7 +1336,7 @@
         {
           "type": "case",
           "scenario_md": "You are the management accountant at Delta Bank. The risk team states: 'Daily 95% VaR is $2.2m; the SD is $1.0m.'",
-          "scenario_fr_md": "Vous êtes contrôleur de gestion chez Delta Bank. L'équipe risque annonce : « VaR à 95 % de 2,2 M$ par jour ; écart-type de 1,0 M$ ». ",
+          "scenario_fr_md": "Vous êtes contrôleur de gestion chez Delta Bank. L'équipe risque annonce : « VaR à 95 % de 2,2 M$ par jour ; écart-type de 1,0 M$ ».",
           "qtype": "mcq",
           "question": "Is the 95% VaR figure consistent with z = 1.65?",
           "question_fr": "La VaR à 95 % est-elle cohérente avec z = 1,65 ?",

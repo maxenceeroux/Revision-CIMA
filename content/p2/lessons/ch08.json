@@ -81,7 +81,7 @@
           "title": "Controllability and decentralisation",
           "title_fr": "Contrôlabilité et décentralisation",
           "body_md": "**Controllability principle**: judge managers only on items they can influence. Use **controllable profit** for the manager, and profit after **traceable** costs for the division as an investment.\n\n**Decentralisation** gives motivation, faster local decisions, less head-office load and management training. Its main risk is **dysfunctional decisions**: a lack of goal congruence with the group.",
-          "body_fr_md": "**Principe de contrôlabilité** : on juge un manager sur ce qu'il peut influencer. On utilise le **résultat contrôlable** pour le manager, et le résultat après coûts **traçables** pour la division.\n\n**La décentralisation** apporte motivation, décisions locales plus rapides, moins de charge pour le siège et formation des managers. Son risque principal : des **décisions dysfonctionnelles** (manque de convergence des objectifs).",
+          "body_fr_md": "**Principe de contrôlabilité** : on juge un manager sur ce qu'il peut influencer. On utilise le **résultat contrôlable** pour le manager, et le résultat après coûts **attribuables** pour la division.\n\n**La décentralisation** apporte motivation, décisions locales plus rapides, moins de charge pour le siège et formation des managers. Son risque principal : des **décisions dysfonctionnelles** (manque de convergence des objectifs).",
           "key_terms": [
             {
               "en": "controllable profit",
@@ -121,7 +121,7 @@
         {
           "type": "case",
           "scenario_md": "You are the management accountant at Alder plc. Division North reports revenue $500k, controllable costs $300k, traceable but non-controllable costs $40k (a lease fixed by head office) and apportioned head-office costs $60k.",
-          "scenario_fr_md": "Vous êtes contrôleur de gestion chez Alder plc. La division Nord a un CA de 500 k$, des coûts contrôlables de 300 k$, des coûts traçables non contrôlables de 40 k$ (un bail fixé par le siège) et des frais de siège répartis de 60 k$.",
+          "scenario_fr_md": "Vous êtes contrôleur de gestion chez Alder plc. La division Nord a un CA de 500 k$, des coûts contrôlables de 300 k$, des coûts attribuables non contrôlables de 40 k$ (un bail fixé par le siège) et des frais de siège répartis de 60 k$.",
           "qtype": "numeric",
           "question": "What is the controllable profit used to assess the division MANAGER? ($k)",
           "question_fr": "Quel est le résultat contrôlable utilisé pour juger le MANAGER de la division ? (k$)",
@@ -144,7 +144,7 @@
           "bullets_fr": [
             "Quatre centres : coûts, recettes, profit, investissement.",
             "Juger les managers sur le contrôlable uniquement.",
-            "Juger la division sur le résultat après coûts traçables.",
+            "Juger la division sur le résultat après coûts attribuables.",
             "La décentralisation motive et accélère mais risque de perdre la convergence."
           ],
           "trap_fr": "Ne pas déduire les frais de siège répartis quand la question porte sur le manager."
@@ -847,7 +847,7 @@
           "title": "Which visual for which message?",
           "title_fr": "Quel visuel pour quel message ?",
           "body_md": "- **Waterfall**: variances from budget to actual\n- **Dashboard**: 4-5 key drivers at a glance\n- **Line chart**: trends over time\n- **Map**: results by region\n- **Bar or pie**: components or comparisons (pie only for few parts that sum to a whole)\n\nMatch the chart to the question the reader is asking.",
-          "body_fr_md": "- **Cascade** : écarts du budget au réel\n- **Tableau de bord** : 4-5 indicateurs clés d'un coup d'oeil\n- **Courbe** : évolution dans le temps\n- **Carte** : résultats par région\n- **Barres ou camembert** : composition ou comparaison (camembert seulement pour peu de parts formant un tout)\n\nAdapter le graphique à la question du lecteur.",
+          "body_fr_md": "- **Cascade** : écarts du budget au réel\n- **Tableau de bord** : 4-5 indicateurs clés d'un coup d'œil\n- **Courbe** : évolution dans le temps\n- **Carte** : résultats par région\n- **Barres ou camembert** : composition ou comparaison (camembert seulement pour peu de parts formant un tout)\n\nAdapter le graphique à la question du lecteur.",
           "key_terms": [
             {
               "en": "dashboard",

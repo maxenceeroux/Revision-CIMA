@@ -73,7 +73,7 @@
           "title": "Stages and grievance",
           "title_fr": "Étapes et réclamation",
           "body_md": "Stages: informal talk, oral warning, written warning, suspension, demotion, dismissal. Minimum statutory steps: **written allegation, meeting, right of appeal**.\n\n**Discipline** starts with the employer; **grievance** starts with the employee. Health and safety: written policy for five or more employees; HSE inspects.",
-          "body_fr_md": "Étapes : entretien informel, avertissement oral, écrit, mise à pied, rétrogradation, licenciement. Minimum légal : **grief écrit, entretien, droit d'appel**.\n\n La **discipline** vient de l'employeur ; la **réclamation** (grievance) du salarié. Santé-sécurité : politique écrite à partir de cinq salariés ; le HSE contrôle.",
+          "body_fr_md": "Étapes : entretien informel, avertissement oral, écrit, mise à pied, rétrogradation, licenciement. Minimum légal : **grief écrit, entretien, droit d'appel**.\n\nLa **discipline** vient de l'employeur ; la **réclamation** (grievance) du salarié. Santé-sécurité : politique écrite à partir de cinq salariés ; le HSE contrôle.",
           "key_terms": [
             {
               "en": "grievance",
@@ -141,7 +141,7 @@
             "Minimum : grief écrit, entretien, appel.",
             "Discipline = employeur ; réclamation = salarié."
           ],
-          "trap_fr": "Confondre discipline (employeur) et grievance (salarié)."
+          "trap_fr": "Confondre discipline (employeur) et réclamation (salarié)."
         },
         {
           "type": "quiz",
@@ -201,7 +201,7 @@
               "answer": [
                 2
               ],
-              "explanation_en": "Health and Safety Executive (HSE) : l'autorité britannique de la santé et de la sécurité au travail.",
+              "explanation_en": "The Health and Safety Executive (HSE) is the UK regulator that inspects workplaces and enforces health and safety law.",
               "explanation_fr": "Health and Safety Executive (HSE) : l'autorité britannique de la santé et de la sécurité au travail."
             }
           ]
@@ -340,12 +340,12 @@
           "type": "recap",
           "bullets_en": [
             "Arbitration binds; mediation and conciliation do not.",
-            "Five fair reasons: conduct, capability, statutory bar, redundancy, SOSR.",
+            "Five fair reasons: conduct, capability, statutory bar, redundancy, some other substantial reason.",
             "Constructive dismissal = employee resigns."
           ],
           "bullets_fr": [
             "L'arbitrage contraint ; médiation et conciliation non.",
-            "Cinq motifs : conduite, capacité, interdiction légale, suppression de poste, autre motif.",
+            "Cinq motifs : conduite, capacité, interdiction légale, suppression de poste, autre motif sérieux.",
             "Licenciement implicite = le salarié démissionne."
           ],
           "trap_fr": "Ne pas confondre licenciement implicite et suppression de poste."
@@ -394,7 +394,7 @@
             {
               "qtype": "multi",
               "question": "Which THREE are fair reasons?",
-              "question_fr": "Lesquels sont trois motifs valables ?",
+              "question_fr": "Quels sont les TROIS motifs valables ?",
               "options": [
                 "Conduct",
                 "Union membership",

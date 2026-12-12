@@ -33,7 +33,7 @@
             0
           ],
           "explanation_en": "The <IR> Framework targets providers of financial capital, though others benefit.",
-          "explanation_fr": "Le cadre <IR> vise les apporteurs de capitaux financiers."
+          "explanation_fr": "Le cadre <IR> vise les apporteurs de capitaux financiers, même si d'autres en profitent."
         },
         {
           "type": "concept",
@@ -76,7 +76,7 @@
           "title": "The six capitals",
           "title_fr": "Les six capitaux",
           "body_md": "1. **Financial** (funds)\n2. **Manufactured** (buildings, equipment)\n3. **Intellectual** (patents, software, systems)\n4. **Human** (competencies, motivation)\n5. **Social and relationship** (stakeholders, brand, licence to operate)\n6. **Natural** (air, water, land, biodiversity)\n\nCapitals are **stocks** that increase, decrease or are transformed.",
-          "body_fr_md": "Six capitaux : financier, manufacturé, intellectuel, humain, social et relationnel, naturel. Ce sont des stocks qui augmentent, diminuent ou se transforment.",
+          "body_fr_md": "Six capitaux : financier, manufacturier, intellectuel, humain, social et relationnel, naturel. Ce sont des stocks qui augmentent, diminuent ou se transforment.",
           "key_terms": [
             {
               "en": "Capitals",
@@ -122,7 +122,7 @@
             "Natural capital rose"
           ],
           "options_fr": [
-            "Le capital manufacturé a augmenté",
+            "Le capital manufacturier a augmenté",
             "Le capital financier est perdu sans effet ailleurs",
             "Le capital financier s'est transformé en capital humain : la valeur dépend du résultat net sur l'ensemble des capitaux",
             "Le capital naturel a augmenté"
@@ -144,7 +144,7 @@
           "bullets_fr": [
             "L'<IR> relie stratégie, gouvernance, performance, perspectives et création de valeur.",
             "Il complète les états financiers.",
-            "Six capitaux.",
+            "Six capitaux : financier, manufacturier, intellectuel, humain, social et relationnel, naturel.",
             "Les capitaux sont des stocks qui se transforment."
           ],
           "trap_fr": "Capital intellectuel (savoirs de l'organisation) ≠ capital humain (compétences des personnes)."
@@ -165,7 +165,7 @@
               "options_fr": [
                 "Capital humain",
                 "Capital naturel",
-                "Capital manufacturé",
+                "Capital manufacturier",
                 "Capital intellectuel"
               ],
               "answer": [
@@ -182,13 +182,13 @@
                 "Human capital",
                 "Manufactured capital",
                 "Financial capital",
-                "Social capital"
+                "Social and relationship capital"
               ],
               "options_fr": [
                 "Le capital humain",
-                "Le capital manufacturé",
+                "Le capital manufacturier",
                 "Le capital financier",
-                "Le capital social"
+                "Le capital social et relationnel"
               ],
               "answer": [
                 0
@@ -207,7 +207,7 @@
                 "Financial capital"
               ],
               "options_fr": [
-                "Capital manufacturé",
+                "Capital manufacturier",
                 "Capital naturel",
                 "Capital intellectuel",
                 "Capital financier"
@@ -631,7 +631,7 @@
                 0
               ],
               "explanation_en": "Enterprise-value focus.",
-              "explanation_fr": "Focus valeur de l'entreprise."
+              "explanation_fr": "Orientation : valeur de l'entreprise."
             },
             {
               "qtype": "mcq",

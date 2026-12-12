@@ -40,7 +40,7 @@
           "title": "The process",
           "title_fr": "Le processus",
           "body_md": "A **sender** encodes a message, sends it through a **channel**, and the **receiver** decodes it. **Feedback** returns to the sender and closes the loop.\n\nCommunication has worked only if the meaning received equals the meaning intended. Feedback is how you check.",
-          "body_fr_md": "Un **émetteur** encode un message, l'envoie par un **canal**, le **récepteur** le décode. Le **feedback** revient à l'émetteur et boucle le cycle.\n\nLa communication a réussi seulement si le sens reçu est le sens voulu. Le feedback sert à le vérifier.",
+          "body_fr_md": "Un **émetteur** encode un message, l'envoie par un **canal**, le **récepteur** le décode. La **rétroaction** (feedback) revient à l'émetteur et boucle le cycle.\n\nLa communication a réussi seulement si le sens reçu est le sens voulu. La rétroaction sert à le vérifier.",
           "key_terms": [
             {
               "en": "Encoding",
@@ -72,13 +72,13 @@
             "L'encodage",
             "Le bruit",
             "Le canal",
-            "Le feedback"
+            "La rétroaction"
           ],
           "answer": [
             3
           ],
           "explanation_en": "Feedback returns to the sender to confirm understanding.",
-          "explanation_fr": "Le feedback revient à l'émetteur pour confirmer la compréhension."
+          "explanation_fr": "La rétroaction revient à l'émetteur pour confirmer la compréhension."
         },
         {
           "type": "concept",
@@ -125,7 +125,7 @@
           "title": "Tools and meetings",
           "title_fr": "Outils et réunions",
           "body_md": "Digital tools (email, messaging, video, cloud, intranet) give real-time sharing and flexibility. Data visualisation tools (Tableau, Qlik) show live KPI dashboards.\n\nMeetings: about **80% preparation, 20% execution**. Send an agenda, let the chair keep focus, issue minutes, and give each action point a named owner.",
-          "body_fr_md": "Les outils numériques (email, messagerie, visio, cloud, intranet) permettent partage en temps réel et flexibilité. Les outils de visualisation (Tableau, Qlik) montrent des tableaux de bord en direct.\n\nRéunions : environ **80 % préparation, 20 % exécution**. Agenda envoyé, président qui cadre, compte rendu, actions avec responsable nommé.",
+          "body_fr_md": "Les outils numériques (e-mail, messagerie, visio, cloud, intranet) permettent partage en temps réel et flexibilité. Les outils de visualisation (Tableau, Qlik) montrent des tableaux de bord en direct.\n\nRéunions : environ **80 % préparation, 20 % exécution**. Ordre du jour envoyé, président qui cadre, compte rendu, actions avec responsable nommé.",
           "key_terms": [
             {
               "en": "Minutes",
@@ -190,7 +190,7 @@
             "Meetings: 80% preparation; minutes and named owners."
           ],
           "bullets_fr": [
-            "Émetteur, encodage, canal, récepteur, décodage, feedback.",
+            "Émetteur, encodage, canal, récepteur, décodage, rétroaction.",
             "Bruit : environnemental, physiologique, sémantique, psychologique.",
             "Mehrabian : 7 % mots, 93 % non verbal.",
             "Réunions : 80 % préparation ; compte rendu et responsables nommés."
@@ -234,7 +234,7 @@
               ],
               "options_fr": [
                 "Moins de participants seulement",
-                "Un agenda plus long",
+                "Un ordre du jour plus long",
                 "Points d'action avec un responsable nommé",
                 "Supprimer le compte rendu"
               ],
@@ -285,7 +285,7 @@
             "Persuasion"
           ],
           "options_fr": [
-            "Le feedback",
+            "La rétroaction",
             "L'influence seulement",
             "Le bruit",
             "La persuasion"
@@ -405,8 +405,8 @@
           "scenario_md": "You are the management accountant at **Kestrel Components**. You must persuade the sales team to adopt a new expense-reporting tool. The finance director has endorsed it, two respected sales managers already use it, and the offer of a free training session ends Friday.",
           "scenario_fr_md": "Vous êtes le comptable de gestion de **Kestrel Components**. Vous devez convaincre l'équipe commerciale d'adopter un nouvel outil de notes de frais. Le directeur financier l'a approuvé, deux managers commerciaux respectés l'utilisent déjà, et la formation gratuite se termine vendredi.",
           "qtype": "mcq",
-          "question": "Which three principles are being used, in the order authority, social proof, scarcity?",
-          "question_fr": "Quels principes sont utilisés, dans l'ordre : approbation du directeur, managers qui l'utilisent, offre qui expire ?",
+          "question": "Which three principles are being used, in this order: the director's endorsement, the managers already using it, the offer that expires?",
+          "question_fr": "Quels sont les trois principes utilisés, dans l'ordre : approbation du directeur, managers qui l'utilisent déjà, offre qui expire ?",
           "options": [
             "Liking, reciprocity, commitment",
             "Commitment, social proof, authority",
@@ -840,7 +840,7 @@
           "title": "Thomas-Kilmann styles",
           "title_fr": "Les styles de Thomas-Kilmann",
           "body_md": "Two axes: assertiveness (own goals) and cooperation (others' goals).\n\n- **Competing**: high assertive, low cooperative.\n- **Avoiding**: low, low.\n- **Collaborating**: high, high (win-win).\n- **Accommodating**: low assertive, high cooperative (yield).\n- **Compromising**: middle on both; both lose something.",
-          "body_fr_md": "Deux axes : affirmation (ses objectifs) et coopération (ceux des autres).\n\n- **Competing** : affirmation forte, coopération faible.\n- **Avoiding** : faible, faible.\n- **Collaborating** : forte, forte (gagnant-gagnant).\n- **Accommodating** : affirmation faible, coopération forte (céder).\n- **Compromising** : milieu ; chacun perd un peu.",
+          "body_fr_md": "Deux axes : affirmation (ses objectifs) et coopération (ceux des autres).\n\n- **Compétition** (competing) : affirmation forte, coopération faible.\n- **Évitement** (avoiding) : faible, faible.\n- **Collaboration** (collaborating) : forte, forte (gagnant-gagnant).\n- **Accommodation** (accommodating) : affirmation faible, coopération forte (céder).\n- **Compromis** (compromising) : milieu ; chacun perd un peu.",
           "key_terms": [
             {
               "en": "Competing",
@@ -930,13 +930,13 @@
           "type": "recap",
           "bullets_en": [
             "Horizontal = same level; vertical = power and status.",
-            "TKI: competing, avoiding, collaborating, accommodating, compromising.",
+            "Thomas-Kilmann: competing, avoiding, collaborating, accommodating, compromising.",
             "Collaboration is win-win; compromise = both give something up.",
             "Suppression is short term; resolution tackles root causes."
           ],
           "bullets_fr": [
             "Horizontal = même niveau ; vertical = pouvoir et statut.",
-            "TKI : compétition, évitement, collaboration, accommodation, compromis.",
+            "Thomas-Kilmann : compétition, évitement, collaboration, accommodation, compromis.",
             "Collaboration = gagnant-gagnant ; compromis = chacun cède un peu.",
             "La suppression est court terme ; la résolution traite les causes."
           ],

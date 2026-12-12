@@ -97,7 +97,7 @@
             "Clan control"
           ],
           "options_fr": [
-            "Le feedback 360",
+            "L'évaluation à 360 degrés",
             "Le management par exception",
             "Le contrôle clanique"
           ],
@@ -242,7 +242,7 @@
           "title": "TARA appraisal",
           "title_fr": "L'évaluation TARA",
           "body_md": "**T**argets agreed, **A**ctual results monitored, **R**eview, **A**ction plan. Approaches: ranking, unstructured essay, self-rating, **360-degree** (anonymous feedback from colleagues).\n\nBarriers: annual, confrontational, paper exercise.",
-          "body_fr_md": "**T**argets convenus, **A**ctual results suivis, **R**eview, **A**ction plan. Approches : classement, récit libre, auto-évaluation, **360 degrés** (retours anonymes de collègues).\n\nObstacles : annuel, conflictuel, exercice de papier.",
+          "body_fr_md": "**T**argets (objectifs) convenus, **A**ctual results (résultats réels) suivis, **R**eview (revue), **A**ction plan (plan d'action). Approches : classement, récit libre, auto-évaluation, **360 degrés** (retours anonymes de collègues).\n\nObstacles : annuel, conflictuel, simple formalité administrative.",
           "key_terms": [
             {
               "en": "360-degree feedback",
@@ -262,15 +262,15 @@
             "Never"
           ],
           "options_fr": [
-            "Au Review",
-            "Dans l'Action plan, après le Review",
+            "À la revue (review)",
+            "Dans le plan d'action (action plan), après la revue",
             "Jamais"
           ],
           "answer": [
             1
           ],
           "explanation_en": "After reviewing the period, manager and employee agree in the Action plan the new targets for the coming period.",
-          "explanation_fr": "Après le bilan de la période, manager et salarié conviennent dans l'Action plan des nouveaux objectifs de la période suivante."
+          "explanation_fr": "Après le bilan de la période, manager et salarié conviennent dans le plan d'action des nouveaux objectifs de la période suivante."
         },
         {
           "type": "concept",
@@ -294,7 +294,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "Sales staff receive 3% of total sales they make on top of salary. Scheme?",
-          "question_fr": "Des vendeurs reçoivent 3 % de leurs ventes en plus du salaire. Schéma ?",
+          "question_fr": "Des vendeurs reçoivent 3 % de leurs ventes en plus du salaire. Quel dispositif ?",
           "options": [
             "Commission",
             "Profit sharing",
@@ -374,7 +374,7 @@
             {
               "qtype": "multi",
               "question": "Which TWO must targets be seen as for acceptance?",
-              "question_fr": "Quelles deux qualités doivent avoir les objectifs pour être acceptés ?",
+              "question_fr": "Quelles DEUX qualités doivent avoir les objectifs pour être acceptés ?",
               "options": [
                 "Achievable",
                 "Secret",
@@ -418,7 +418,7 @@
       "id": "e2-ch06-l3",
       "title": "MBO, balanced scorecard, coaching",
       "title_fr": "MBO, tableau de bord prospectif, coaching",
-      "objective_fr": "Associer mesures et perspectives du scorecard ; distinguer coaching et mentorat.",
+      "objective_fr": "Associer mesures et perspectives du tableau de bord prospectif ; distinguer coaching et mentorat.",
       "minutes": 5,
       "steps": [
         {
@@ -486,7 +486,7 @@
           "title": "Coaching vs mentoring",
           "title_fr": "Coaching et mentorat",
           "body_md": "**Coaching**: specific objectives, defined time, often by a manager. **Mentoring**: broad, impartial guidance, rarely by the line manager.\n\nScorecard drawbacks: no single overall measure; signals can conflict.",
-          "body_fr_md": "**Coaching** : objectifs précis, durée définie, souvent par un manager. **Mentorat** : conseil large et impartial, rarement par le supérieur direct.\n\nLimites du scorecard : pas de mesure globale unique ; signaux possiblement contradictoires.",
+          "body_fr_md": "**Coaching** : objectifs précis, durée définie, souvent par un manager. **Mentorat** : conseil large et impartial, rarement par le supérieur direct.\n\nLimites du tableau de bord prospectif : pas de mesure globale unique ; signaux possiblement contradictoires.",
           "key_terms": [
             {
               "en": "coaching",
@@ -550,10 +550,10 @@
           ],
           "bullets_fr": [
             "MBO : objectifs mesurables, contrôle par les résultats.",
-            "Scorecard : financier, client, processus, apprentissage.",
+            "Tableau de bord prospectif : financier, client, processus, apprentissage.",
             "Coach = précis, souvent manager ; mentor = large, rarement manager."
           ],
-          "trap_fr": "Customer satisfaction et employee satisfaction ne figurent pas parmi les huit objectifs de Drucker."
+          "trap_fr": "La satisfaction des clients et celle des salariés ne figurent pas parmi les huit objectifs de Drucker."
         },
         {
           "type": "quiz",
@@ -561,7 +561,7 @@
             {
               "qtype": "mcq",
               "question": "Which is a drawback of the balanced scorecard?",
-              "question_fr": "Quel est un inconvénient du scorecard ?",
+              "question_fr": "Quel est un inconvénient du tableau de bord prospectif ?",
               "options": [
                 "No single overall measure; conflicting signals",
                 "Ignores customers",

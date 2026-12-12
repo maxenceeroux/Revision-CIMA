@@ -16,7 +16,7 @@
           "type": "pretest",
           "qtype": "mcq",
           "question": "Which sentence shows INSIGHT rather than mere information?",
-          "question_fr": "Quelle phrase montre de l'INSIGHT et non une simple information ?",
+          "question_fr": "Quelle phrase montre de l'ANALYSE (insight) et non une simple information ?",
           "options": [
             "\"Margin fell because casing costs rose faster than prices.\"",
             "\"Margin is a ratio.\"",
@@ -33,7 +33,7 @@
             0
           ],
           "explanation_en": "Insight explains why or what it means.",
-          "explanation_fr": "L'insight explique le pourquoi ou le sens."
+          "explanation_fr": "L'analyse (insight) explique le pourquoi ou le sens."
         },
         {
           "type": "concept",
@@ -60,7 +60,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "\"We should pause the battery plant until the debt ratio is back below 40%, and I will update the board in March.\" Which 'i' is this?",
-          "question_fr": "« Pausons l'usine de batteries tant que le ratio de dette n'est pas repassé sous 40 %, et je mettrai le conseil à jour en mars. » Quel « i » ?",
+          "question_fr": "« Suspendons l'usine de batteries tant que le ratio d'endettement n'est pas repassé sous 40 % ; je ferai un point au conseil en mars. » Quel « i » ?",
           "options": [
             "Impact",
             "Insight",
@@ -82,7 +82,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Debt rose from 20m to 32m while ROCE fell to 10.5%. Anna asks: 'Can we afford the 6m plant?'\n\nWhich answer climbs the whole 4i ladder?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La dette est passée de 20 m à 32 m et le ROCE est tombé à 10,5 %. Anna demande : « Peut-on se permettre l'usine de 6 m ? »\n\nQuelle réponse monte toute l'échelle 4i ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La dette est passée de 20 m à 32 m et le ROCE est tombé à 10,5 %. Anna demande : « Peut-on se permettre l'usine de 6 m ? »\n\nQuelle réponse monte toute l'échelle 4i ?",
           "qtype": "mcq",
           "question": "Which answer is best?",
           "question_fr": "Quelle réponse est la meilleure ?",
@@ -95,7 +95,7 @@
           "options_fr": [
             "« La dette est déjà de 32 m (+12 m) et le ROCE de 10,5 % : emprunter encore resserrerait les covenants et réduirait les rendements. L'usine a une valeur stratégique, mais je recommande de l'étaler sur deux ans avec revue en fin d'année. »",
             "« La dette est de 32 m et le ROCE de 10,5 %. »",
-            "« Le gearing est la part de la dette dans le capital. »",
+            "« Le ratio d'endettement (gearing) est la part de la dette dans le capital. »",
             "« Peut-être. »"
           ],
           "answer": [
@@ -125,8 +125,8 @@
           "options_fr": [
             "« Je pense que oui. »",
             "« L'usine est à Dunmore. »",
-            "« Le capex est de 6 m. »",
-            "« Bien que le capex soit élevé, le risque est atténué par l'étalement ; je recommande donc d'y aller. »"
+            "« L'investissement est de 6 m. »",
+            "« Bien que l'investissement soit élevé, le risque est atténué par l'étalement ; je recommande donc d'y aller. »"
           ],
           "answer": [
             3
@@ -191,7 +191,7 @@
                 1
               ],
               "explanation_en": "Facts without insight stay at the bottom of the ladder.",
-              "explanation_fr": "Les faits sans insight restent en bas de l'échelle."
+              "explanation_fr": "Les faits sans analyse restent en bas de l'échelle."
             },
             {
               "qtype": "multi",
@@ -293,7 +293,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Should KD outsource casing production?' Internal cost is 7.10 a casing and an external quote is 6.20, for 250,000 casings a year.\n\nWhich answer would score more?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « KD doit-il externaliser la production de boîtiers ? » Le coût interne est de 7,10 par boîtier et le devis externe de 6,20, pour 250 000 boîtiers par an.\n\nQuelle réponse rapporterait le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « KD doit-il externaliser la production de boîtiers ? » Le coût interne est de 7,10 par boîtier et le devis externe de 6,20, pour 250 000 boîtiers par an.\n\nQuelle réponse rapporterait le plus ?",
           "qtype": "mcq",
           "question": "Which answer is stronger?",
           "question_fr": "Quelle réponse est la plus forte ?",
@@ -341,7 +341,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. You have one minute to improve a weak sentence: 'KD should improve its pricing.'\n\nWhich rewrite scores best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez une minute pour améliorer une phrase faible : « KD devrait améliorer sa politique de prix. »\n\nQuelle réécriture rapporte le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez une minute pour améliorer une phrase faible : « KD devrait améliorer sa politique de prix. »\n\nQuelle réécriture rapporte le plus ?",
           "qtype": "mcq",
           "question": "Best rewrite?",
           "question_fr": "Meilleure réécriture ?",
@@ -385,7 +385,7 @@
             {
               "qtype": "mcq",
               "question": "What does the 'S' in PEES stand for?",
-              "question_fr": "Que représente le second « S » de PEES ?",
+              "question_fr": "Que représente le « S » de PEES ?",
               "options": [
                 "Source",
                 "So what",
@@ -418,7 +418,7 @@
             },
             {
               "qtype": "truefalse",
-              "question": "True or false: a generic point worth the same as a case-linked point.",
+              "question": "True or false: a generic point is worth the same as a case-linked point.",
               "question_fr": "Vrai ou faux : un point générique vaut autant qu'un point lié au cas.",
               "options": [
                 "True",
@@ -511,7 +511,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Marcus Hale asks by email whether KD should accept a 3-year contract with a new cell supplier. You have prepared three reasons and one risk.\n\nWhich opening paragraph is best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Marcus Hale demande par email si KD doit accepter un contrat de 3 ans avec un nouveau fournisseur de cellules. Vous avez trois raisons et un risque.\n\nQuel premier paragraphe est le meilleur ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Marcus Hale demande par email si KD doit accepter un contrat de 3 ans avec un nouveau fournisseur de cellules. Vous avez trois raisons et un risque.\n\nQuel premier paragraphe est le meilleur ?",
           "qtype": "mcq",
           "question": "Best opening?",
           "question_fr": "Meilleure ouverture ?",
@@ -543,7 +543,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Your draft ends: 'There are pros and cons.' with no decision.\n\nWhich closing line fixes it?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Votre brouillon se termine par : « Il y a des avantages et des inconvénients. » sans décision.\n\nQuelle dernière ligne le corrige ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Votre brouillon se termine par : « Il y a des avantages et des inconvénients. » sans décision.\n\nQuelle dernière ligne le corrige ?",
           "qtype": "mcq",
           "question": "Best closing?",
           "question_fr": "Meilleure conclusion ?",

@@ -9,7 +9,7 @@
       "id": "e2-ch07-l1",
       "title": "Groups, teams and their traps",
       "title_fr": "Groupes, équipes et leurs pièges",
-      "objective_fr": "Distinguer groupe et équipe, citer les avantages et reconnaître groupthink, Abilene et risky shift.",
+      "objective_fr": "Distinguer groupe et équipe, citer les avantages et reconnaître pensée de groupe, paradoxe d'Abilene et glissement vers le risque.",
       "minutes": 5,
       "steps": [
         {
@@ -33,7 +33,7 @@
             1
           ],
           "explanation_en": "Groupthink = cohesion and consensus without critical testing.",
-          "explanation_fr": "Groupthink = cohésion et consensus sans examen critique."
+          "explanation_fr": "Pensée de groupe = cohésion et consensus sans examen critique."
         },
         {
           "type": "concept",
@@ -121,7 +121,7 @@
           "title": "Three group traps",
           "title_fr": "Trois pièges de groupe",
           "body_md": "**Groupthink**: strong cohesion, consensus without critical testing.\n**Risky shift**: the group takes riskier decisions than individuals would alone.\n**Abilene paradox**: the group chooses an outcome nobody wanted, each wrongly believing the others wanted it.\n\nRemedies for groupthink: critical evaluation, independent sub-groups, external testing, a leader who does not dominate.",
-          "body_fr_md": "**Groupthink** : forte cohésion, consensus sans test critique.\n**Risky shift** : le groupe prend des décisions plus risquées que chaque individu seul.\n**Paradoxe d'Abilene** : le groupe choisit un résultat que personne ne voulait, chacun croyant à tort que les autres le voulaient.\n\nRemèdes au groupthink : évaluation critique, sous-groupes indépendants, test externe, chef non dominant.",
+          "body_fr_md": "**Pensée de groupe** (groupthink) : forte cohésion, consensus sans test critique.\n**Glissement vers le risque** (risky shift) : le groupe prend des décisions plus risquées que chaque individu seul.\n**Paradoxe d'Abilene** : le groupe choisit un résultat que personne ne voulait, chacun croyant à tort que les autres le voulaient.\n\nRemèdes à la pensée de groupe : évaluation critique, sous-groupes indépendants, test externe, chef non dominant.",
           "key_terms": [
             {
               "en": "Groupthink",
@@ -153,7 +153,7 @@
             "la normalisation",
             "le paradoxe d'Abilene",
             "la synergie",
-            "le risky shift"
+            "le glissement vers le risque"
           ],
           "answer": [
             1
@@ -167,7 +167,7 @@
           "scenario_fr_md": "Vous êtes le comptable de gestion de **Brightwave Ltd**. Le conseil de cinq personnes travaille ensemble depuis 12 ans. Il approuve une acquisition coûteuse en 10 minutes. Personne ne demande de seconde évaluation et un administrateur qui doutait du prix s'est tu.",
           "qtype": "mcq",
           "question": "Which remedy best reduces the risk of groupthink here?",
-          "question_fr": "Quel remède réduit le mieux le risque de groupthink ici ?",
+          "question_fr": "Quel remède réduit le mieux le risque de pensée de groupe ici ?",
           "options": [
             "Shorten the meetings further",
             "Let the chair state the decision first",
@@ -184,7 +184,7 @@
             2
           ],
           "explanation_en": "External testing and critical evaluation counter groupthink; a dominant chair makes it worse.",
-          "explanation_fr": "Le test externe et l'évaluation critique contrent le groupthink ; un président dominant l'aggrave."
+          "explanation_fr": "Le test externe et l'évaluation critique contrent la pensée de groupe ; un président dominant l'aggrave."
         },
         {
           "type": "recap",
@@ -197,10 +197,10 @@
           "bullets_fr": [
             "Groupe = personnes en interaction ; équipe = groupe formel avec chef et résultat commun.",
             "La synergie est le bénéfice clé (2 + 2 = 5).",
-            "Groupthink = consensus sans test critique.",
-            "Risky shift = plus risqué que les individus ; Abilene = résultat que personne ne voulait."
+            "Pensée de groupe = consensus sans test critique.",
+            "Glissement vers le risque = plus risqué que les individus ; Abilene = résultat que personne ne voulait."
           ],
-          "trap_fr": "Ne confondez pas groupthink (cohésion) et Abilene (fausse croyance sur les autres)."
+          "trap_fr": "Ne confondez pas pensée de groupe (cohésion) et Abilene (fausse croyance sur les autres)."
         },
         {
           "type": "quiz",
@@ -218,7 +218,7 @@
               "options_fr": [
                 "Uniquement la paresse sociale",
                 "La synergie",
-                "Le risky shift",
+                "Le glissement vers le risque",
                 "Le conformisme"
               ],
               "answer": [
@@ -230,7 +230,7 @@
             {
               "qtype": "truefalse",
               "question": "Groupthink is reduced when a dominant leader states their preference first.",
-              "question_fr": "Le groupthink diminue quand un chef dominant annonce d'abord sa préférence.",
+              "question_fr": "La pensée de groupe diminue quand un chef dominant annonce d'abord sa préférence.",
               "options": [
                 "True",
                 "False"
@@ -243,7 +243,7 @@
                 1
               ],
               "explanation_en": "A dominant leader increases it; the leader should hold back.",
-              "explanation_fr": "Un chef dominant l'augmente ; il doit se retenir."
+              "explanation_fr": "Un chef dominant l'accentue ; il doit se retenir."
             },
             {
               "qtype": "mcq",
@@ -257,15 +257,15 @@
               ],
               "options_fr": [
                 "la dissolution",
-                "uniquement le groupthink",
+                "uniquement la pensée de groupe",
                 "un groupe de référence",
-                "le risky shift"
+                "le glissement vers le risque"
               ],
               "answer": [
                 3
               ],
               "explanation_en": "Risky shift is defined by riskier group decisions.",
-              "explanation_fr": "Le risky shift se définit par des décisions de groupe plus risquées."
+              "explanation_fr": "Le glissement vers le risque se définit par des décisions de groupe plus risquées."
             }
           ]
         }
@@ -367,7 +367,7 @@
             },
             {
               "en": "Shaper",
-              "fr": "organisateur (shaper)"
+              "fr": "meneur (shaper)"
             }
           ]
         },
@@ -407,11 +407,11 @@
             },
             {
               "en": "Team worker",
-              "fr": "coéquipier"
+              "fr": "soutien d'équipe"
             },
             {
               "en": "Implementer",
-              "fr": "réalisateur"
+              "fr": "organisateur"
             }
           ]
         },
@@ -1001,7 +1001,7 @@
               "tolerance": 0,
               "unit": "%",
               "explanation_en": "72 / 1,600 x 100 = 4.5%.",
-              "explanation_fr": "72 / 1,600 x 100 = 4,5 %."
+              "explanation_fr": "72 / 1 600 x 100 = 4,5 %."
             },
             {
               "qtype": "truefalse",

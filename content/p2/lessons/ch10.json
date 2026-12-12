@@ -40,7 +40,7 @@
           "title": "Purpose of a transfer price",
           "title_fr": "Rôle d'un prix de cession",
           "body_md": "A **transfer price (TP)** is income for the seller and a cost for the buyer. Objectives:\n\n- **goal congruence**: divisions act for the group\n- fair **performance measurement**\n- **divisional autonomy**\n- a record of internal trade\n- group **tax** minimisation, within the law\n\nA bad TP can trigger decisions that reduce group profit.",
-          "body_fr_md": "Un **prix de cession (TP)** est un produit pour le vendeur et une charge pour l'acheteur. Objectifs :\n\n- **convergence des objectifs** : les divisions agissent pour le groupe\n- **mesure de performance** équitable\n- **autonomie** des divisions\n- trace des échanges internes\n- minimisation de l'**impôt** du groupe, dans la loi\n\nUn mauvais TP peut provoquer des décisions qui réduisent le profit du groupe.",
+          "body_fr_md": "Un **prix de cession (TP)** est un produit pour le vendeur et une charge pour l'acheteur. Objectifs :\n\n- **convergence des objectifs** : les divisions agissent pour le groupe\n- **mesure de performance** équitable\n- **autonomie** des divisions\n- trace des échanges internes\n- minimisation de l'**impôt** du groupe, dans le respect de la loi\n\nUn mauvais TP peut provoquer des décisions qui réduisent le profit du groupe.",
           "key_terms": [
             {
               "en": "transfer price",
@@ -937,7 +937,7 @@
               ],
               "options_fr": [
                 "Le prix le plus bas possible",
-                "Le prix que conviendraient des parties indépendantes",
+                "Le prix dont conviendraient des parties indépendantes",
                 "Un prix fixé par le siège",
                 "Le coût complet du vendeur"
               ],

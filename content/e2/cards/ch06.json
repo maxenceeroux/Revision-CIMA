@@ -215,7 +215,7 @@
     ],
     "explanation_en": "The action plan stage follows the review interview: manager and employee agree new targets for the coming period. Targets must be understood and agreed by the employee for buy-in.",
     "explanation_fr": "Le plan d'action suit l'entretien de revue : manager et salarié conviennent de nouveaux objectifs. Les objectifs doivent être compris et acceptés par le salarié.",
-    "trap": "Targets : c'est l'étape initiale de définition, pas l'accord sur la période suivante après revue.",
+    "trap": "Objectifs : c'est l'étape initiale de définition, pas l'accord sur la période suivante après revue.",
     "question_fr": "Dans le processus d'évaluation TARA (Targets, Actual results, Review, Action plan), à quelle étape manager et salarié conviennent-ils des objectifs de la période suivante ?",
     "options_fr": [
       "Objectifs (targets)",
@@ -302,7 +302,7 @@
       2
     ],
     "explanation_en": "Appraisal helps assess competence, informs training needs, supports fair rewards, improves communication, links targets to corporate objectives and provides a basis for HR planning. It guarantees no promotion and does not replace ongoing feedback.",
-    "explanation_fr": "L'évaluation aide à mesurer la compétence, cerner les besoins de formation, fonder des récompenses équitables et planifier les RH. Elle ne garantit pas de promotion et ne remplace pas le feedback continu.",
+    "explanation_fr": "L'évaluation aide à mesurer la compétence, cerner les besoins de formation, fonder des récompenses équitables et planifier les RH. Elle ne garantit pas de promotion et ne remplace pas les retours continus.",
     "question_fr": "Lesquels sont des avantages d'un système d'évaluation de la performance pour l'ORGANISATION ? Sélectionnez les TROIS bonnes réponses.",
     "options_fr": [
       "Un processus équitable pour les décisions de récompense",

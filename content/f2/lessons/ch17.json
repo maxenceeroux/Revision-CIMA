@@ -76,7 +76,7 @@
           "title": "The related party list",
           "title_fr": "La liste des parties liées",
           "body_md": "Related: control, joint control or **significant influence**.\n- parent, subsidiaries, fellow subsidiaries\n- associates, joint ventures\n- key management personnel (KMP) and their close family\n- entities controlled by KMP\n- post-employment plans for employees\n\nNot necessarily related: bank, trade union, utility, government department, major customer, two joint venturers.",
-          "body_fr_md": "Liées : contrôle, contrôle conjoint, influence notable : parent, filiales, sociétés sœurs, associées, coentreprises, principaux dirigeants et leur famille proche, entités qu'ils contrôlent, régimes postérieurs à l'emploi. Pas nécessairement liées : banque, syndicat, administration, gros client, coentrepreneurs."
+          "body_fr_md": "Liées : contrôle, contrôle conjoint, influence notable : parent, filiales, sociétés sœurs, associées, coentreprises, principaux dirigeants et leur famille proche, entités qu'ils contrôlent, régimes postérieurs à l'emploi. Pas nécessairement liées : banque, syndicat, service public, administration, gros client, deux coentrepreneurs."
         },
         {
           "type": "check",
@@ -298,7 +298,7 @@
           "title": "Required disclosures",
           "title_fr": "Informations à fournir",
           "body_md": "For each related party:\n- nature of the relationship;\n- amount of transactions;\n- outstanding balances, terms, security and guarantees;\n- provisions for doubtful debts and the related expense.\n\nAlways: the parent and the ultimate controlling party, even with no transactions. KMP compensation: in total by category.",
-          "body_fr_md": "Pour chaque partie liée : nature de la relation, montants, soldes en cours (conditions, garanties), provisions pour créances douteuses. Toujours : parent et partie contrôlante ultime. Rémunération des dirigeants : par catégorie."
+          "body_fr_md": "Pour chaque partie liée : nature de la relation, montants, soldes en cours (conditions, garanties), provisions pour créances douteuses et charge correspondante. Toujours : parent et partie contrôlante ultime. Rémunération des dirigeants : en total et par catégorie."
         },
         {
           "type": "check",

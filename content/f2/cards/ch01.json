@@ -146,7 +146,7 @@
     "unit": "$",
     "explanation_en": "TERP = [(5 x 3.80) + (1 x 3.20)] / 6 = 22.20 / 6 = $3.70.",
     "explanation_fr": "TERP = [(5 x 3,80) + (1 x 3,20)] / 6 = 22,20 / 6 = 3,70 $.",
-    "question_fr": "Le cours des actions de Mirren plc est de 3,80 $ coupon attaché (cum rights). La société annonce une augmentation de capital avec droits préférentiels de souscription (rights issue) de 1 pour 5 au prix de 3,20 $ par action.\n\nQuel est le cours théorique après détachement du droit (theoretical ex-rights price, TERP) par action (en $, à 2 décimales) ?",
+    "question_fr": "Le cours des actions de Mirren plc est de 3,80 $ droit attaché (cum rights). La société annonce une augmentation de capital avec droits préférentiels de souscription (rights issue) de 1 pour 5 au prix de 3,20 $ par action.\n\nQuel est le cours théorique après détachement du droit (theoretical ex-rights price, TERP) par action (en $, à 2 décimales) ?",
     "trap": "Faire la moyenne simple de 3,80 et 3,20 (3,50) sans pondérer par le nombre d'actions."
   },
   {

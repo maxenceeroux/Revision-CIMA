@@ -18,8 +18,8 @@
       3
     ],
     "explanation_en": "Batches: X = 40,000/500 = 80, Y = 18,000/150 = 120. Set-ups: X = 160, Y = 480, total 640. Rate = $112,000/640 = $175 per set-up. Y = 480 x $175 = $84,000 / 18,000 units = $4.67.",
-    "explanation_fr": "Lots : X = 80, Y = 120. Réglages : X = 160, Y = 480, total 640. Taux = 112 000 / 640 = 175 $ par réglage. Y = 480 x 175 = 84 000 $ / 18 000 = 4,67 $ par unité.",
-    "trap": "3,73 $ : on répartit par nombre de lots (200) au lieu du nombre de réglages. 1,93 $ : absorption au volume (112 000 / 58 000), exactement ce que l'ABC corrige.",
+    "explanation_fr": "Lots : X = 80, Y = 120. Lancements : X = 160, Y = 480, total 640. Taux = 112 000 / 640 = 175 $ par lancement. Y = 480 x 175 = 84 000 $ / 18 000 = 4,67 $ par unité.",
+    "trap": "3,73 $ : on répartit par nombre de lots (200) au lieu du nombre de lancements. 1,93 $ : absorption au volume (112 000 / 58 000), exactement ce que l'ABC corrige.",
     "question_fr": "Halvard Ltd fabrique deux produits. Les coûts de lancement (set-up costs) de 112 000 $ ont pour inducteur le nombre de lancements.\n\n| | Produit X | Produit Y |\n|---|---|---|\n| Production annuelle (unités) | 40 000 | 18 000 |\n| Taille de lot (unités) | 500 | 150 |\n| Lancements par lot | 2 | 4 |\n\nQuel est le coût de lancement par unité du produit Y selon la méthode ABC / comptabilité par activités (activity-based costing) (à 2 décimales) ?",
     "options_fr": [
       "0,70 $",
@@ -43,7 +43,7 @@
     "tolerance": 0,
     "unit": "$",
     "explanation_en": "Unit-level: power $260,000. Batch-level: purchase orders + set-ups = $850,000. Product-sustaining: $290,000. Contribution = 4,200,000 - 260,000 - 850,000 - 290,000 = $2,800,000. Facility-sustaining rent of $620,000 is deducted afterwards, giving profit of $2,180,000.",
-    "explanation_fr": "Niveau unité : 260 000. Niveau lot : 510 000 + 340 000 = 850 000. Niveau produit : 290 000. Contribution = 4 200 000 - 1 400 000 = 2 800 000 $. Les coûts de structure (620 000) viennent ensuite (profit 2 180 000).",
+    "explanation_fr": "Niveau unité : 260 000. Niveau lot : 510 000 + 340 000 = 850 000. Niveau produit : 290 000. Marge = 4 200 000 - 1 400 000 = 2 800 000 $. Les coûts de niveau site (620 000) viennent ensuite (résultat 2 180 000).",
     "trap": "2 180 000 $ : on a aussi déduit les coûts de structure (facility-sustaining), alors qu'ils se déduisent après la contribution.",
     "question_fr": "Corvel Co utilise la hiérarchie des coûts de la méthode ABC (activity-based cost hierarchy) pour présenter une marge par niveaux. Données de l'exercice :\n\n| Élément | $ |\n|---|---|\n| Chiffre d'affaires | 4 200 000 |\n| Énergie des machines, variable selon les heures-machine | 260 000 |\n| Traitement des bons de commande | 510 000 |\n| Réglages des machines pour chaque série de production | 340 000 |\n| Modifications techniques et conception propres à certains produits | 290 000 |\n| Loyer, gardiennage et taxes de l'usine | 620 000 |\n\nQuelle est la marge après déduction des coûts de niveau unitaire, de niveau lot et de niveau produit (unit-level, batch-level, product-sustaining costs), avant les coûts de niveau site (facility-sustaining costs) ?"
   },
@@ -384,7 +384,7 @@
     "tolerance": 1,
     "unit": "$",
     "explanation_en": "Rates: $30/hour, $120/request, $25/reminder, $200/meeting, $3/km. Q = 12,000 + 840 + 225 + 1,000 + 2,400 = $16,465.",
-    "explanation_fr": "Taux : 30 $/h, 120 $/relance documents, 25 $/rappel, 200 $/réunion, 3 $/km. Q = 12 000 + 840 + 225 + 1 000 + 2 400 = 16 465 $.",
+    "explanation_fr": "Taux : 30 $/h, 120 $/demande, 25 $/relance, 200 $/réunion, 3 $/km. Q = 12 000 + 840 + 225 + 1 000 + 2 400 = 16 465 $.",
     "question_fr": "Brightwell, un cabinet de conseil fiscal, passe à la méthode ABC. Coûts annuels des activités et inducteurs :\n\n| Activité | Coût $ | Volume total de l'inducteur |\n|---|---|---|\n| Travail de conseil | 630 000 | 21 000 heures |\n| Relance des documents manquants | 36 000 | 300 demandes |\n| Relances de paiement | 12 000 | 480 relances |\n| Réunions clients | 54 000 | 270 réunions |\n| Déplacements | 27 000 | 9 000 km |\n\nLe client Q utilise 400 heures, 7 demandes, 9 relances, 5 réunions et 800 km. Quel est le coût total de service du client Q selon la méthode ABC ?"
   },
   {

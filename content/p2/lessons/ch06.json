@@ -614,7 +614,7 @@
           "title": "Money vs real",
           "title_fr": "Flux nominaux et réels",
           "body_md": "**(1 + m) = (1 + r) x (1 + i)**: money rate, real rate, general inflation.\n\n- **Money flows** (inflated) are discounted at the **money rate**.\n- **Real flows** (current prices) are discounted at the **real rate**.\n\nWith one general inflation rate, both give the **same NPV**. Never mix them.\n\n**Specific inflation**: inflate each item at its own rate, then discount at the money rate.",
-          "body_fr_md": "(1 + m) = (1 + r) x (1 + i) : taux nominal, taux réel, inflation générale. Flux nominaux (inflatés) : actualisés au taux nominal. Flux réels (prix courants) : au taux réel. Avec une seule inflation générale, la VAN est identique. Ne jamais mélanger. Inflation spécifique : on inflate chaque poste à son propre taux, puis on actualise au taux nominal.",
+          "body_fr_md": "(1 + m) = (1 + r) x (1 + i) : taux nominal, taux réel, inflation générale. Flux nominaux (inflatés) : actualisés au taux nominal. Flux réels (prix d'aujourd'hui) : au taux réel. Avec une seule inflation générale, la VAN est identique. Ne jamais mélanger. Inflation spécifique : on inflate chaque poste à son propre taux, puis on actualise au taux nominal.",
           "key_terms": [
             {
               "en": "Money (nominal) rate",
@@ -644,7 +644,7 @@
           "title": "Same NPV in real or money terms",
           "title_fr": "Même VAN en termes réels ou nominaux",
           "context_md": "A cash flow of $10,000 (current prices) arrives in year 2. General inflation 5%, real rate 4%, money rate 9.2%.",
-          "context_fr_md": "Un flux de 10 000 $ (prix courants) arrive en année 2. Inflation générale 5 %, taux réel 4 %, taux nominal 9,2 %.",
+          "context_fr_md": "Un flux de 10 000 $ (prix d'aujourd'hui) arrive en année 2. Inflation générale 5 %, taux réel 4 %, taux nominal 9,2 %.",
           "rows": [
             {
               "label": "PV using real flow and real rate",
@@ -816,7 +816,7 @@
             {
               "qtype": "numeric",
               "question": "A current-price flow of $20,000 arises in year 3 with 4% inflation. Money flow?",
-              "question_fr": "Un flux de 20 000 $ (prix courants) en année 3, inflation 4 %. Flux nominal ?",
+              "question_fr": "Un flux de 20 000 $ (prix d'aujourd'hui) en année 3, inflation 4 %. Flux nominal ?",
               "answer": [
                 22497
               ],
@@ -867,7 +867,7 @@
           ],
           "options_fr": [
             "Actualiser d'abord",
-            "Calculer l'impôt sur les prix courants puis inflater",
+            "Calculer l'impôt sur les prix d'aujourd'hui puis inflater",
             "Inflater l'amortissement fiscal",
             "Inflater produits et charges, puis calculer l'impôt sur les flux nominaux"
           ],
@@ -913,7 +913,7 @@
           "title": "A complete money-terms NPV",
           "title_fr": "Une VAN complète en termes nominaux",
           "context_md": "Asset $60,000 at T0, sold for $12,000 at T2. Net inflow $25,000 a year in current prices, inflating 4% a year. Tax 30% (50/50). Allowances 25% RB. Money cost of capital 10%.",
-          "context_fr_md": "Actif 60 000 $ en T0, vendu 12 000 $ en T2. Flux net de 25 000 $ par an en prix courants, inflation 4 % par an. Impôt 30 % (50/50). Déduction 25 % dégressif. Coût du capital nominal 10 %.",
+          "context_fr_md": "Actif 60 000 $ en T0, vendu 12 000 $ en T2. Flux net de 25 000 $ par an en prix d'aujourd'hui, inflation 4 % par an. Impôt 30 % (50/50). Déduction 25 % dégressif. Coût du capital nominal 10 %.",
           "rows": [
             {
               "label": "Money inflow T1",
@@ -1063,7 +1063,7 @@
             {
               "qtype": "numeric",
               "question": "Current-price inflow $50,000 in year 2, inflation 3%. Money inflow?",
-              "question_fr": "Flux en prix courants 50 000 $ en année 2, inflation 3 %. Flux nominal ?",
+              "question_fr": "Flux en prix d'aujourd'hui 50 000 $ en année 2, inflation 3 %. Flux nominal ?",
               "answer": [
                 53045
               ],

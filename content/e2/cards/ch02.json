@@ -18,11 +18,11 @@
       1
     ],
     "explanation_en": "The traditional model is built on four linked aspects: define value, create value, deliver value and capture (and share) residual value. They must connect and align with each other and with the operating environment.",
-    "explanation_fr": "Le modèle traditionnel repose sur quatre aspects liés : définir, créer, délivrer et capter (et partager) la valeur résiduelle. Ils doivent être cohérents entre eux et avec l'environnement.",
+    "explanation_fr": "Le modèle traditionnel repose sur quatre aspects liés : définir, créer, livrer et capter (et partager) la valeur résiduelle. Ils doivent être cohérents entre eux et avec l'environnement.",
     "question_fr": "Quelle liste donne les quatre aspects clés du modèle économique traditionnel (business model) ?",
     "options_fr": [
       "Planifier la valeur, produire la valeur, vendre la valeur, rendre compte de la valeur",
-      "Définir la valeur, créer la valeur, délivrer la valeur, capter la valeur",
+      "Définir la valeur, créer la valeur, livrer la valeur, capter la valeur",
       "Identifier la valeur, fixer son prix, la promouvoir, la protéger",
       "Créer la valeur, la stocker, la transférer, la taxer"
     ]
@@ -46,13 +46,13 @@
       0
     ],
     "explanation_en": "Creating value is about how resources are sourced and turned into outputs that customers want, so supplier relationships are central. Delivering value concerns segments and channels.",
-    "explanation_fr": "Créer la valeur, c'est sourcer des ressources et les transformer en produits souhaités : les relations fournisseurs sont centrales. Délivrer concerne segments et canaux.",
-    "trap": "Délivrer la valeur : le produit est certes proposé aux clients, mais l'activité décrite est l'approvisionnement.",
+    "explanation_fr": "Créer la valeur, c'est sourcer des ressources et les transformer en produits souhaités : les relations fournisseurs sont centrales. Livrer concerne segments et canaux.",
+    "trap": "Livrer la valeur : le produit est certes proposé aux clients, mais l'activité décrite est l'approvisionnement.",
     "question_fr": "Une chaîne de supermarchés travaille avec ses fournisseurs pour s'approvisionner en une gamme de qualité qui répond aux besoins des clients et les anticipe.\nQuel aspect du modèle économique cette activité représente-t-elle principalement ?",
     "options_fr": [
       "Créer la valeur",
       "Définir la valeur",
-      "Délivrer la valeur",
+      "Livrer la valeur",
       "Capter la valeur"
     ]
   },
@@ -105,7 +105,7 @@
     "explanation_en": "Low interest and high power means the stakeholder is kept satisfied: it will not intervene unless its stake is threatened, but it could.",
     "explanation_fr": "Faible intérêt et fort pouvoir : on maintient la partie prenante satisfaite ; elle n'interviendra que si son enjeu est menacé, mais elle le peut.",
     "trap": "Choisir effort minimal en oubliant que le pouvoir est élevé.",
-    "question_fr": "Une administration fiscale s'intéresse peu à la stratégie courante d'un industriel, mais pourrait user de ses pouvoirs si elle voyait un risque pour la conformité.\nQuelle stratégie de Mendelow convient à ce partie prenante ?",
+    "question_fr": "Une administration fiscale s'intéresse peu à la stratégie courante d'un industriel, mais pourrait user de ses pouvoirs si elle voyait un risque pour la conformité.\nQuelle stratégie de Mendelow convient à cette partie prenante ?",
     "options_fr": [
       "Tenir informé",
       "Acteur clé",
@@ -501,7 +501,7 @@
     ],
     "explanation_en": "The operating model is the HOW (design, build, test and deliver value propositions). The business model is the WHAT, the value model deals with what constitutes value, and the transformation model covers the roadmap of change.",
     "explanation_fr": "Le modèle opérationnel est le COMMENT. Le modèle économique est le QUOI, le modèle de valeur définit ce qu'est la valeur, le modèle de transformation couvre la feuille de route du changement.",
-    "trap": "Business model : il décrit ce qui fait tourner l'entreprise (le quoi), pas le comment.",
+    "trap": "Modèle économique (business model) : il décrit ce qui fait tourner l'entreprise (le quoi), pas le comment.",
     "question_fr": "Dans le cadre à cinq modèles de Christison et Choo, quel modèle décrit COMMENT l'entreprise fonctionne, en couvrant processus, données, systèmes technologiques, personnes et gouvernance des capacités ?",
     "options_fr": [
       "Modèle opérationnel (operating model)",

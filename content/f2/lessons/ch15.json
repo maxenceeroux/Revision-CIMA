@@ -40,7 +40,7 @@
           "title": "Indirect method, group version",
           "title_fr": "Méthode indirecte, version groupe",
           "body_md": "Start from **profit before tax**, then:\n- **deduct** share of associate profit;\n- **add** finance costs, depreciation, impairment, losses on disposal;\n- then adjust for working capital: inventory/receivables increase = outflow; payables increase = inflow.\n\nResult: **cash generated from operations**, before interest and tax paid.",
-          "body_fr_md": "On part du résultat avant impôt : on déduit la quote-part des associées, on ajoute charges financières, amortissements, dépréciations, pertes de cession, puis on ajuste le BFR. Hausse des stocks/créances = sortie ; hausse des dettes = entrée.",
+          "body_fr_md": "On part du résultat avant impôt : on déduit la quote-part des associées, on ajoute charges financières, amortissements, dépréciations, pertes de cession, puis on ajuste le BFR. Hausse des stocks/créances = sortie ; hausse des dettes = entrée. Résultat : trésorerie générée par l'exploitation, avant intérêts et impôt payés.",
           "key_terms": [
             {
               "en": "Cash generated from operations",
@@ -346,7 +346,7 @@
               "formula": "200+50-215",
               "value": 35,
               "unit": "$k",
-              "explain_fr": "o/v + résultat - clôture. Financement.",
+              "explain_fr": "Ouverture + résultat - clôture. Financement.",
               "blank": false,
               "tolerance": 0
             },
@@ -356,7 +356,7 @@
               "formula": "300+45-320",
               "value": 25,
               "unit": "$k",
-              "explain_fr": "o/v + résultat - clôture. Investissement.",
+              "explain_fr": "Ouverture + résultat - clôture. Investissement.",
               "blank": false,
               "tolerance": 0
             }
@@ -428,7 +428,7 @@
             "Montant manquant = ouverture + charge - clôture.",
             "Dividende NCI : financement ; associée : investissement.",
             "Inclure les soldes apportés par une filiale acquise.",
-            "Intérêts payés : on utilise l'accrual."
+            "Intérêts payés : tenir compte des intérêts courus, pas seulement de la charge."
           ],
           "trap_fr": "Ne pas oublier les soldes acquis."
         },
@@ -604,7 +604,7 @@
           "title": "Cash and cash equivalents",
           "title_fr": "Trésorerie et équivalents",
           "body_md": "Cash equivalents: short-term (about 3 months or less from acquisition), readily convertible, insignificant risk of value change.\n\nBank overdrafts repayable on demand are part of cash management and are deducted. A deposit of 6 months is not a cash equivalent.",
-          "body_fr_md": "Équivalents de trésorerie : placements à court terme (environ 3 mois ou moins), facilement convertibles. Les découverts remboursables à vue sont inclus en déduction. Un dépôt à 6 mois n'en est pas un."
+          "body_fr_md": "Équivalents de trésorerie : placements à court terme (environ 3 mois ou moins), facilement convertibles et soumis à un risque négligeable de changement de valeur. Les découverts remboursables à vue sont inclus en déduction. Un dépôt à 6 mois n'en est pas un."
         },
         {
           "type": "case",

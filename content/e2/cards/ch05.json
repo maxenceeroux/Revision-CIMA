@@ -244,7 +244,7 @@
     ],
     "explanation_en": "A grievance arises when an employee feels superiors or colleagues are treating them wrongly (unfair appraisal, discrimination, blocked advancement). Discipline is the employer's action against employee misconduct.",
     "explanation_fr": "Une réclamation naît quand un salarié s'estime mal traité par ses supérieurs ou collègues. La discipline est l'action de l'employeur contre un manquement du salarié.",
-    "trap": "Confondre grievance et discipline : le premier vient du salarié, le second de l'employeur.",
+    "trap": "Confondre réclamation (grievance) et discipline : la première vient du salarié, la seconde de l'employeur.",
     "question_fr": "Une salariée estime que sa dernière évaluation était injuste et qu'on lui a refusé une promotion à cause de son sexe.\nQuelle procédure doit-elle utiliser ?",
     "options_fr": [
       "La procédure disciplinaire",
@@ -361,7 +361,7 @@
       1
     ],
     "explanation_en": "Constructive dismissal is resignation by the employee because the employer's conduct was sufficient to be deemed to have terminated the contract. Wrongful dismissal is dismissal without notice, in breach of contract.",
-    "explanation_fr": "Le licenciement implicite est la démission du salarié provoquée par un comportement de l'employeur équivalant à une rupture du contrat. Le licenciement abusif est un licenciement sans préavis, en violation du contrat.",
+    "explanation_fr": "Le licenciement implicite est la démission du salarié provoquée par un comportement de l'employeur équivalant à une rupture du contrat. Le licenciement irrégulier (wrongful dismissal) est un licenciement sans préavis, en violation du contrat.",
     "question_fr": "Un employeur réduit à plusieurs reprises le salaire d'une salariée sans accord et l'humilie publiquement. Elle démissionne et soutient que la conduite de l'employeur a mis fin au contrat.\nComment l'appelle-t-on ?",
     "options_fr": [
       "Licenciement économique (redundancy)",
@@ -389,7 +389,7 @@
       0
     ],
     "explanation_en": "Redundancy grounds are cessation of the business, cessation in the place of work, or cessation of the type of work. Lateness and refusal of instructions are conduct matters. The duty to consult applies when 20 or more redundancies are proposed within 90 days.",
-    "explanation_fr": "Les motifs de redundancy : cessation de l'entreprise, du site ou du type de travail. Retards et refus relèvent de la conduite. L'obligation de consulter s'applique à partir de 20 suppressions sur 90 jours.",
+    "explanation_fr": "Les motifs de licenciement économique : cessation de l'entreprise, du site ou du type de travail. Retards et refus relèvent de la conduite. L'obligation de consulter s'applique à partir de 20 suppressions sur 90 jours.",
     "question_fr": "Dans lequel des cas suivants un licenciement économique (redundancy) est-il normalement justifié ?",
     "options_fr": [
       "Le type de travail pour lequel le salarié était employé a cessé",
@@ -446,12 +446,12 @@
       2
     ],
     "explanation_en": "Calculative: voluntary effort in exchange for identifiable rewards. Coercive: employees feel forced and rewards inadequate. Cooperative: employees contribute more than expected and commitment is linked to achievement.",
-    "explanation_fr": "Calculé : effort volontaire en échange de récompenses identifiables. Coercitif : sentiment de contrainte. Coopératif : on contribue au-delà de l'attendu.",
+    "explanation_fr": "Calculateur : effort volontaire en échange de récompenses identifiables. Coercitif : sentiment de contrainte. Coopératif : on contribue au-delà de l'attendu.",
     "question_fr": "Une salariée travaille volontairement en échange d'un ensemble identifiable de récompenses. Si ces récompenses augmentaient, son engagement augmenterait probablement aussi.\nQuel type de contrat psychologique (Rousseau et Greller) est-ce ?",
     "options_fr": [
       "Coercitif",
       "Coopératif",
-      "Calculé (calculative)",
+      "Calculateur (calculative)",
       "Collaboratif"
     ]
   },

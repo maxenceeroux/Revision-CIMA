@@ -18,7 +18,7 @@
       3
     ],
     "explanation_en": "Evaluate, assess, advise, recommend and review are level 5.",
-    "explanation_fr": "Évaluer, apprécier, conseiller, recommander, réviser : niveau 5.",
+    "explanation_fr": "Évaluer, apprécier, conseiller, recommander, réexaminer (review) : niveau 5.",
     "question_fr": "Quel verbe est de niveau 5 dans la hiérarchie CIMA ?",
     "options_fr": [
       "Calculer",
@@ -46,7 +46,7 @@
       0
     ],
     "explanation_en": "Apply, calculate, conduct, demonstrate, prepare, reconcile are level 3.",
-    "explanation_fr": "Appliquer, calculer, mener, démontrer, préparer, réconcilier : niveau 3.",
+    "explanation_fr": "Appliquer, calculer, mener, démontrer, préparer, rapprocher (reconcile) : niveau 3.",
     "question_fr": "Quel verbe est de niveau 3 (application) ?",
     "options_fr": [
       "Préparer",

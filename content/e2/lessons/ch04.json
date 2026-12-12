@@ -245,8 +245,8 @@
           "type": "concept",
           "title": "Herzberg and Maslow",
           "title_fr": "Herzberg et Maslow",
-          "body_md": "**Herzberg**: **hygiene factors** (pay, conditions, security) prevent dissatisfaction; **motivators** (recognition, growth, achievement) motivate.\n\n**Maslow**: needs are a hierarchy; a lower unmet need (safety) blocks higher offers (development).",
-          "body_fr_md": "**Herzberg** : les **facteurs d'hygiène** (salaire, conditions, sécurité) évitent l'insatisfaction ; les **motivateurs** (reconnaissance, évolution, accomplissement) motivent.\n\n**Maslow** : les besoins sont hiérarchisés ; un besoin inférieur non satisfait (sécurité) bloque les offres supérieures (développement).",
+          "body_md": "**Herzberg**: **hygiene factors** (pay, conditions, supervision) prevent dissatisfaction; **motivators** (recognition, growth, achievement) motivate.\n\n**Maslow**: needs are a hierarchy; a lower unmet need (safety) blocks higher offers (development).",
+          "body_fr_md": "**Herzberg** : les **facteurs d'hygiène** (salaire, conditions, encadrement) évitent l'insatisfaction ; les **motivateurs** (reconnaissance, évolution, accomplissement) motivent.\n\n**Maslow** : les besoins sont hiérarchisés ; un besoin inférieur non satisfait (sécurité) bloque les offres supérieures (développement).",
           "key_terms": [
             {
               "en": "hygiene factors",
@@ -400,16 +400,16 @@
             {
               "qtype": "mcq",
               "question": "Rigid rules and clear hierarchy fit a...",
-              "question_fr": "Règles rigides et hiérarchie claire conviennent à une structure...",
+              "question_fr": "Règles rigides et hiérarchie claire conviennent à...",
               "options": [
                 "Organic structure",
                 "Virtual team",
                 "Mechanistic structure"
               ],
               "options_fr": [
-                "Organique",
-                "Équipe virtuelle",
-                "Mécaniste"
+                "Une structure organique",
+                "Une équipe virtuelle",
+                "Une structure mécaniste"
               ],
               "answer": [
                 2
@@ -453,8 +453,8 @@
           "type": "concept",
           "title": "Styles and the grid",
           "title_fr": "Styles et grille",
-          "body_md": "**McGregor**: Theory X (people dislike work, need control) vs Theory Y. **Lewin**: autocratic, democratic, laissez-faire.\n\n**Blake and Mouton** (production, people): (9,1) task, (1,9) country club, (1,1) impoverished, (5,5) middle road, (9,9) team. No one best style.",
-          "body_fr_md": "**McGregor** : théorie X (les gens fuient le travail, il faut les contrôler) vs théorie Y. **Lewin** : autocratique, démocratique, laisser-faire.\n\n**Blake et Mouton** (production, personnes) : (9,1) tâche, (1,9) club de campagne, (1,1) appauvri, (5,5) compromis, (9,9) équipe. Pas de style unique idéal.",
+          "body_md": "**McGregor**: Theory X (people dislike work, need control) vs Theory Y. **Lewin**: authoritarian, democratic, laissez-faire.\n\n**Blake and Mouton** (production, people): (9,1) task, (1,9) country club, (1,1) impoverished, (5,5) middle road, (9,9) team. No one best style.",
+          "body_fr_md": "**McGregor** : théorie X (les gens fuient le travail, il faut les contrôler) vs théorie Y. **Lewin** : autoritaire, démocratique, laisser-faire.\n\n**Blake et Mouton** (production, personnes) : (9,1) tâche, (1,9) club de campagne, (1,1) appauvri, (5,5) compromis, (9,9) équipe. Pas de style unique idéal.",
           "key_terms": [
             {
               "en": "Theory X / Y",
@@ -493,7 +493,7 @@
           "title": "Contingency and Goleman",
           "title_fr": "Contingence et Goleman",
           "body_md": "**Adair**: balance task, group and individual needs. **Fiedler**: favourability = leader-member relations + task structure + position power. **Bennis**: transactional vs transformational. **Goleman**: visionary, coaching, affiliative, democratic, pacesetting, commanding (crises only).",
-          "body_fr_md": "**Adair** : équilibrer tâche, groupe, individu. **Fiedler** : favorabilité = relations leader-membres + structure de la tâche + pouvoir de position. **Bennis** : transactionnel vs transformationnel. **Goleman** : visionnaire, coach, affiliatif, démocratique, pacesetter, directif (crises seulement).",
+          "body_fr_md": "**Adair** : équilibrer tâche, groupe, individu. **Fiedler** : favorabilité = relations leader-membres + structure de la tâche + pouvoir de position. **Bennis** : transactionnel vs transformationnel. **Goleman** : visionnaire, coaching, affiliatif, démocratique, meneur d'allure (pacesetting), directif (crises seulement).",
           "key_terms": [
             {
               "en": "transformational",
@@ -539,7 +539,7 @@
             "Keep commanding: it is always best"
           ],
           "options_fr": [
-            "Passer progressivement à un style démocratique ou coaching, en impliquant les clés",
+            "Passer progressivement à un style démocratique ou coaching, en impliquant les collaborateurs clés",
             "Passer au laisser-faire total",
             "Continuer à commander : c'est toujours le mieux"
           ],

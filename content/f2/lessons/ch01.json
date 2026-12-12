@@ -263,7 +263,7 @@
             },
             {
               "en": "Cum rights",
-              "fr": "coupon attaché"
+              "fr": "droit attaché"
             }
           ]
         },
@@ -285,7 +285,7 @@
           "title": "The theoretical ex-rights price",
           "title_fr": "Le cours théorique ex-droit",
           "body_md": "**TERP = [(N x cum rights price) + issue price] / (N + 1)**\n\nN = old shares needed per new share. It is a **weighted** average, not a simple average of two prices.\n\nValue of a right per **existing** share = (TERP - issue price) / N.",
-          "body_fr_md": "TERP = [(N x cours coupon attaché) + prix d'émission] / (N + 1), N = anciennes actions par action nouvelle. Moyenne pondérée, pas moyenne simple des deux prix. Valeur du droit par action existante = (TERP - prix d'émission) / N.",
+          "body_fr_md": "TERP = [(N x cours droit attaché) + prix d'émission] / (N + 1), N = anciennes actions par action nouvelle. Moyenne pondérée, pas moyenne simple des deux prix. Valeur du droit par action existante = (TERP - prix d'émission) / N.",
           "key_terms": [
             {
               "en": "TERP",
@@ -298,7 +298,7 @@
           "title": "TERP and rights",
           "title_fr": "TERP et droits",
           "context_md": "Shares trade at $6.00 cum rights. The company makes a 1 for 4 rights issue at $4.80, with 8,000,000 shares in issue.",
-          "context_fr_md": "Cours 6,00 $ coupon attaché. Émission 1 pour 4 à 4,80 $, 8 000 000 d'actions en circulation.",
+          "context_fr_md": "Cours 6,00 $ droit attaché. Émission 1 pour 4 à 4,80 $, 8 000 000 d'actions en circulation.",
           "rows": [
             {
               "label": "Weighted value of old shares",
@@ -306,7 +306,7 @@
               "formula": "4 x 6.00",
               "value": 24.0,
               "unit": "$",
-              "explain_fr": "Quatre actions existantes au cours coupon attaché.",
+              "explain_fr": "Quatre actions existantes au cours droit attaché.",
               "blank": false,
               "tolerance": 0
             },
@@ -414,7 +414,7 @@
         {
           "type": "case",
           "scenario_md": "You are the finance manager of Tolan plc (shares $2.40 cum rights). A director says: 'The rights issue price is below market, so existing shareholders lose out.'",
-          "scenario_fr_md": "Vous êtes responsable financier de Tolan plc (cours 2,40 $ coupon attaché). Un administrateur dit : « Le prix d'émission est inférieur au marché : les actionnaires existants perdent. »",
+          "scenario_fr_md": "Vous êtes responsable financier de Tolan plc (cours 2,40 $ droit attaché). Un administrateur dit : « Le prix d'émission est inférieur au marché : les actionnaires existants perdent. »",
           "qtype": "mcq",
           "question": "What is the best reply?",
           "question_fr": "Quelle est la meilleure réponse ?",
@@ -445,7 +445,7 @@
             "Taking up or selling rights leaves shareholder wealth unchanged."
           ],
           "bullets_fr": [
-            "TERP = [(N x cours coupon attaché) + prix d'émission] / (N + 1).",
+            "TERP = [(N x cours droit attaché) + prix d'émission] / (N + 1).",
             "Actions nouvelles = anciennes / N ; fonds = nouvelles x prix.",
             "Valeur du droit par action = (TERP - prix d'émission) / N.",
             "Souscrire ou vendre les droits ne change pas la richesse."
@@ -526,7 +526,7 @@
           "options_fr": [
             "La valeur nominale",
             "L'enchère la plus haute",
-            "Le cours coupon attaché",
+            "Le cours droit attaché",
             "Un prix de référence unique (strike)"
           ],
           "answer": [
@@ -584,7 +584,7 @@
           "key_terms": [
             {
               "en": "Strike price",
-              "fr": "prix d'exercice / prix de référence"
+              "fr": "prix de référence (prix unique retenu)"
             }
           ]
         },
@@ -745,7 +745,7 @@
               "options_fr": [
                 "le prix unique retenu",
                 "leur propre offre",
-                "le cours coupon attaché",
+                "le cours droit attaché",
                 "la valeur nominale"
               ],
               "answer": [

@@ -9,7 +9,7 @@
       "id": "mcs-ch01-l1",
       "title": "What the MCS really is",
       "title_fr": "Ce qu'est vraiment le MCS",
-      "objective_fr": "Décrire le format du MCS : examen écrit, rôle de Finance Manager, tâches chronométrées et verrouillées.",
+      "objective_fr": "Décrire le format du MCS : examen écrit, rôle de responsable financier (Finance Manager), tâches chronométrées et verrouillées.",
       "minutes": 5,
       "steps": [
         {
@@ -40,7 +40,7 @@
           "title": "A role, not a quiz",
           "title_fr": "Un rôle, pas un QCM",
           "body_md": "In the MCS you are a **Finance Manager** in a fictional organisation. You answer tasks as that person: emails to a director, memos to a board, briefing notes.\n\nThe case is **synoptic**: E2, P2 and F2 knowledge mix inside one scenario. You never see a label like 'this is a P2 question'.\n\nMarkers reward *application to this case*, not recited theory.",
-          "body_fr_md": "Au MCS vous êtes **Finance Manager** d'une organisation fictive. Vous répondez aux tâches sous ce rôle (email, note, rapport). Le cas est **synoptique** : E2, P2 et F2 se mêlent, sans étiquette. On récompense l'application au cas, pas la théorie récitée.",
+          "body_fr_md": "Au MCS, vous êtes **responsable financier (Finance Manager)** d'une organisation fictive. Vous répondez aux tâches sous ce rôle (email, note, rapport). Le cas est **synoptique** : E2, P2 et F2 se mêlent, sans étiquette. On récompense l'application au cas, pas la théorie récitée.",
           "key_terms": [
             {
               "en": "synoptic",
@@ -115,7 +115,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. The CEO, Anna Lindqvist, emails you in the exam: 'Our battery supplier has just raised prices by 6%. Tell me what it means for us.' You have 45 minutes for three sub-requirements.\n\nWhich opening would a marker reward most?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG, Anna Lindqvist, vous écrit pendant l'examen : « Notre fournisseur de batteries augmente ses prix de 6 %. Dites-moi ce que cela signifie pour nous. » Vous avez 45 minutes pour trois sous-consignes.\n\nQuelle ouverture un correcteur récompenserait-il le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG, Anna Lindqvist, vous écrit pendant l'examen : « Notre fournisseur de batteries augmente ses prix de 6 %. Dites-moi ce que cela signifie pour nous. » Vous avez 45 minutes pour trois sous-consignes.\n\nQuelle ouverture un correcteur récompenserait-il le plus ?",
           "qtype": "mcq",
           "question": "Which opening would score best?",
           "question_fr": "Quelle ouverture obtiendrait le plus de points ?",
@@ -140,7 +140,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Revenue is about 112m. Compare two ways to prepare for the exam.\n\nWhich preparation matches how the MCS is marked?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Le CA est d'environ 112 m. Comparez deux façons de se préparer.\n\nLaquelle correspond à la manière dont le MCS est noté ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Le CA est d'environ 112 m. Comparez deux façons de se préparer.\n\nLaquelle correspond à la manière dont le MCS est noté ?",
           "qtype": "mcq",
           "question": "Which preparation is best?",
           "question_fr": "Quelle préparation est la meilleure ?",
@@ -171,7 +171,7 @@
             "Marks reward application to the case, not theory."
           ],
           "bullets_fr": [
-            "Le MCS est un examen écrit, synoptique, corrigé par des humains, dans le rôle de Finance Manager.",
+            "Le MCS est un examen écrit, synoptique, corrigé par des humains, dans le rôle de responsable financier (Finance Manager).",
             "Le pre-seen s'étudie ; l'unseen arrive le jour J et change les faits.",
             "Tâches chronométrées et verrouillées : pas de retour.",
             "Les points récompensent l'application au cas, pas la théorie."
@@ -341,7 +341,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc. Tom Reyes (Sales Director) asks: 'Should we match a rival's 8% discount on motors?' You have written two answers with 20 minutes left.\n\nWhich would score more?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc. Tom Reyes (directeur commercial) demande : « Doit-on s'aligner sur la remise de 8 % d'un concurrent sur les moteurs ? » Vous avez deux réponses possibles avec 20 minutes restantes.\n\nLaquelle rapporterait le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc. Tom Reyes (directeur commercial) demande : « Doit-on s'aligner sur la remise de 8 % d'un concurrent sur les moteurs ? » Vous avez deux réponses possibles avec 20 minutes restantes.\n\nLaquelle rapporterait le plus ?",
           "qtype": "mcq",
           "question": "Which answer earns more marks?",
           "question_fr": "Quelle réponse rapporte le plus de points ?",
@@ -512,7 +512,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "A task asks you to brief the board on a project running late and over budget. Which core activity is mainly tested?",
-          "question_fr": "Une tâche demande de briefer le conseil sur un projet en retard et en dépassement. Quelle activité clé est surtout testée ?",
+          "question_fr": "Une tâche demande de informer le conseil sur un projet en retard et en dépassement. Quelle activité clé est surtout testée ?",
           "options": [
             "B: implement decisions",
             "None: it is just writing",
@@ -564,7 +564,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Tasks you might see: (1) assess a 4m investment in a new motor line; (2) explain why gross margin fell; (3) handle Priya Nair's complaint about unfair targets.\n\nA candidate writes only calculations for all three. Where will she lose the most marks?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâches possibles : (1) évaluer un investissement de 4 m dans une nouvelle ligne ; (2) expliquer la baisse de marge brute ; (3) traiter la plainte de Priya Nair sur des objectifs injustes.\n\nUne candidate ne fait que des calculs pour les trois. Où perd-elle le plus de points ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâches possibles : (1) évaluer un investissement de 4 m dans une nouvelle ligne ; (2) expliquer la baisse de marge brute ; (3) traiter la plainte de Priya Nair sur des objectifs injustes.\n\nUne candidate ne fait que des calculs pour les trois. Où perd-elle le plus de points ?",
           "qtype": "mcq",
           "question": "Where is the biggest loss?",
           "question_fr": "Où la perte est-elle la plus forte ?",
@@ -589,7 +589,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. You wrote this to the FD about the new motor line: 'NPV is +0.4m.' Nothing else.\n\nWhat is the best way to strengthen it?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez écrit au DF sur la nouvelle ligne : « VAN = +0,4 m. » Rien d'autre.\n\nComment le renforcer au mieux ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Vous avez écrit au DF sur la nouvelle ligne : « VAN = +0,4 m. » Rien d'autre.\n\nComment le renforcer au mieux ?",
           "qtype": "mcq",
           "question": "How should it be improved?",
           "question_fr": "Comment l'améliorer ?",

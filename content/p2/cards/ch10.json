@@ -417,7 +417,7 @@
       1
     ],
     "explanation_en": "By charging the Rovanian subsidiary high prices for goods or services supplied by other group companies, cash flows out of Rovania as payments for purchases rather than as dividends.",
-    "explanation_fr": "Facturer des prix de cession élevés à la filiale de Rovania pour les biens qu'elle achète au groupe : l'argent sort sous forme de paiements, pas de dividendes.",
+    "explanation_fr": "Facturer des prix de cession élevés à la filiale rovanienne pour les biens qu'elle achète au groupe : l'argent sort sous forme de paiements, pas de dividendes.",
     "question_fr": "Le gouvernement de Rovanie a imposé des limites strictes aux dividendes que les sociétés locales peuvent verser à leurs sociétés mères étrangères. Une multinationale disposant d'une filiale rovanienne rentable souhaite faire sortir de la trésorerie du pays.\n\nQuelle action sur les prix de cession internes (transfer pricing) permettrait d'y parvenir, si les règles de pleine concurrence (arm's length) ne l'empêchent pas ?",
     "options_fr": [
       "Facturer des prix bas pour les biens vendus à la filiale rovanienne",
@@ -650,7 +650,7 @@
     "options_fr": [
       "Le prix de cession interne optimal est le prix de marché moins 2 $",
       "Le prix de cession interne optimal est le coût variable de production",
-      "L'acheteur ne devrait acheter en interne que si sa recette marginale nette est au moins égale au prix de cession",
+      "L'acheteur ne devrait acheter en interne que si sa revenu marginal net est au moins égale au prix de cession",
       "La division vendeuse devrait être obligée de fournir en interne à n'importe quel prix"
     ]
   }

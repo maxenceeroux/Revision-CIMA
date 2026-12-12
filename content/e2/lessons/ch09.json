@@ -81,7 +81,7 @@
           "title": "Life cycles",
           "title_fr": "Cycles de vie",
           "body_md": "**Gido and Clements**: 1 identify a need (feasibility, PID), 2 develop a solution, 3 implement, 4 complete.\n\n**PMI**: initiating, planning, executing, controlling, closing.\n\nBoth start with a need or idea and finish with delivery and review.",
-          "body_fr_md": "**Gido et Clements** : 1 identifier un besoin (faisabilité, PID), 2 développer une solution, 3 mettre en oeuvre, 4 achever.\n\n**PMI** : initialisation, planification, exécution, contrôle, clôture.\n\nLes deux commencent par un besoin et finissent par la livraison et le bilan.",
+          "body_fr_md": "**Gido et Clements** : 1 identifier un besoin (faisabilité, PID), 2 développer une solution, 3 mettre en œuvre, 4 achever.\n\n**PMI** : initialisation, planification, exécution, contrôle, clôture.\n\nLes deux commencent par un besoin et finissent par la livraison et le bilan.",
           "key_terms": [
             {
               "en": "Initiating",
@@ -220,7 +220,7 @@
               ],
               "options_fr": [
                 "contrôler",
-                "mettre en oeuvre",
+                "mettre en œuvre",
                 "identifier un besoin",
                 "achever"
               ],
@@ -246,7 +246,7 @@
                 0
               ],
               "explanation_en": "Measurable targets are the core of SMART.",
-              "explanation_fr": "Des cibles mesurables sont au coeur de SMART."
+              "explanation_fr": "Des cibles mesurables sont au cœur de SMART."
             }
           ]
         }
@@ -429,7 +429,7 @@
           "bullets_fr": [
             "Quatre faisabilités : technique, sociale/opérationnelle, écologique, économique.",
             "PID = but, périmètre, livrables, estimations, parties prenantes, chaîne de commandement.",
-            "Le PID est la baseline et autorise le projet.",
+            "Le PID est la référence (baseline) et autorise le projet.",
             "Le périmètre empêche la dérive."
           ],
           "trap_fr": "Social = personnes et opérations, pas l'environnement."
@@ -475,7 +475,7 @@
                 0
               ],
               "explanation_en": "It is the baseline.",
-              "explanation_fr": "C'est la baseline."
+              "explanation_fr": "C'est la référence (baseline)."
             },
             {
               "qtype": "mcq",
@@ -784,7 +784,7 @@
           "title": "Payback and variance formulas",
           "title_fr": "Formules : récupération et écart",
           "body_md": "**Payback** = full years + (unrecovered cost at start of the year / cash flow of that year).\n**Cost variance %** = (actual - budget) / budget x 100. Positive = overrun.\n**PCA net benefit** = expected savings to future projects - cost of the audit.\n\nVariance is always calculated on the **budget**, not on the actual.",
-          "body_fr_md": "**Délai** = années entières + (coût non récupéré en début d'année / flux de cette année).\n**Écart de coût %** = (réel - budget) / budget x 100. Positif = dépassement.\n**Bénéfice net du PCA** = économies attendues sur projets futurs - coût de l'audit.\n\nL'écart se calcule toujours sur le **budget**, pas sur le réel.",
+          "body_fr_md": "**Délai de récupération** = années entières + (coût non récupéré en début d'année / flux de cette année).\n**Écart de coût %** = (réel - budget) / budget x 100. Positif = dépassement.\n**Bénéfice net du PCA** = économies attendues sur projets futurs - coût de l'audit.\n\nL'écart se calcule toujours sur le **budget**, pas sur le réel.",
           "key_terms": [
             {
               "en": "Payback",

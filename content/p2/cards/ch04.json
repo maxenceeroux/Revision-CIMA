@@ -47,7 +47,7 @@
       2
     ],
     "explanation_en": "Material in regular use will have to be replaced, so its relevant cost is the replacement cost: 500 x $8.40 = $4,200. Historical cost is sunk; scrap value is irrelevant because the company would not scrap a material it uses.",
-    "explanation_fr": "Une matière utilisée régulièrement doit être rachetée : coût pertinent = coût de remplacement, 500 x 8.40 = 4,200 $. Le coût historique est irrécupérable.",
+    "explanation_fr": "Une matière utilisée régulièrement doit être rachetée : coût pertinent = coût de remplacement, 500 x 8,40 = 4 200 $. Le coût historique est irrécupérable.",
     "trap": "Prendre le coût historique (3 000 $) parce que c'est le prix réellement payé.",
     "question_fr": "Un contrat nécessite 500 kg de matière K. Exactement 500 kg sont en stock, achetés à 6,00 $/kg. Le prix d'achat actuel est de 8,40 $/kg et la valeur de rebut (scrap value) est de 2,50 $/kg. La matière K est utilisée régulièrement dans les autres produits de l'entreprise.\n\nQuel est le coût pertinent (relevant cost) de la matière K pour le contrat ?",
     "options_fr": [
@@ -72,7 +72,7 @@
     "tolerance": 0,
     "unit": "$",
     "explanation_en": "Not in regular use, so the relevant cost is the higher of the benefits forgone: resale $1,520 or substitution saving $2,080. The best alternative is substitution: $2,080.",
-    "explanation_fr": "Matière non réutilisée : coût pertinent = la meilleure alternative perdue, max(revente 1,520 $, économie de substitution 2,080 $) = 2,080 $.",
+    "explanation_fr": "Matière non réutilisée : coût pertinent = la meilleure alternative perdue, max(revente 1 520 $, économie de substitution 2 080 $) = 2 080 $.",
     "trap": "Retenir la valeur de revente (la plus faible) ou le coût historique de 7 $/kg.",
     "question_fr": "Jory Co détient 800 kg d'un produit chimique obsolète, acheté il y a deux ans à 7,00 $/kg. Il n'est pas utilisé régulièrement. S'il n'est pas utilisé pour une nouvelle commande, il pourrait soit être vendu à 1,90 $/kg, soit être utilisé sur un autre travail à la place d'une matière qui coûterait 2,60 $/kg à l'achat.\n\nQuel est le coût pertinent (relevant cost) (en $) de l'utilisation des 800 kg pour la nouvelle commande ?"
   },
@@ -91,7 +91,7 @@
     "tolerance": 0,
     "unit": "$",
     "explanation_en": "Inventory held (900 kg) has no other use, so its relevant cost is the scrap value forgone: 900 x $1.20 = $1,080. The shortfall of 300 kg must be bought at $5.30: $1,590. Total $2,670.",
-    "explanation_fr": "Stock sans autre usage : valeur de rebut perdue (1,080 $). Les 300 kg manquants s'achètent au prix actuel (1,590 $). Total 2,670 $.",
+    "explanation_fr": "Stock sans autre usage : valeur de rebut perdue (1 080 $). Les 300 kg manquants s'achètent au prix actuel (1 590 $). Total 2 670 $.",
     "trap": "Valoriser tout le besoin au prix de remplacement (6 360 $) alors que le stock n'a pas d'autre usage.",
     "question_fr": "Une commande nécessite 1 200 kg de matière Z. Il y a 900 kg en stock (coût d'origine 4,10 $/kg, valeur de rebut (scrap value) 1,20 $/kg). Z n'est utilisée pour rien d'autre. Le prix d'achat actuel est de 5,30 $/kg.\n\nQuel est le coût pertinent (relevant cost) (en $) de la matière Z pour la commande ?"
   },
@@ -139,7 +139,7 @@
     "tolerance": 0,
     "unit": "$",
     "explanation_en": "Labour must be diverted from product P. Relevant cost = wage paid + contribution lost = 250 x ($18 + $13) = $7,750.",
-    "explanation_fr": "Main-d'œuvre rare : coût pertinent = salaire + contribution perdue sur P = 250 x (18 + 13) = 7,750 $.",
+    "explanation_fr": "Main-d'œuvre rare : coût pertinent = salaire + contribution perdue sur P = 250 x (18 + 13) = 7 750 $.",
     "trap": "Ne retenir que la contribution perdue (3 250 $) en oubliant le salaire, ou que le salaire (4 500 $).",
     "question_fr": "Une commande spéciale nécessite 250 heures de main-d'œuvre de catégorie A. La main-d'œuvre de catégorie A est entièrement occupée à fabriquer le produit P, qui dégage une marge sur coûts variables (contribution) de 13 $ par heure de main-d'œuvre après imputation de la main-d'œuvre à 18 $/heure. Aucune main-d'œuvre supplémentaire de catégorie A ne peut être embauchée.\n\nQuel est le coût pertinent de main-d'œuvre (relevant labour cost) (en $) de la commande ?"
   },
@@ -158,7 +158,7 @@
     "tolerance": 0,
     "unit": "$",
     "explanation_en": "The extra cash cost is the overtime paid: 160 x $15 x 1.5 = $3,600.",
-    "explanation_fr": "Coût pertinent = heures supplémentaires payées : 160 x 15 x 1,5 = 3,600 $.",
+    "explanation_fr": "Coût pertinent = heures supplémentaires payées : 160 x 15 x 1,5 = 3 600 $.",
     "trap": "Ne compter que la majoration (1 200 $) ou que le taux de base (2 400 $).",
     "question_fr": "Les ouvriers sont entièrement occupés. Un nouveau contrat nécessiterait 160 heures supplémentaires, qui seraient effectuées en heures supplémentaires (overtime) majorées de 50 % (time-and-a-half). Le taux de base est de 15 $/heure.\n\nQuel est le coût pertinent de main-d'œuvre (relevant labour cost) (en $) du contrat ?"
   },
@@ -214,7 +214,7 @@
     ],
     "explanation_en": "A notional cost is relevant only if it reflects a real lost opportunity, for example an identified tenant willing to pay that rent. Otherwise no cash is forgone.",
     "explanation_fr": "Un loyer notionnel n'est pertinent que s'il correspond à une opportunité réelle perdue (un locataire identifié). Sinon il n'y a aucun flux perdu.",
-    "question_fr": "Un loyer théorique (notional rent) imputé sur des locaux dont l'entreprise est propriétaire est toujours un coût pertinent (relevant cost) lorsqu'on décide d'utiliser ces locaux pour un nouveau projet.",
+    "question_fr": "Un loyer notionnel (supplétif) (notional rent) imputé sur des locaux dont l'entreprise est propriétaire est toujours un coût pertinent (relevant cost) lorsqu'on décide d'utiliser ces locaux pour un nouveau projet.",
     "options_fr": [
       "Vrai",
       "Faux"
@@ -390,7 +390,7 @@
       "Pertinent, car il s'agit d'un décaissement futur",
       "Non pertinent, car il s'agit d'un coût engagé (committed cost)",
       "Pertinent, car il s'agit d'un coût incrémental",
-      "Non pertinent, car il s'agit d'un coût théorique (notional cost)"
+      "Non pertinent, car il s'agit d'un coût notionnel (supplétif) (notional cost)"
     ]
   },
   {

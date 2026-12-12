@@ -75,11 +75,11 @@
           "title": "Three myths",
           "title_fr": "Trois mythes",
           "body_md": "Myths:\n1. Non-digital firms missed their chance.\n2. Digital is only about efficiency.\n3. A Chief Digital Officer unit is enough.\n\nTruth: transformation is **CEO-led**, affects **all employees**, and adds revenue sources as well as cutting cost.",
-          "body_fr_md": "Mythes :\n1. Les entreprises non numériques ont raté le coche.\n2. Le numérique ne sert qu'à l'efficience.\n3. Une unité dirigée par un directeur digital suffit.\n\nVérité : la transformation est **pilotée par le PDG**, touche **tous les salariés** et ajoute des sources de revenus autant qu'elle réduit les coûts.",
+          "body_fr_md": "Mythes :\n1. Les entreprises non numériques ont raté le coche.\n2. Le numérique ne sert qu'à l'efficience.\n3. Une unité dirigée par un directeur du numérique suffit.\n\nVérité : la transformation est **pilotée par le PDG**, touche **tous les salariés** et ajoute des sources de revenus autant qu'elle réduit les coûts.",
           "key_terms": [
             {
               "en": "Chief Digital Officer",
-              "fr": "directeur digital"
+              "fr": "directeur du numérique"
             }
           ]
         },
@@ -96,7 +96,7 @@
           "options_fr": [
             "Le numérique ne sert qu'à réduire les coûts",
             "Seul le CDO est responsable",
-            "La transformation digitale n'est pas qu'un projet informatique"
+            "La transformation numérique n'est pas qu'un projet informatique"
           ],
           "answer": [
             2
@@ -107,7 +107,7 @@
         {
           "type": "case",
           "scenario_md": "You advise Fonda Bank. Fintech rivals with no branches offer cheap instant loans. The board says: \"Appoint a Chief Digital Officer and the problem is solved.\"",
-          "scenario_fr_md": "Vous conseillez Fonda Bank. Des Fintech sans agences proposent des prêts instantanés bon marché. Le conseil dit : « Nommons un directeur digital et le problème est réglé. »",
+          "scenario_fr_md": "Vous conseillez Fonda Bank. Des Fintech sans agences proposent des prêts instantanés bon marché. Le conseil dit : « Nommons un directeur du numérique et le problème est réglé. »",
           "qtype": "mcq",
           "question": "Which myth is the board falling for?",
           "question_fr": "Quel mythe le conseil adopte-t-il ?",
@@ -118,8 +118,8 @@
           ],
           "options_fr": [
             "Le numérique n'est que de l'efficience",
-            "Les entreprises non digitales ont raté le coche",
-            "Une unité CDO suffit"
+            "Les entreprises non numériques ont raté le coche",
+            "Une unité dédiée au numérique suffit"
           ],
           "answer": [
             2
@@ -139,7 +139,7 @@
             "Dilemme de l'innovateur = peur de cannibaliser les profits.",
             "Trois mythes : trop tard, efficience seule, CDO seul."
           ],
-          "trap_fr": "La transformation numérique n'est jamais « juste un projet IT »."
+          "trap_fr": "La transformation numérique n'est jamais « juste un projet informatique »."
         },
         {
           "type": "quiz",
@@ -154,7 +154,7 @@
                 "Outcome economy"
               ],
               "options_fr": [
-                "La voie build",
+                "La voie « construire » (build)",
                 "Le dilemme de l'innovateur",
                 "Économie des résultats"
               ],
@@ -167,7 +167,7 @@
             {
               "qtype": "truefalse",
               "question": "Digital transformation is mainly about cutting costs.",
-              "question_fr": "La transformation digitale vise surtout à réduire les coûts.",
+              "question_fr": "La transformation numérique vise surtout à réduire les coûts.",
               "options": [
                 "True",
                 "False"
@@ -185,7 +185,7 @@
             {
               "qtype": "mcq",
               "question": "Who should lead digital transformation?",
-              "question_fr": "Qui doit piloter la transformation digitale ?",
+              "question_fr": "Qui doit piloter la transformation numérique ?",
               "options": [
                 "An outside consultant only",
                 "The IT team only",
@@ -224,7 +224,7 @@
             "Internet of Me"
           ],
           "options_fr": [
-            "Workforce reimagined",
+            "Main-d'œuvre réinventée",
             "Économie des résultats",
             "Internet of Me"
           ],
@@ -239,7 +239,7 @@
           "title": "Accenture's five trends",
           "title_fr": "Les cinq tendances d'Accenture",
           "body_md": "**Internet of Me**, **outcome economy**, **platform (r)evolution**, **intelligent enterprise**, **workforce reimagined**.\n\nTrap: the Internet of Things is a technology, NOT one of the five.",
-          "body_fr_md": "**Internet of Me**, **économie des résultats**, **(r)évolution des plateformes**, **entreprise intelligente**, **workforce reimagined**.\n\nPiège : l'Internet des objets est une technologie, PAS l'une des cinq.",
+          "body_fr_md": "**Internet of Me**, **économie des résultats**, **(r)évolution des plateformes**, **entreprise intelligente**, **main-d'œuvre réinventée**.\n\nPiège : l'Internet des objets est une technologie, PAS l'une des cinq.",
           "key_terms": [
             {
               "en": "outcome economy",
@@ -278,7 +278,7 @@
           "title": "Five launch routes (BBPII)",
           "title_fr": "Cinq voies de lancement (BBPII)",
           "body_md": "**Build** (own capability), **Buy** (acquire fast), **Partner** (learn, share), **Invest** (stake, hands-off), **Incubate/accelerate** (own labs and staff, closer link).\n\nSelf-disruption: innovate on the periphery with a small budget, hire digital talent, copy proven models.",
-          "body_fr_md": "**Build** (capacité interne), **Buy** (acquérir vite), **Partner** (apprendre, partager), **Invest** (participation, sans ingérence), **Incubate/accelerate** (labos et équipes propres, lien plus étroit).\n\nAuto-disruption : innover en périphérie avec un petit budget, recruter des talents digitaux, copier des modèles éprouvés.",
+          "body_fr_md": "**Construire** (build : capacité interne), **Acheter** (buy : acquérir vite), **S'associer** (partner : apprendre, partager), **Investir** (invest : participation, sans ingérence), **Incuber/accélérer** (incubate/accelerate (labos et équipes propres, lien plus étroit).\n\nAuto-disruption : innover en périphérie avec un petit budget, recruter des talents du numérique, copier des modèles éprouvés.",
           "key_terms": [
             {
               "en": "incubator",
@@ -302,20 +302,20 @@
             "Invest"
           ],
           "options_fr": [
-            "Build",
-            "Incubate",
-            "Invest"
+            "Construire (build)",
+            "Incuber (incubate)",
+            "Investir (invest)"
           ],
           "answer": [
             2
           ],
           "explanation_en": "Hands-off stake = invest.",
-          "explanation_fr": "Participation sans ingérence = invest."
+          "explanation_fr": "Participation sans ingérence = investir (invest)."
         },
         {
           "type": "case",
           "scenario_md": "You work for Medira, a drug maker wanting smart-device skills. It has no digital talent and wants to understand the tech market first, with deeper ties possible later.",
-          "scenario_fr_md": "Vous travaillez chez Medira, laboratoire qui veut des compétences en objets connectés. Il n'a pas de talents digitaux et veut d'abord comprendre le marché, avec des liens plus étroits possibles ensuite.",
+          "scenario_fr_md": "Vous travaillez chez Medira, laboratoire qui veut des compétences en objets connectés. Il n'a pas de talents du numérique et veut d'abord comprendre le marché, avec des liens plus étroits possibles ensuite.",
           "qtype": "mcq",
           "question": "Which route fits best?",
           "question_fr": "Quelle voie convient le mieux ?",
@@ -325,9 +325,9 @@
             "Build"
           ],
           "options_fr": [
-            "Partner",
-            "Buy",
-            "Build"
+            "S'associer (partner)",
+            "Acheter (buy)",
+            "Construire (build)"
           ],
           "answer": [
             0
@@ -344,10 +344,10 @@
           ],
           "bullets_fr": [
             "Cinq tendances : Me, résultats, plateformes, entreprise intelligente, main-d'œuvre.",
-            "BBPII : build, buy, partner, invest, incubate.",
-            "Invest = participation sans ingérence ; incubate = ressources propres, lien étroit."
+            "BBPII : construire, acheter, s'associer, investir, incuber (build, buy, partner, invest, incubate).",
+            "Investir = participation sans ingérence ; incuber = ressources propres, lien étroit."
           ],
-          "trap_fr": "Invest et incubate/accelerate se confondent : regardez qui apporte les ressources."
+          "trap_fr": "Investir et incuber/accélérer se confondent : regardez qui apporte les ressources."
         },
         {
           "type": "quiz",
@@ -362,9 +362,9 @@
                 "Incubate/accelerate"
               ],
               "options_fr": [
-                "Invest",
-                "Buy",
-                "Incubate/accelerate"
+                "Investir (invest)",
+                "Acheter (buy)",
+                "Incuber/accélérer (incubate/accelerate)"
               ],
               "answer": [
                 2
@@ -382,9 +382,9 @@
                 "Buy"
               ],
               "options_fr": [
-                "Build",
+                "Construire (build)",
                 "Ne rien faire",
-                "Buy"
+                "Acheter (buy)"
               ],
               "answer": [
                 2
@@ -407,8 +407,8 @@
               "answer": [
                 0
               ],
-              "explanation_en": "Small budgets keep them under the radar and cheap.",
-              "explanation_fr": "Un petit budget les garde discrets et peu coûteux."
+              "explanation_en": "A minimal budget forces the team to use external resources and tie into the ecosystem.",
+              "explanation_fr": "Un budget minimal oblige l'équipe à mobiliser des ressources externes et à s'insérer dans l'écosystème."
             }
           ]
         }
@@ -418,21 +418,21 @@
       "id": "e2-ch03-l3",
       "title": "Operating models, leaders and workforce",
       "title_fr": "Modèles opérationnels, dirigeants et personnel",
-      "objective_fr": "Associer modèle opérationnel digital, capacités de direction et 7 étapes RH.",
+      "objective_fr": "Associer modèle opérationnel numérique, capacités de direction et 7 étapes RH.",
       "minutes": 5,
       "steps": [
         {
           "type": "pretest",
           "qtype": "mcq",
           "question": "A video service organises around analytics skills and agile experiments. Which digital operating model?",
-          "question_fr": "Un service vidéo s'organise autour de l'analytique et d'expériences agiles. Quel modèle opérationnel digital ?",
+          "question_fr": "Un service vidéo s'organise autour de l'analytique et d'expériences agiles. Quel modèle opérationnel numérique ?",
           "options": [
             "Open and liquid",
             "Data-powered",
             "Extra-frugal"
           ],
           "options_fr": [
-            "Ouvert et liquide",
+            "Ouvert et fluide",
             "Piloté par les données",
             "Extra-frugal"
           ],
@@ -440,14 +440,14 @@
             1
           ],
           "explanation_en": "Analytics plus experiments = data-powered.",
-          "explanation_fr": "Analytique + expériences = data-powered."
+          "explanation_fr": "Analytique + expériences = piloté par les données."
         },
         {
           "type": "concept",
           "title": "Five operating models",
           "title_fr": "Cinq modèles opérationnels",
           "body_md": "**Customer-centric** (Argos), **extra-frugal** (Michelin: less is more, standard, low cost), **data-powered** (Google, Netflix), **Skynet** (Amazon, Rio Tinto: automation), **open and liquid** (Facebook, PayPal: sharing customer, outside dialogue).",
-          "body_fr_md": "**Centré client** (Argos), **extra-frugal** (Michelin : sobriété, standardisé, bas coût), **data-powered** (Google, Netflix), **Skynet** (Amazon, Rio Tinto : automatisation), **ouvert et liquide** (Facebook, PayPal : client partageur, dialogue externe).",
+          "body_fr_md": "**Centré client** (Argos), **extra-frugal** (Michelin : sobriété, standardisé, bas coût), **piloté par les données** (Google, Netflix), **Skynet** (Amazon, Rio Tinto : automatisation), **ouvert et fluide** (Facebook, PayPal : client partageur, dialogue externe).",
           "key_terms": [
             {
               "en": "data-powered",
@@ -455,7 +455,7 @@
             },
             {
               "en": "open and liquid",
-              "fr": "ouvert et liquide"
+              "fr": "ouvert et fluide"
             }
           ]
         },
@@ -485,7 +485,7 @@
           "title": "Leaders and workforce",
           "title_fr": "Dirigeants et personnel",
           "body_md": "Eight leadership abilities include inspirational leadership, strategic direction, business judgement, execution, building talent.\n\nWorkforce 7 steps: attract talent, employer of choice, digital skills, **leadership**, **culture**, humans and robots, on-demand workforce. Leadership (4) comes before culture (5).",
-          "body_fr_md": "Huit capacités de direction : leadership inspirant, direction stratégique, jugement d'affaires, exécution, développement des talents…\n\nLes 7 étapes RH : attirer, employeur de choix, compétences digitales, **leadership**, **culture**, humains et robots, main-d'œuvre à la demande. Le leadership (4) précède la culture (5).",
+          "body_fr_md": "Huit capacités de direction : leadership inspirant, direction stratégique, jugement d'affaires, exécution, développement des talents…\n\nLes 7 étapes RH : attirer, employeur de choix, compétences numériques, **leadership**, **culture**, humains et robots, main-d'œuvre à la demande. Le leadership (4) précède la culture (5).",
           "key_terms": [
             {
               "en": "on-demand workforce",
@@ -493,7 +493,7 @@
             },
             {
               "en": "digital culture",
-              "fr": "culture digitale"
+              "fr": "culture numérique"
             }
           ],
           "analogy_fr": "Former l'équipe avant de repeindre les murs."
@@ -502,7 +502,7 @@
           "type": "check",
           "qtype": "mcq",
           "question": "Which step comes before creating a digital culture?",
-          "question_fr": "Quelle étape précède la création d'une culture digitale ?",
+          "question_fr": "Quelle étape précède la création d'une culture numérique ?",
           "options": [
             "Humans and robots",
             "On-demand workforce",
@@ -511,7 +511,7 @@
           "options_fr": [
             "Humains et robots",
             "Main-d'œuvre à la demande",
-            "Développer le leadership de l'ère digitale"
+            "Développer le leadership de l'ère numérique"
           ],
           "answer": [
             2
@@ -528,19 +528,19 @@
           "question_fr": "Quelle capacité de dirigeant est démontrée ?",
           "options": [
             "Building talent",
-            "Business judgement",
-            "Influencing external parties only"
+            "Influencing external parties",
+            "Business judgement"
           ],
           "options_fr": [
             "Développement des talents",
-            "Jugement d'affaires",
-            "Influence externe uniquement"
+            "Influence sur les parties externes",
+            "Jugement d'affaires"
           ],
           "answer": [
             1
           ],
-          "explanation_en": "Making a financial case = business judgement.",
-          "explanation_fr": "Construire un dossier financier = jugement d'affaires."
+          "explanation_en": "Persuading providers of finance with a compelling value proposition = influencing external parties.",
+          "explanation_fr": "Convaincre les bailleurs de fonds avec une proposition de valeur crédible = influence sur les parties externes."
         },
         {
           "type": "recap",
@@ -550,11 +550,11 @@
             "Workforce plan: leadership (4) before culture (5)."
           ],
           "bullets_fr": [
-            "Cinq modèles : centré client, extra-frugal, data-powered, Skynet, ouvert et liquide.",
-            "Data-powered vs ouvert et liquide : client partageur et dialogue externe.",
+            "Cinq modèles : centré client, extra-frugal, piloté par les données, Skynet, ouvert et fluide.",
+            "Piloté par les données vs ouvert et fluide : client partageur et dialogue externe.",
             "Plan RH : leadership (4) avant culture (5)."
           ],
-          "trap_fr": "Ne pas intervertir les étapes 4 et 5 du plan de main-d'œuvre digitale."
+          "trap_fr": "Ne pas intervertir les étapes 4 et 5 du plan de main-d'œuvre numérique."
         },
         {
           "type": "quiz",
@@ -569,7 +569,7 @@
                 "Skynet"
               ],
               "options_fr": [
-                "Ouvert et liquide",
+                "Ouvert et fluide",
                 "Extra-frugal",
                 "Skynet"
               ],
@@ -608,7 +608,7 @@
               ],
               "options_fr": [
                 "Extra-frugal",
-                "Data-powered",
+                "Piloté par les données",
                 "Centré client"
               ],
               "answer": [

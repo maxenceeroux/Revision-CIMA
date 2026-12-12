@@ -118,7 +118,7 @@
               "formula": "360,000/1.8",
               "value": 200000,
               "unit": "$",
-              "explain_fr": "Dr Purchases 200,000 / Cr Payables 200,000.",
+              "explain_fr": "Dr Achats 200 000 / Cr Fournisseurs 200 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -138,7 +138,7 @@
               "formula": "360,000/1.6-360,000/1.8",
               "value": 25000,
               "unit": "$",
-              "explain_fr": "Dr Exchange loss / Cr Payables 25,000.",
+              "explain_fr": "Dr Perte de change / Cr Fournisseurs 25 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -158,7 +158,7 @@
               "formula": "360,000/1.5-360,000/1.6",
               "value": 15000,
               "unit": "$",
-              "explain_fr": "Dr Payables 225,000 + Dr Loss 15,000 / Cr Cash 240,000.",
+              "explain_fr": "Dr Fournisseurs 225 000 + Dr Perte de change 15 000 / Cr Banque 240 000.",
               "blank": false,
               "tolerance": 0
             }
@@ -177,7 +177,7 @@
               "formula": "150,000/2",
               "value": 75000,
               "unit": "$",
-              "explain_fr": "Dr Purchases / Cr Payables.",
+              "explain_fr": "Dr Achats / Cr Fournisseurs.",
               "blank": true,
               "tolerance": 0
             },
@@ -443,7 +443,7 @@
               "formula": "90,000/1.2-90,000/1.5",
               "value": 15000,
               "unit": "$",
-              "explain_fr": "En résultat : Dr Bank / Cr Exchange gain 15,000.",
+              "explain_fr": "En résultat : Dr Banque / Cr Gain de change 15 000.",
               "blank": false,
               "tolerance": 0
             },
@@ -734,7 +734,7 @@
               "formula": "690,000/1.5-600,000/2",
               "value": 160000,
               "unit": "$",
-              "explain_fr": "Dr Property 160,000 / Cr Revaluation surplus (OCI) 160,000, change inclus.",
+              "explain_fr": "Dr Immeuble 160 000 / Cr Écart de réévaluation (OCI) 160 000, change inclus.",
               "blank": false,
               "tolerance": 0
             }

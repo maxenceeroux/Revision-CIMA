@@ -518,8 +518,8 @@
           "type": "concept",
           "title": "Why MR = MC",
           "title_fr": "Pourquoi RM = CM",
-          "body_md": "To sell one more unit, the firm must cut the price on **all** units. So MR falls twice as fast as the price: **MR = a - 2bQ**.\n\nProfit rises while MR > MC and falls once MR < MC. So profit peaks at **MR = MC**. Revenue peaks earlier, at MR = 0.\n\nLimits: the demand line is hard to estimate, MC is rarely constant, and price is not the only driver of demand.",
-          "body_fr_md": "Pour vendre une unité de plus, il faut baisser le prix sur **toutes** les unités. RM baisse donc deux fois plus vite que le prix : **RM = a - 2bQ**.\n\nLe profit monte tant que RM > CM, puis baisse. Il est maximal quand **RM = CM**. Le CA, lui, est maximal plus tôt, à RM = 0.\n\nLimites : droite de demande difficile à estimer, CM rarement constant, le prix n'est pas le seul moteur de la demande.",
+          "body_md": "To sell one more unit, the firm must cut the price on **all** units. So MR falls twice as fast as the price: **MR = a - 2bQ**.\n\nProfit rises while MR > MC and falls once MR < MC. So profit peaks at **MR = MC**. Revenue peaks at a higher quantity, where MR = 0.\n\nLimits: the demand line is hard to estimate, MC is rarely constant, and price is not the only driver of demand.",
+          "body_fr_md": "Pour vendre une unité de plus, il faut baisser le prix sur **toutes** les unités. RM baisse donc deux fois plus vite que le prix : **RM = a - 2bQ**.\n\nLe profit monte tant que RM > CM, puis baisse. Il est maximal quand **RM = CM**. Le CA, lui, est maximal pour une quantité plus élevée, là où RM = 0.\n\nLimites : droite de demande difficile à estimer, CM rarement constant, le prix n'est pas le seul moteur de la demande.",
           "key_terms": [
             {
               "en": "marginal revenue",
@@ -648,7 +648,7 @@
     {
       "id": "p2-ch07-l3",
       "title": "Cost-plus pricing: mark-up or margin?",
-      "title_fr": "Prix de revient majoré : taux de marque ou de marge ?",
+      "title_fr": "Prix de revient majoré : taux de marge ou taux de marque ?",
       "objective_fr": "Fixer un prix par la méthode du coût majoré et distinguer mark-up et margin.",
       "minutes": 5,
       "steps": [
@@ -663,7 +663,7 @@
           "tolerance": 0,
           "unit": "$",
           "explanation_en": "Price = cost / (1 - 0.20) = 80 / 0.8 = $100. A 20% mark-up would give only $96.",
-          "explanation_fr": "Prix = coût / (1 - 0,20) = 80 / 0,8 = 100 $. Un taux de marque de 20 % sur coût donnerait 96 $."
+          "explanation_fr": "Prix = coût / (1 - 0,20) = 80 / 0,8 = 100 $. Une majoration (mark-up) de 20 % sur le coût donnerait 96 $."
         },
         {
           "type": "concept",
@@ -813,11 +813,11 @@
           "key_terms": [
             {
               "en": "mark-up",
-              "fr": "taux de marque sur coût"
+              "fr": "taux de marge (sur coût)"
             },
             {
               "en": "margin",
-              "fr": "taux de marge sur prix"
+              "fr": "taux de marque (sur prix)"
             }
           ],
           "analogy_fr": "Une veste achetée 60 € et revendue 80 € : +33 % sur le coût, mais 25 % du prix."

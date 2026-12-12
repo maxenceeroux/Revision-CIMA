@@ -89,7 +89,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. The CEO, Anna Lindqvist, asked for a briefing on late deliveries from Motors. She has five minutes.\n\nWhich first lines suit her best?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG, Anna Lindqvist, demande une note sur les retards de livraison de Motors. Elle a cinq minutes.\n\nQuelles premières lignes lui conviennent le mieux ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG, Anna Lindqvist, demande une note sur les retards de livraison de Motors. Elle a cinq minutes.\n\nQuelles premières lignes lui conviennent le mieux ?",
           "qtype": "mcq",
           "question": "Best opening?",
           "question_fr": "Meilleure ouverture ?",
@@ -101,7 +101,7 @@
           ],
           "options_fr": [
             "« Les retards sont un phénomène multiforme avec de nombreux modèles théoriques. »",
-            "« Résumé : 12 % des commandes Motors étaient en retard, surtout à cause d'un fournisseur. Recommandation : double source pour les fonderies. Détails ci-dessous. »",
+            "« Résumé : 12 % des commandes Motors étaient en retard, surtout à cause d'un fournisseur. Recommandation : double source pour les pièces de fonderie. Détails ci-dessous. »",
             "« Voir l'analyse de 14 pages jointe. »",
             "« Salut Anna ! J'espère que ton week-end était top :) Bref... »"
           ],
@@ -132,7 +132,7 @@
             2
           ],
           "explanation_en": "Tone is people; staying honest is leadership.",
-          "explanation_fr": "Le ton relève du humain ; rester honnête, du leadership."
+          "explanation_fr": "Le ton relève de la compétence humaine ; rester honnête, du leadership."
         },
         {
           "type": "recap",
@@ -342,7 +342,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Tom Reyes (Sales Director) is keen on the 10% discount. You found it needs +50% volume, and rivals are not discounting.\n\nWhich draft reply would score most on all four competencies?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tom Reyes (directeur commercial) tient à la remise de 10 %. Vous trouvez qu'il faut +50 % de volume, et les rivaux ne baissent pas leurs prix.\n\nQuel projet de réponse rapporterait le plus sur les quatre compétences ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tom Reyes (directeur commercial) tient à la remise de 10 %. Vous trouvez qu'il faut +50 % de volume, et les rivaux ne baissent pas leurs prix.\n\nQuel projet de réponse rapporterait le plus sur les quatre compétences ?",
           "qtype": "mcq",
           "question": "Which reply is best?",
           "question_fr": "Quelle réponse est la meilleure ?",
@@ -385,7 +385,7 @@
             0
           ],
           "explanation_en": "A bare verdict lacks insight and influence.",
-          "explanation_fr": "Un verdict nu manque d'insight et d'influence."
+          "explanation_fr": "Un verdict nu manque d'analyse (insight) et de persuasion (influence)."
         },
         {
           "type": "recap",
@@ -491,7 +491,7 @@
           "title": "Five principles, one stance",
           "title_fr": "Cinq principes, une position",
           "body_md": "Principles: **integrity**, **objectivity**, **professional competence and due care**, **confidentiality**, **professional behaviour**.\n\nA good ethics answer:\n1. Names the issue and the principle at risk.\n2. Explains the consequence for Kestrel.\n3. Proposes a defensible action (escalate, document, refuse, seek advice).\n\nDo not moralise; be calm and practical.",
-          "body_fr_md": "Principes : **intégrité**, **objectivité**, **compétence et diligence**, **confidentialité**, **comportement professionnel**. Une bonne réponse : 1) nomme le problème et le principe menacé ; 2) explique la conséquence pour Kestrel ; 3) propose une action défendable (escalader, documenter, refuser, demander conseil). Pas de sermon : calme et pratique.",
+          "body_fr_md": "Principes : **intégrité**, **objectivité**, **compétence et diligence**, **confidentialité**, **comportement professionnel**. Une bonne réponse : 1) nomme le problème et le principe menacé ; 2) explique la conséquence pour Kestrel ; 3) propose une action défendable (faire remonter, documenter, refuser, demander conseil). Pas de sermon : calme et pratique.",
           "key_terms": [
             {
               "en": "integrity",
@@ -533,7 +533,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Marcus Hale (FD) emails: 'Please book the 2m inventory write-down next year, not this year, so we hit the profit target and the bonuses. Keep it between us.'\n\nWhich reply would earn most marks?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Marcus Hale (DF) écrit : « Merci de comptabiliser la dépréciation de stock de 2 m l'an prochain et pas cette année, pour atteindre l'objectif de résultat et les bonus. Gardons cela entre nous. »\n\nQuelle réponse rapporterait le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Marcus Hale (DF) écrit : « Merci de comptabiliser la dépréciation de stock de 2 m l'an prochain et pas cette année, pour atteindre l'objectif de résultat et les bonus. Gardons cela entre nous. »\n\nQuelle réponse rapporterait le plus ?",
           "qtype": "mcq",
           "question": "Best reply?",
           "question_fr": "Meilleure réponse ?",
@@ -560,7 +560,7 @@
           "title": "Stance without drama",
           "title_fr": "Une position sans drame",
           "body_md": "Examiners reward a **defensible stance**, not heroics.\n\n- Keep records of the instruction.\n- Escalate inside the organisation first (line manager, audit committee, ethics line).\n- Seek confidential professional advice if unresolved.\n- Never agree to mislead.\n\nAlways combine the ethical point with a business solution so the reader can act.",
-          "body_fr_md": "On récompense une **position défendable**, pas l'héroïsme. Conservez une trace de la demande. Escaladez d'abord en interne (supérieur, comité d'audit, ligne d'alerte). Demandez conseil confidentiel si le blocage persiste. N'acceptez jamais de tromper. Associez toujours le point éthique à une solution business pour que le lecteur puisse agir."
+          "body_fr_md": "On récompense une **position défendable**, pas l'héroïsme. Conservez une trace de la demande. Faites d'abord remonter le problème en interne (supérieur, comité d'audit, ligne d'alerte). Demandez conseil confidentiel si le blocage persiste. N'acceptez jamais de tromper. Associez toujours le point éthique à une solution business pour que le lecteur puisse agir."
         },
         {
           "type": "check",
@@ -584,7 +584,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Your friend at a competitor asks what margin KD earns on its new motor, 'just as a favour'.\n\nWhat do you do?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Un ami d'un concurrent vous demande la marge de KD sur son nouveau moteur, « juste pour rendre service ».\n\nQue faites-vous ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Un ami d'un concurrent vous demande la marge de KD sur son nouveau moteur, « juste pour rendre service ».\n\nQue faites-vous ?",
           "qtype": "mcq",
           "question": "Best action?",
           "question_fr": "Meilleure action ?",
@@ -661,14 +661,14 @@
                 "Obéir en silence",
                 "Aller voir la presse",
                 "Documenter la demande",
-                "Escalader en interne"
+                "Faire remonter en interne"
               ],
               "answer": [
                 2,
                 3
               ],
               "explanation_en": "Record and escalate before anything drastic.",
-              "explanation_fr": "Documenter et escalader avant toute mesure radicale."
+              "explanation_fr": "Documenter et faire remonter avant toute mesure radicale."
             },
             {
               "qtype": "truefalse",

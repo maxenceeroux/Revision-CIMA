@@ -163,7 +163,7 @@
     "explanation_en": "Risk appetite (the amount of risk the organisation is willing to accept in pursuit of value) depends on risk capacity (how much risk it can bear) and risk attitude (how risk averse or risk seeking the board is).",
     "explanation_fr": "Appétit pour le risque = capacité à supporter le risque + attitude face au risque (aversion ou goût du risque).",
     "trap": "Choisir 'likelihood and impact' : ce sont les axes de la carte des risques, pas l'appétit.",
-    "question_fr": "Un conseil d'administration définit son appétence au risque (risk appetite). Selon les recommandations du CIMA, l'appétence au risque est déterminée par quels deux facteurs ?",
+    "question_fr": "Un conseil d'administration définit son appétit pour le risque (risk appetite). Selon les recommandations du CIMA, l'appétit pour le risque est déterminée par quels deux facteurs ?",
     "options_fr": [
       "Risque inhérent et risque résiduel",
       "Probabilité et impact",
@@ -298,7 +298,7 @@
       0
     ],
     "explanation_en": "Contractual inadequacy risk is the risk that a contract's terms do not protect the business against all possible outcomes.",
-    "explanation_fr": "Risque d'inadéquation contractuelle : le contrat ne couvre pas tous les scénarios possibles.",
+    "explanation_fr": "Risque d'insuffisance contractuelle : le contrat ne couvre pas tous les scénarios possibles.",
     "question_fr": "Un constructeur signe un contrat à prix ferme avec une date d'achèvement fixe, mais n'inclut aucune clause couvrant les retards causés par les paiements tardifs du client. Quel risque cela illustre-t-il ?",
     "options_fr": [
       "Risque d'insuffisance contractuelle (contractual inadequacy risk)",
@@ -469,7 +469,7 @@
     ],
     "explanation_en": "To protect professional competence, she can obtain advice or training, negotiate more time and get help from someone with the right expertise. Claiming expertise she does not have would breach integrity.",
     "explanation_fr": "Garde-fous : se former ou demander conseil, négocier plus de temps, se faire aider par un expert. Prétendre avoir l'expertise violerait l'intégrité.",
-    "question_fr": "On demande à une comptable de réaliser une tâche de trésorerie complexe pour laquelle elle n'a pas l'expérience nécessaire, dans des délais serrés. Lesquelles des mesures suivantes sont des sauvegardes (safeguards) appropriées ? Sélectionnez TOUTES les réponses correctes.",
+    "question_fr": "On demande à une comptable de réaliser une tâche de trésorerie complexe pour laquelle elle n'a pas l'expérience nécessaire, dans des délais serrés. Lesquelles des mesures suivantes sont des garde-fous (safeguards) appropriées ? Sélectionnez TOUTES les réponses correctes.",
     "options_fr": [
       "Obtenir une formation ou des conseils supplémentaires",
       "Négocier davantage de temps pour réaliser la tâche",

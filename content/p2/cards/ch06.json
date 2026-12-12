@@ -14,8 +14,8 @@
     "tolerance": 0.05,
     "unit": "years",
     "explanation_en": "Cumulative inflows: 22,000; 50,000; 82,000 after year 3. Still needed: 8,000 out of year 4's 40,000 = 0.2 year. Payback = 3.2 years.",
-    "explanation_fr": "Cumul après 3 ans : 82 000 $. Reste 8 000 $ sur les 40 000 $ de l'année 4, soit 0,2 an. Délai = 3.2 ans.",
-    "question_fr": "Un projet coûte 90 000 $ en T0. Les encaissements sont répartis uniformément sur chaque année :\n\n| Année | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| $ | 22,000 | 28,000 | 32,000 | 40,000 | 30,000 |\n\nQuel est le délai de récupération (payback period) (en années, à une décimale) ?"
+    "explanation_fr": "Cumul après 3 ans : 82 000 $. Reste 8 000 $ sur les 40 000 $ de l'année 4, soit 0,2 an. Délai = 3,2 ans.",
+    "question_fr": "Un projet coûte 90 000 $ en T0. Les encaissements sont répartis uniformément sur chaque année :\n\n| Année | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| $ | 22 000 | 28 000 | 32 000 | 40 000 | 30 000 |\n\nQuel est le délai de récupération (payback period) (en années, à une décimale) ?"
   },
   {
     "id": "p2-ch06-002",
@@ -32,7 +32,7 @@
     "tolerance": 0.02,
     "unit": "years",
     "explanation_en": "PVs: 25,000 x 0.909 = 22,725; x 0.826 = 20,650; x 0.751 = 18,775. Cumulative after year 2 = 43,375. Remaining 16,625 / 18,775 = 0.89. Discounted payback = 2.89 years.",
-    "explanation_fr": "Cumul actualisé après 2 ans : 43,375 $. Reste 16,625 $ / 18,775 $ = 0.89. Délai actualisé = 2.89 ans.",
+    "explanation_fr": "Cumul actualisé après 2 ans : 43 375 $. Reste 16 625 $ / 18 775 $ = 0,89. Délai actualisé = 2,89 ans.",
     "trap": "2,4 ans : délai non actualisé (60 000 / 25 000).",
     "question_fr": "Un projet coûte 60 000 $ en T0 et génère 25 000 $ par an pendant 4 ans, répartis uniformément sur chaque année. Le coût du capital est de 10 %.\n\nQuel est le délai de récupération actualisé (discounted payback period) (en années, à deux décimales) ?"
   },
@@ -185,7 +185,7 @@
     "tolerance": 1,
     "unit": "$",
     "explanation_en": "Year 1: 25% x 240,000 = 60,000 (WDV 180,000). Year 2: 25% x 180,000 = 45,000 (WDV 135,000). Year 3: 25% x 135,000 = 33,750.",
-    "explanation_fr": "Année 1 : 60 000 $ ; année 2 : 45 000 $ ; année 3 : 25 % x 135 000 = 33,750 $.",
+    "explanation_fr": "Année 1 : 60 000 $ ; année 2 : 45 000 $ ; année 3 : 25 % x 135 000 = 33 750 $.",
     "trap": "60 000 $ : appliquer 25 % au coût initial chaque année (amortissement linéaire).",
     "question_fr": "Un actif est acheté 240 000 $ en T0. L'amortissement fiscal (tax depreciation / tax-allowable depreciation) est de 25 % par an selon la méthode dégressive (reducing balance), la première déduction intervenant en année 1.\n\nQuel est l'amortissement fiscal déduit en année 3 (en $) ?"
   },
@@ -208,7 +208,7 @@
       0
     ],
     "explanation_en": "WDV after years 1 and 2 = 100,000 x 0.75^2 = 56,250. Proceeds 30,000 < WDV, so there is a balancing allowance of 26,250. Check: total relief = 25,000 + 18,750 + 26,250 = 70,000 = cost - proceeds.",
-    "explanation_fr": "VNC fiscale après 2 ans = 56,250 $. Prix de cession 30 000 $ < VNC : déduction complémentaire de 26,250 $. Total des déductions = coût - prix de cession = 70 000 $.",
+    "explanation_fr": "VNC fiscale après 2 ans = 56 250 $. Prix de cession 30 000 $ < VNC : déduction complémentaire de 26 250 $. Total des déductions = coût - prix de cession = 70 000 $.",
     "trap": "12 187,50 $ : prendre aussi la déduction de 25 % de l'année de cession.",
     "question_fr": "Un actif acheté 100 000 $ en T0 est vendu 30 000 $ à la fin de l'année 3. L'amortissement fiscal (tax depreciation) est de 25 % dégressif à partir de l'année 1. Aucune déduction de 25 % n'est faite l'année de la cession ; un ajustement de solde (balancing adjustment) est effectué à la place.\n\nQuel est l'ajustement de solde en année 3 ?",
     "options_fr": [
@@ -281,7 +281,7 @@
     "tolerance": 40,
     "unit": "$",
     "explanation_en": "Tax depreciation: 20,000; 15,000; balancing allowance 45,000 - 20,000 = 25,000. Tax savings 6,000; 4,500; 7,500 (split 50/50). Tax on inflows 13,500 a year (split 50/50). Net flows T0-T4: -80,000; 41,250; 36,750; 57,500; -3,000. NPV at 10% = 28,985.",
-    "explanation_fr": "Déductions : 20 000 ; 15 000 ; complémentaire 25 000. Économies d'impôt 6 000 ; 4 500 ; 7 500, impôt 13 500/an, chacun réparti 50/50 sur deux années. Flux T0-T4 : -80,000 ; 41,250 ; 36,750 ; 57,500 ; -3,000. VAN = 28,985 $.",
+    "explanation_fr": "Déductions : 20 000 ; 15 000 ; complémentaire 25 000. Économies d'impôt 6 000 ; 4 500 ; 7 500, impôt 13 500/an, chacun réparti 50/50 sur deux années. Flux T0-T4 : -80 000 ; 41 250 ; 36 750 ; 57 500 ; -3 000. VAN = 28 985 $.",
     "trap": "Oublier le flux de l'année 4 (solde d'impôt et d'économie fiscale décalés).",
     "question_fr": "Fenwick Co peut acheter une machine 80 000 $ en T0. Elle générera des flux nets entrants avant impôt de 45 000 $ par an pendant 3 ans et sera vendue 20 000 $ à la fin de l'année 3.\n- Amortissement fiscal (tax depreciation) : 25 % dégressif à partir de l'année 1, déduction complémentaire (balancing allowance) en année 3 (pas de déduction de 25 % en année 3).\n- Taux d'impôt 30 %, payé pour moitié l'année où les bénéfices sont réalisés et pour moitié l'année suivante.\n- Coût du capital 10 %.\n\nQuelle est la VAN (NPV) (en $) ?"
   },
@@ -406,7 +406,7 @@
     "tolerance": 0.01,
     "unit": "%",
     "explanation_en": "1 + m = (1 + r)(1 + i) = 1.06 x 1.03 = 1.0918. m = 9.18%.",
-    "explanation_fr": "1 + m = 1,06 x 1,03 = 1.0918 : taux nominal = 9.18 %.",
+    "explanation_fr": "1 + m = 1,06 x 1,03 = 1,0918 : taux nominal = 9,18 %.",
     "trap": "9 % : additionner les taux au lieu de les multiplier (relation de Fisher).",
     "question_fr": "Le coût du capital réel (real cost of capital) est de 6 % et l'inflation générale de 3 % par an. Quel est le coût du capital nominal (money / nominal cost of capital) (en %, à deux décimales) ?"
   },
@@ -429,9 +429,9 @@
       2
     ],
     "explanation_en": "Year 3 money cash flow = 200,000 x 1.04^3 = 224,973.",
-    "explanation_fr": "Flux nominal de l'année 3 = 200 000 x 1,04^3 = 224,973 $.",
+    "explanation_fr": "Flux nominal de l'année 3 = 200 000 x 1,04^3 = 224 973 $.",
     "trap": "224 000 $ : inflation simple (3 x 4 %) au lieu de composée.",
-    "question_fr": "Les ventes d'un nouveau produit sont estimées à 200 000 $ par an en prix courants (T0) (current prices). Les prix de vente devraient augmenter de 4 % par an. Quelles sont les ventes de l'année 3 en termes nominaux (money terms) ?",
+    "question_fr": "Les ventes d'un nouveau produit sont estimées à 200 000 $ par an en prix d'aujourd'hui (T0) (current prices). Les prix de vente devraient augmenter de 4 % par an. Quelles sont les ventes de l'année 3 en termes nominaux (money terms) ?",
     "options_fr": [
       "224 000 $",
       "216 320 $",
@@ -454,9 +454,9 @@
     "tolerance": 1,
     "unit": "$",
     "explanation_en": "Inflate each item at its specific rate: revenue 50,000 x 1.05^2 = 55,125; costs 20,000 x 1.08^2 = 23,328. Net = 31,797. General inflation only matters for the discount rate.",
-    "explanation_fr": "Inflater chaque poste à son taux spécifique : 55 125 - 23 328 = 31,797 $. L'inflation générale ne sert qu'au taux d'actualisation.",
+    "explanation_fr": "Inflater chaque poste à son taux spécifique : 55 125 - 23 328 = 31 797 $. L'inflation générale ne sert qu'au taux d'actualisation.",
     "trap": "31 827 $ : inflater le flux net (30 000 $) au taux général de 3 %.",
-    "question_fr": "En prix courants (current prices), un projet génère un chiffre d'affaires de 50 000 $ et supporte des coûts de 20 000 $ par an. Le chiffre d'affaires augmentera de 5 % par an avec l'inflation et les coûts de 8 % par an. L'inflation générale est de 3 %.\n\nQuel est le flux de trésorerie net de l'année 2 en termes nominaux (money terms) (en $) ?"
+    "question_fr": "En prix d'aujourd'hui (current prices), un projet génère un chiffre d'affaires de 50 000 $ et supporte des coûts de 20 000 $ par an. Le chiffre d'affaires augmentera de 5 % par an avec l'inflation et les coûts de 8 % par an. L'inflation générale est de 3 %.\n\nQuel est le flux de trésorerie net de l'année 2 en termes nominaux (money terms) (en $) ?"
   },
   {
     "id": "p2-ch06-020",
@@ -477,8 +477,8 @@
       3
     ],
     "explanation_en": "Money rate = 1.05 x 1.04 - 1 = 9.2%. PV = 120,000 / 1.092^2 = 100,632. A money cash flow must be discounted at the money rate.",
-    "explanation_fr": "Taux nominal = 9,2 %. VA = 120 000 / 1,092^2 = 100,632 $. Un flux nominal s'actualise au taux nominal.",
-    "trap": "108,844 $ : actualiser un flux nominal au taux réel.",
+    "explanation_fr": "Taux nominal = 9,2 %. VA = 120 000 / 1,092^2 = 100 632 $. Un flux nominal s'actualise au taux nominal.",
+    "trap": "108 844 $ : actualiser un flux nominal au taux réel.",
     "question_fr": "Un flux de trésorerie nominal (money cash flow) de 120 000 $ survient à la fin de l'année 2. Le coût du capital réel est de 5 % et l'inflation générale de 4 %. Quelle est sa valeur actuelle (present value) ?",
     "options_fr": [
       "108 844 $",
@@ -505,7 +505,7 @@
     ],
     "explanation_en": "With one general inflation rate, the real method gives the same NPV as the money method, and for a perpetuity it is the only practical method: PV = current cash flow / real rate.",
     "explanation_fr": "Avec une seule inflation, la méthode réelle donne la même VAN ; pour une perpétuité c'est la seule méthode pratique : VA = flux courant / taux réel.",
-    "question_fr": "Lorsqu'une rente perpétuelle (perpetuity) est exprimée en prix courants et croît au rythme de l'inflation générale, le plus simple pour l'évaluer est d'actualiser le montant en prix courants au coût du capital réel.",
+    "question_fr": "Lorsqu'une rente perpétuelle (perpetuity) est exprimée en prix d'aujourd'hui (current prices) et croît au rythme de l'inflation générale, le plus simple pour l'évaluer est d'actualiser le montant en prix d'aujourd'hui au coût du capital réel.",
     "options_fr": [
       "Vrai",
       "Faux"
@@ -555,7 +555,7 @@
     "tolerance": 15,
     "unit": "$",
     "explanation_en": "PV of costs = 60,000 + 8,000 x 0.909 + 10,000 x 0.826 + (12,000 - 15,000) x 0.751 = 73,279. EAC = 73,279 / 2.486 (3-year annuity factor) = 29,477.",
-    "explanation_fr": "VA des coûts = 73,279 $. Coût annuel équivalent = 73,279 / 2,486 = 29,477 $.",
+    "explanation_fr": "VA des coûts = 73 279 $. Coût annuel équivalent = 73 279 / 2,486 = 29 477 $.",
     "trap": "Diviser la VA par 3 (nombre d'années) au lieu du facteur d'annuité.",
     "question_fr": "Une machine coûte 60 000 $. Si elle est remplacée tous les 3 ans, ses coûts de fonctionnement sont de 8 000 $, 10 000 $ et 12 000 $ pour les années 1 à 3 et elle est revendue 15 000 $ à la fin de l'année 3. Le coût du capital est de 10 %.\n\nQuel est le coût annuel équivalent (equivalent annual cost – EAC) d'un cycle de remplacement de 3 ans (en $) ?"
   },
@@ -578,7 +578,7 @@
       1
     ],
     "explanation_en": "PV of 2-year cycle = 60,000 + 8,000 x 0.909 + (10,000 - 28,000) x 0.826 = 52,404. EAC = 52,404 / 1.735 = 30,204. Choose the cycle with the LOWEST EAC: 3 years.",
-    "explanation_fr": "EAC sur 2 ans = 30,204 $ contre 29,477 $ sur 3 ans. On retient le cycle au coût annuel équivalent le plus faible.",
+    "explanation_fr": "EAC sur 2 ans = 30 204 $ contre 29 477 $ sur 3 ans. On retient le cycle au coût annuel équivalent le plus faible.",
     "trap": "Comparer les VA totales de cycles de durées différentes : il faut les ramener en coût annuel équivalent.",
     "question_fr": "Avec la machine ci-dessus (coût 60 000 $, coût du capital 10 %), un cycle de 2 ans donne des coûts de fonctionnement de 8 000 $ et 10 000 $ et un produit de revente de 28 000 $ à la fin de l'année 2. Le coût annuel équivalent (EAC) d'un cycle de 3 ans est de 29 477 $.\n\nQuel cycle faut-il choisir ?",
     "options_fr": [

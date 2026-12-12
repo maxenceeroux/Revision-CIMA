@@ -49,7 +49,7 @@
       3
     ],
     "explanation_en": "JIT needs flexible workers, cells grouped by product line (not by function), a simple signal system such as kanban, zero defects and strong supplier relationships. Large safety inventories contradict JIT.",
-    "explanation_fr": "Le JIT exige une main-d'oeuvre polyvalente, une organisation par ligne de produits (pas par fonction), un système simple type kanban, le zéro défaut et des fournisseurs peu nombreux et fiables.",
+    "explanation_fr": "Le JIT exige une main-d'œuvre polyvalente, une organisation par ligne de produits (pas par fonction), un système simple type kanban, le zéro défaut et des fournisseurs peu nombreux et fiables.",
     "trap": "En JIT on regroupe par ligne de produits pour supprimer les déplacements de stocks entre ateliers.",
     "question_fr": "Parmi les éléments suivants, lesquels sont nécessaires au fonctionnement d'un système JIT ? Sélectionnez TOUTES les bonnes réponses.",
     "options_fr": [
@@ -79,7 +79,7 @@
       2
     ],
     "explanation_en": "JIT produces in smaller, more frequent batches, so set-up costs rise. Training, higher-quality materials and faster deliveries can also cost more. Storage, obsolescence and financing costs fall.",
-    "explanation_fr": "Le JIT impose des lots plus petits et plus fréquents : les coûts de réglage augmentent (ainsi que formation, matières de qualité, livraisons rapides). Les coûts de stockage baissent.",
+    "explanation_fr": "Le JIT impose des lots plus petits et plus fréquents : les coûts de lancement augmentent (ainsi que formation, matières de qualité, livraisons rapides). Les coûts de stockage baissent.",
     "question_fr": "Une entreprise met en place le JIT. Quel coût est le plus susceptible d'AUGMENTER en conséquence ?",
     "options_fr": [
       "Le loyer de l'entrepôt de produits finis",
@@ -362,8 +362,8 @@
     "tolerance": 0.01,
     "unit": "$",
     "explanation_en": "Throughput per unit = 64.00 - 28.75 = $35.25 (labour is part of fixed factory costs). Return per factory hour = 35.25 / 0.75 = $47.00.",
-    "explanation_fr": "Throughput unitaire = 64,00 - 28,75 = 35,25 $ (la main-d'oeuvre est un coût fixe d'usine). Rendement par heure = 35,25 / 0,75 = 47,00 $.",
-    "trap": "35,00 $ : on déduit aussi la main-d'oeuvre (26,25 / 0,75). En throughput accounting, seule la matière directe est variable.",
+    "explanation_fr": "Throughput unitaire = 64,00 - 28,75 = 35,25 $ (la main-d'œuvre est un coût fixe d'usine). Rendement par heure = 35,25 / 0,75 = 47,00 $.",
+    "trap": "35,00 $ : on déduit aussi la main-d'œuvre (26,25 / 0,75). En throughput accounting, seule la matière directe est variable.",
     "question_fr": "Pressco fabrique un seul produit qui nécessite 0,75 heure sur ses presses, qui constituent le goulot d'étranglement (bottleneck). Elle dispose de 8 presses, chacune disponible 37,5 heures par semaine. Le prix de vente est de 64,00 $, les matières directes de 28,75 $ et la main-d'œuvre de 9,00 $ par unité. Le total des coûts de l'usine (total factory costs) est de 10 500 $ par semaine.\n\nQuel est le rendement par heure d'usine (return per factory hour) ?"
   },
   {
@@ -403,7 +403,7 @@
       0
     ],
     "explanation_en": "Throughput = sales revenue - direct material cost. All other costs, including labour, are treated as fixed total factory costs.",
-    "explanation_fr": "Throughput = ventes - matières directes. Tous les autres coûts, main-d'oeuvre comprise, sont des coûts fixes d'usine.",
+    "explanation_fr": "Throughput = ventes - matières directes. Tous les autres coûts, main-d'œuvre comprise, sont des coûts fixes d'usine.",
     "question_fr": "En comptabilité du débit (throughput accounting), quel coût est considéré comme variable avec la production ?",
     "options_fr": [
       "Les matières directes uniquement",
@@ -657,7 +657,7 @@
       0
     ],
     "explanation_en": "The four stages are: identification (choose the processes), rationalisation (measure the existing process, set a baseline, find IT levers), re-design (build a prototype) and re-assembly (implement).",
-    "explanation_fr": "Quatre étapes : identification, rationalisation (mesure de l'existant, leviers IT), re-conception (prototype), ré-assemblage (mise en oeuvre).",
+    "explanation_fr": "Quatre étapes : identification, rationalisation (mesure de l'existant, leviers IT), refonte (prototype), réassemblage (mise en œuvre).",
     "question_fr": "Dans un projet de BPR, à quelle étape un prototype du nouveau processus est-il conçu et construit, en impliquant les clients si possible ?",
     "options_fr": [
       "Refonte du processus (process re-design)",

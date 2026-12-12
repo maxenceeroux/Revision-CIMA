@@ -3,7 +3,7 @@
   "chapter": 8,
   "section": "D",
   "title": "Common mistakes and exam-day checklist",
-  "title_fr": "Erreurs courantes et checklist du jour J",
+  "title_fr": "Erreurs courantes et liste de contrôle du jour J",
   "lessons": [
     {
       "id": "mcs-ch08-l1",
@@ -78,7 +78,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task: 'Advise Anna on whether to bid for a 4m contract from a new customer.' Candidate X writes a page on bidding theory. Candidate Y writes: 'Bid. Contribution is about 30% of 4m = 1.2m; capacity at Dunmore is 68% used so there is room; risk is a late payer, so ask for a deposit.'\n\nWhich scores higher, and why?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Conseillez Anna sur une offre pour un contrat de 4 m avec un nouveau client. » Le candidat X écrit une page sur la théorie des offres. Le candidat Y écrit : « Répondre. La marge est d'environ 30 % de 4 m = 1,2 m ; Dunmore est utilisé à 68 %, il y a de la place ; le risque est un mauvais payeur, demander un acompte. »\n\nQui obtient le plus, et pourquoi ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Tâche : « Conseillez Anna sur une offre pour un contrat de 4 m avec un nouveau client. » Le candidat X écrit une page sur la théorie des offres. Le candidat Y écrit : « Répondre. La marge est d'environ 30 % de 4 m = 1,2 m ; Dunmore est utilisé à 68 %, il y a de la place ; le risque est un mauvais payeur, demander un acompte. »\n\nQui obtient le plus, et pourquoi ?",
           "qtype": "mcq",
           "question": "Which candidate scores higher?",
           "question_fr": "Quel candidat obtient le plus ?",
@@ -284,7 +284,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. The CEO emails: 'Cut costs 8% but do not mention the supplier problem to the board.' You have the 8.15m figure.\n\nWhich reply would score most?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG écrit : « Réduisez les coûts de 8 % mais ne parlez pas du problème fournisseur au conseil. » Vous avez le chiffre de 8,15 m.\n\nQuelle réponse rapporterait le plus ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La DG écrit : « Réduisez les coûts de 8 % mais ne parlez pas du problème fournisseur au conseil. » Vous avez le chiffre de 8,15 m.\n\nQuelle réponse rapporterait le plus ?",
           "qtype": "mcq",
           "question": "Best reply?",
           "question_fr": "Meilleure réponse ?",
@@ -414,8 +414,8 @@
     {
       "id": "mcs-ch08-l3",
       "title": "The checklist and exam day",
-      "title_fr": "La checklist et le jour J",
-      "objective_fr": "Appliquer la checklist de six points et préparer la veille et le jour de l'examen.",
+      "title_fr": "La liste de contrôle et le jour J",
+      "objective_fr": "Appliquer la liste de contrôle en six points et préparer la veille et le jour de l'examen.",
       "minutes": 5,
       "steps": [
         {
@@ -444,7 +444,7 @@
         {
           "type": "concept",
           "title": "The six-step checklist",
-          "title_fr": "La checklist en six étapes",
+          "title_fr": "La liste de contrôle en six étapes",
           "body_md": "Per task:\n1. Read requirement and **format**.\n2. Make a **3-line plan**.\n3. **Answer first** (recommendation).\n4. Use **case data twice** at least.\n5. State a **risk or limit**.\n6. End with a **next step**.\n\nThis takes seconds once drilled and prevents most classic errors.",
           "body_fr_md": "Par tâche : 1) lire la consigne et le **format** ; 2) **plan en 3 lignes** ; 3) **réponse d'abord** ; 4) utiliser les **données du cas au moins deux fois** ; 5) énoncer un **risque ou une limite** ; 6) finir par une **prochaine étape**. Une fois entraînée, la liste prend quelques secondes et évite la plupart des erreurs classiques."
         },
@@ -474,7 +474,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Exam day: login is at 8:30, the scratch pad is open and your first task is in front of you. You feel panicky.\n\nWhich action is most useful?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Jour J : connexion à 8 h 30, le brouillon est ouvert et la première tâche s'affiche. Vous paniquez.\n\nQuelle action est la plus utile ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. Jour J : connexion à 8 h 30, le brouillon est ouvert et la première tâche s'affiche. Vous paniquez.\n\nQuelle action est la plus utile ?",
           "qtype": "mcq",
           "question": "Best action?",
           "question_fr": "Meilleure action ?",
@@ -506,7 +506,7 @@
         {
           "type": "case",
           "scenario_md": "You are the Finance Manager of Kestrel Drives plc (KD), a UK maker of e-bike motors and battery packs. Task 1 went badly: you forgot to recommend. Task 2 starts now with 60 minutes.\n\nWhat should you do?",
-          "scenario_fr_md": "Vous êtes Finance Manager de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La tâche 1 s'est mal passée : vous avez oublié de recommander. La tâche 2 commence, 60 minutes.\n\nQue faire ?",
+          "scenario_fr_md": "Vous êtes responsable financier de Kestrel Drives plc (KD), fabricant britannique de moteurs et de batteries de vélos électriques. La tâche 1 s'est mal passée : vous avez oublié de recommander. La tâche 2 commence, 60 minutes.\n\nQue faire ?",
           "qtype": "mcq",
           "question": "Best response?",
           "question_fr": "Meilleure réponse ?",
@@ -517,7 +517,7 @@
             "Mention task 1 in task 2"
           ],
           "options_fr": [
-            "Avancer, appliquer la checklist et finir la tâche 2 par une recommandation",
+            "Avancer, appliquer la liste de contrôle et finir la tâche 2 par une recommandation",
             "Abandonner",
             "Demander de rouvrir la tâche 1",
             "Évoquer la tâche 1 dans la tâche 2"
@@ -537,7 +537,7 @@
             "Focus on the current task only."
           ],
           "bullets_fr": [
-            "Checklist : format, plan, réponse d'abord, données x2, risque, suite.",
+            "Liste de contrôle : format, plan, réponse d'abord, données x2, risque, suite.",
             "La veille : pas de nouveau thème ; squelettes ; sommeil.",
             "Jour J : pièce d'identité, connexion, tutoriel, brouillon, eau.",
             "Concentrez-vous sur la tâche en cours."
@@ -550,7 +550,7 @@
             {
               "qtype": "mcq",
               "question": "The first step of the checklist is:",
-              "question_fr": "La première étape de la checklist est :",
+              "question_fr": "La première étape de la liste de contrôle est :",
               "options": [
                 "Calculate",
                 "Read the requirement and format",
@@ -590,7 +590,7 @@
             {
               "qtype": "numeric",
               "question": "Checklist rule: how many lines for the quick plan?",
-              "question_fr": "Règle de la checklist : combien de lignes pour le plan rapide ?",
+              "question_fr": "Règle de la liste de contrôle : combien de lignes pour le plan rapide ?",
               "answer": [
                 3
               ],

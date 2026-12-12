@@ -22,7 +22,7 @@
       4
     ],
     "explanation_en": "Technical, business, people and leadership. Athletic is not a CIMA competency.",
-    "explanation_fr": "Technique, business, people et leadership. « Athletic » n'existe pas.",
+    "explanation_fr": "Technique, business, relationnel (people) et leadership. « Sportif » (athletic) n'est pas une compétence CIMA.",
     "question_fr": "Quels sont les quatre domaines de compétences mobilisés ?",
     "options_fr": [
       "Technique",
@@ -79,7 +79,7 @@
       1
     ],
     "explanation_en": "People skills include adapting tone and length to the reader.",
-    "explanation_fr": "Le savoir-être inclut d'adapter ton et longueur au lecteur.",
+    "explanation_fr": "Les compétences relationnelles (people skills) incluent d'adapter ton et longueur au lecteur.",
     "question_fr": "Un message à un directeur général pressé doit être :",
     "options_fr": [
       "Familier et humoristique",
@@ -148,7 +148,7 @@
       "Exposer le problème d'intégrité et proposer une communication transparente",
       "Démissionner aussitôt"
     ],
-    "trap": "Obéir ou surréagir : la voie attendue est d'escalader et de proposer une alternative transparente."
+    "trap": "Obéir ou surréagir : la voie attendue est de faire remonter le problème et de proposer une alternative transparente."
   },
   {
     "id": "mcs-ch03-006",
