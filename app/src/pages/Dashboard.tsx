@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { CARDS, CARD_BY_ID, chapterTopic } from '../content/load'
+import { CARDS, CARD_BY_ID } from '../content/load'
 import { sectionLabel, sectionLabelEn } from '../lib/subjects'
 import { useData } from '../state/store'
+import { ChapterTitle, useTopicLabel } from '../components/ChapterTitle'
 import { activeTimeMs, formatDuration, streak } from '../lib/stats'
 import {
   activity,
@@ -38,6 +39,7 @@ const RELIABILITY: Record<string, string> = {
 
 export default function Dashboard() {
   const data = useData()
+  const tl = useTopicLabel()
   const now = useMemo(() => new Date(), [])
   const p2 = useMemo(() => CARDS.filter((c) => c.subject === 'P2'), [])
 
@@ -167,7 +169,7 @@ export default function Dashboard() {
                     <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(c.chapter).padStart(2, '0')}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="min-w-0 break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{chapterTopic(c.chapter)}</p>
+                        <ChapterTitle chapter={c.chapter} className="min-w-0 break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]" />
                         <span className="shrink-0 text-xs tabular-nums text-muted">
                           {c.mastered}/{c.total}
                         </span>
@@ -206,7 +208,7 @@ export default function Dashboard() {
                 <li key={`${w.chapter}-${w.topic}`} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bad-soft text-sm font-bold text-bad">{i + 1}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{w.topic}</p>
+                    <p className="break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{tl(w.topic)}</p>
                     <p className="text-xs text-muted">
                       Ch. {w.chapter} · {w.errors} erreur{w.errors > 1 ? 's' : ''} sur {w.attempts} · {pct(w.accuracy)} de réussite
                     </p>
@@ -258,7 +260,7 @@ export default function Dashboard() {
                         <div className="min-w-0 flex-1">
                           <p className="line-clamp-2 text-sm">{c ? excerpt(c.question) : m.card_id}</p>
                           <p className="mt-0.5 text-xs text-muted">
-                            Ch. {m.chapter} · {m.topic}
+                            Ch. {m.chapter} · {tl(m.topic)}
                             {m.count > 1 ? ` · ${m.count} fois` : ''} · {m.fixed ? 'corrigée depuis' : 'pas encore corrigée'}
                           </p>
                         </div>
@@ -329,6 +331,7 @@ export default function Dashboard() {
 const GAPS_SHOWN = 8
 
 function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }) {
+  const tl = useTopicLabel()
   const [all, setAll] = useState(false)
   const list = all ? gaps : gaps.slice(0, GAPS_SHOWN)
   return (
@@ -349,14 +352,14 @@ function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }
                   {pct(g.accuracy)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{g.topic}</p>
+                  <p className="break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{tl(g.topic)}</p>
                   <p className="text-xs text-muted">
                     Ch. {g.chapter} · {g.attempts} tentative{g.attempts > 1 ? 's' : ''} · {pct(g.accuracy)} de réussite
                   </p>
                 </div>
                 <Link
                   to={`/deck?${new URLSearchParams({ topic: g.topic })}`}
-                  aria-label={`Réviser ce thème : ${g.topic}`}
+                  aria-label={`Réviser ce thème : ${tl(g.topic)}`}
                   className="inline-flex min-h-10 shrink-0 items-center rounded-xl border border-line px-3 text-sm font-semibold text-accent transition hover:border-accent"
                 >
                   Réviser ce thème
@@ -393,7 +396,7 @@ function UnseenChapters({ unseen, className }: { unseen: UnseenChapter[]; classN
             <li key={u.chapter}>
               <Link to={`/deck?ch=${u.chapter}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
                 <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(u.chapter).padStart(2, '0')}</span>
-                <p className="min-w-0 flex-1 break-words text-sm leading-snug [overflow-wrap:anywhere]">{chapterTopic(u.chapter)}</p>
+                <ChapterTitle chapter={u.chapter} className="flex-1 break-words text-sm leading-snug [overflow-wrap:anywhere]" />
                 <span className="shrink-0 text-xs tabular-nums text-muted">
                   <b className="text-fg">{u.unseen}</b>/{u.total}
                 </span>

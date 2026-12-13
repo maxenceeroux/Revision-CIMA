@@ -5,6 +5,7 @@ import type { Response } from '../lib/scoring'
 import { AnswerInput, Explanation, LangToggle, QuestionText } from './Answer'
 import { useSettings } from '../state/store'
 import { Icon } from './Icon'
+import { topicLabel } from '../lib/topics'
 import type { Swipe } from '../lib/srs'
 
 export interface SwipeCardHandle {
@@ -103,7 +104,7 @@ export const SwipeCard = forwardRef<
             <div className={`flex items-center gap-2 px-5 py-3 font-bold ${correct ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad'}`} role="status">
               <Icon name={correct ? 'check' : 'close'} />
               {correct ? 'Bonne réponse' : 'Pas tout à fait'}
-              <span className="ml-auto text-xs font-medium text-muted">{card.topic}</span>
+              <span className="ml-auto text-xs font-medium text-muted">{topicLabel(card.topic, lang)}</span>
             </div>
             <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-4">
               <details className="rounded-2xl bg-surface-2 px-4 py-2">
@@ -168,7 +169,7 @@ function CardMeta({ card, lang, onLang }: { card: Card; lang: QuestionLang; onLa
       <span className="shrink-0 whitespace-nowrap rounded-full bg-accent-soft px-2.5 py-1 font-semibold text-accent">
         {card.subject} · Ch. {card.chapter} · {card.section}
       </span>
-      <span className="min-w-0 truncate">{card.topic}</span>
+      <span className="min-w-0 truncate">{topicLabel(card.topic, lang)}</span>
       <span className="ml-auto flex shrink-0 items-center gap-2">
         <LangToggle card={card} lang={lang} onChange={onLang} />
       </span>

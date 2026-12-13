@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { cardsOf, chapterTopic, chaptersOf } from '../content/load'
+import { ChapterTitle } from '../components/ChapterTitle'
 import type { Section } from '../content/types'
 import { sectionLabel, sectionLabelEn, sectionsOf, useSubject, type SubjectId } from '../lib/subjects'
 import { SubjectPicker } from '../components/SubjectPicker'
@@ -107,7 +109,8 @@ export default function DeckSetup() {
                   <ChapterRow
                     active={ch === n}
                     onClick={() => setCh(ch === n ? null : n)}
-                    title={`${n}. ${chapterTopic(n, subject)}`}
+                    title={`${n}. ${chapterTopic(n, subject, settings.questionLang)}`}
+                    label={<ChapterTitle chapter={n} subject={subject} prefix={`${n}. `} />}
                     ratio={cs.length ? m / cs.length : 0}
                     count={cs.length}
                   />
@@ -128,7 +131,7 @@ export default function DeckSetup() {
   )
 }
 
-function ChapterRow({ active, onClick, title, ratio, count }: { active: boolean; onClick: () => void; title: string; ratio: number | null; count: number }) {
+function ChapterRow({ active, onClick, title, label, ratio, count }: { active: boolean; onClick: () => void; title: string; label?: ReactNode; ratio: number | null; count: number }) {
   return (
     <button
       type="button"
@@ -137,7 +140,7 @@ function ChapterRow({ active, onClick, title, ratio, count }: { active: boolean;
       className={`w-full rounded-2xl border p-4 text-left transition ${active ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:bg-surface-2'}`}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-medium">{title}</span>
+        <span className="min-w-0 font-medium">{label ?? title}</span>
         <span className="shrink-0 text-sm text-muted tabular-nums">{count} carte{count > 1 ? 's' : ''}</span>
       </div>
       {ratio !== null && (

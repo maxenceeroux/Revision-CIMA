@@ -1,5 +1,5 @@
-import type { Card, CardType, Fiche, Section } from './types'
-import { chapterTitle } from '../lib/subjects'
+import type { Card, CardType, Fiche, QuestionLang, Section } from './types'
+import { chapterTitle, chapterTitleFr } from '../lib/subjects'
 import fixtureCards from '../dev-fixtures/cards.json'
 
 const TYPES: CardType[] = ['mcq', 'multi', 'numeric', 'truefalse']
@@ -66,22 +66,50 @@ export function parseFrontmatter(src: string): { meta: Record<string, string>; b
   return { meta, body: src.slice(m[0].length) }
 }
 
-function collectFiches(mods: Record<string, string>): Fiche[] {
-  return Object.entries(mods)
-    .map(([path, src]) => {
-      const { meta, body } = parseFrontmatter(src)
-      const subj = /content\/([^/]+)\/fiches/.exec(path)?.[1] ?? 'p2'
-      const chFromName = Number(/ch(\d+)/.exec(path)?.[1] ?? 0)
-      const chapter = Number(meta.chapter) || chFromName
-      return {
-        subject: subj.toUpperCase(),
-        chapter,
-        section: meta.section ?? '',
-        title: meta.title ?? `Chapitre ${chapter}`,
-        body,
-      }
+/** Vrai si le chemin est la version française d'une fiche (`chNN.fr.md`). */
+export function isFrenchFichePath(path: string): boolean {
+  return /\.fr\.md$/i.test(path)
+}
+
+export function collectFiches(mods: Record<string, string>): Fiche[] {
+  const parse = (path: string, src: string) => {
+    const { meta, body } = parseFrontmatter(src)
+    const subj = /content\/([^/]+)\/fiches/.exec(path)?.[1] ?? 'p2'
+    const chFromName = Number(/ch(\d+)/.exec(path)?.[1] ?? 0)
+    const chapter = Number(meta.chapter) || chFromName
+    return { subject: subj.toUpperCase(), chapter, meta, body }
+  }
+  const byKey = new Map<string, Fiche>()
+  const entries = Object.entries(mods).sort(([a], [b]) => a.localeCompare(b))
+  // versions anglaises d'abord : `chNN.fr.md` complète `chNN.md`, ce n'est pas une fiche de plus
+  for (const [path, src] of entries) {
+    if (isFrenchFichePath(path)) continue
+    const f = parse(path, src)
+    const key = `${f.subject}|${f.chapter}`
+    if (byKey.has(key)) continue
+    byKey.set(key, {
+      subject: f.subject,
+      chapter: f.chapter,
+      section: f.meta.section ?? '',
+      title: f.meta.title ?? `Chapitre ${f.chapter}`,
+      body: f.body,
     })
-    .sort((a, b) => a.subject.localeCompare(b.subject) || a.chapter - b.chapter)
+  }
+  for (const [path, src] of entries) {
+    if (!isFrenchFichePath(path)) continue
+    const f = parse(path, src)
+    const target = byKey.get(`${f.subject}|${f.chapter}`)
+    if (!target || target.body_fr !== undefined) continue // FR orpheline ignorée
+    target.title_fr = f.meta.title || undefined
+    target.body_fr = f.body
+  }
+  return [...byKey.values()].sort((a, b) => a.subject.localeCompare(b.subject) || a.chapter - b.chapter)
+}
+
+/** Titre et corps d'une fiche dans la langue demandée (repli sur l'anglais). */
+export function ficheIn(f: Fiche, lang: QuestionLang): { title: string; body: string; lang: QuestionLang } {
+  if (lang === 'fr' && f.body_fr?.trim()) return { title: f.title_fr || f.title, body: f.body_fr, lang: 'fr' }
+  return { title: f.title, body: f.body, lang: 'en' }
 }
 
 const realCards = collectCards(cardModules)
@@ -114,9 +142,25 @@ export function chaptersOf(subject = 'P2'): number[] {
   return [...set].sort((a, b) => a - b)
 }
 
-export function chapterTopic(chapter: number, subject = 'P2'): string {
-  const f = FICHES.find((x) => x.subject === subject && x.chapter === chapter)
-  if (f) return f.title
-  const c = CARDS.find((x) => x.subject === subject && x.chapter === chapter)
-  return chapterTitle(subject, chapter) ?? c?.topic ?? `Chapitre ${chapter}`
+/**
+ * Titre d'un chapitre à afficher. En `fr` : traduction exacte du titre officiel
+ * (`titleFr` de lib/subjects), à défaut le titre de la fiche FR ; `en` porte alors
+ * le titre anglais officiel correspondant, à afficher en petit dessous.
+ */
+export function chapterNames(chapter: number, subject = 'P2', lang: QuestionLang = 'en'): { title: string; en?: string } {
+  const subj = subject.toUpperCase()
+  const fiche = FICHES.find((x) => x.subject === subj && x.chapter === chapter)
+  if (lang === 'fr') {
+    const fr = chapterTitleFr(subj, chapter)
+    const official = chapterTitle(subj, chapter)
+    if (fr && official) return { title: fr, en: official }
+    if (fiche?.title_fr) return { title: fiche.title_fr, en: fiche.title }
+  }
+  if (fiche) return { title: fiche.title }
+  const c = CARDS.find((x) => x.subject === subj && x.chapter === chapter)
+  return { title: chapterTitle(subj, chapter) ?? c?.topic ?? `Chapitre ${chapter}` }
+}
+
+export function chapterTopic(chapter: number, subject = 'P2', lang: QuestionLang = 'en'): string {
+  return chapterNames(chapter, subject, lang).title
 }

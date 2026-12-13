@@ -12,23 +12,27 @@ const LABELS: Record<Tab, string> = {
 }
 
 /** Formules fournies à l'examen F2 : reprise exacte de la fiche officielle CIMA (version juillet 2018). */
-const F2_FORMULAS: { title: string; rows: [string, string][] }[] = [
+/** Libellés FR (`titleFr`, 3e élément des lignes) ajoutés à côté de l'anglais officiel ; formules inchangées. */
+const F2_FORMULAS: { title: string; titleFr: string; rows: [string, string, string][] }[] = [
   {
     title: 'DVM (dividend valuation model)',
+    titleFr: 'Modèle d’évaluation par les dividendes',
     rows: [
-      ['Share price', 'P0 = d1 / (ke − g)'],
-      ['Cost of equity', 'ke = d1 / P0 + g'],
-      ['Growth (retention)', 'g = r × b'],
-      ['Growth (past dividends)', 'g = ⁿ√(latest dividend / past dividend) − 1'],
+      ['Share price', 'P0 = d1 / (ke − g)', 'Cours de l’action'],
+      ['Cost of equity', 'ke = d1 / P0 + g', 'Coût des capitaux propres'],
+      ['Growth (retention)', 'g = r × b', 'Croissance (rétention des bénéfices)'],
+      ['Growth (past dividends)', 'g = ⁿ√(latest dividend / past dividend) − 1', 'Croissance (dividendes passés)'],
     ],
   },
   {
     title: 'Cost of irredeemable debt',
-    rows: [['After-tax cost of debt', 'Kd = I (1 − t) / P0']],
+    titleFr: 'Coût de la dette perpétuelle',
+    rows: [['After-tax cost of debt', 'Kd = I (1 − t) / P0', 'Coût de la dette après impôt']],
   },
   {
     title: 'WACC',
-    rows: [['Weighted average cost of capital', 'WACC = keg × [VE / (VE + VD)] + kd (1 − t) × [VD / (VE + VD)]']],
+    titleFr: 'Coût moyen pondéré du capital',
+    rows: [['Weighted average cost of capital', 'WACC = keg × [VE / (VE + VD)] + kd (1 − t) × [VD / (VE + VD)]', 'Coût moyen pondéré du capital']],
   },
 ]
 
@@ -64,12 +68,19 @@ export function ExamTables({ subject = 'P2' }: { subject?: string }) {
         <div className="max-h-[60dvh] space-y-4 overflow-auto">
           {F2_FORMULAS.map((g) => (
             <section key={g.title}>
-              <h3 className="mb-2 text-sm font-semibold">{g.title}</h3>
+              <h3 className="mb-2 text-sm font-semibold">
+                {g.title} <span className="font-normal text-muted">· {g.titleFr}</span>
+              </h3>
               <table className="w-full text-sm">
                 <tbody>
-                  {g.rows.map(([k, v]) => (
+                  {g.rows.map(([k, v, fr]) => (
                     <tr key={k} className="border-t border-line align-top">
-                      <th className="py-1.5 pr-3 text-left font-normal text-muted">{k}</th>
+                      <th className="py-1.5 pr-3 text-left font-normal text-muted">
+                        {k}
+                        <span className="block text-xs" lang="fr">
+                          {fr}
+                        </span>
+                      </th>
                       <td className="py-1.5 font-mono text-xs">{v}</td>
                     </tr>
                   ))}

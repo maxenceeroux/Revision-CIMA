@@ -11,6 +11,7 @@ import { recordSwipe, useData, useSettings } from '../state/store'
 import { CardPreview, SwipeCard, type SwipeCardHandle } from '../components/SwipeCard'
 import { Button, ProgressBar } from '../components/ui'
 import { Icon } from '../components/Icon'
+import { useTopicLabel } from '../components/ChapterTitle'
 
 interface Result {
   card: Card
@@ -303,6 +304,7 @@ function Centered({ children }: { children: React.ReactNode }) {
 }
 
 function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void }) {
+  const tl = useTopicLabel()
   const firsts = new Map<string, Result>()
   for (const r of results) if (!firsts.has(r.card.id)) firsts.set(r.card.id, r)
   const list = [...firsts.values()]
@@ -330,7 +332,7 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
             <ul className="space-y-1 text-sm">
               {sure.map((r) => (
                 <li key={r.card.id}>
-                  Ch. {r.card.chapter} · {r.card.topic}
+                  Ch. {r.card.chapter} · {tl(r.card.topic)}
                 </li>
               ))}
             </ul>

@@ -9,6 +9,7 @@ import { loadExamDetail, useData, useSettings } from '../state/store'
 import { AnswerInput, Explanation, LangToggle, QuestionText } from '../components/Answer'
 import { Chip, PageHeader, Panel, ProgressBar, toneFor } from '../components/ui'
 import { Icon } from '../components/Icon'
+import { topicLabel } from '../lib/topics'
 
 export default function ExamResult() {
   const { id = '' } = useParams()
@@ -136,7 +137,7 @@ function CorrectionItem({
     <li className="rounded-3xl border border-line bg-surface p-5 shadow-card">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <p className={`flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold ${ok ? 'text-ok' : 'text-bad'}`}>
-          <Icon name={ok ? 'check' : 'close'} size={18} className="shrink-0" /> Question {k + 1} · Section {card.section} · {card.topic}
+          <Icon name={ok ? 'check' : 'close'} size={18} className="shrink-0" /> Question {k + 1} · Section {card.section} · {topicLabel(card.topic, lang)}
           {flag && <Icon name="flag" size={16} className="shrink-0 text-warn" />}
           {wasTranslated && <span className="font-medium text-muted">· lue en FR</span>}
         </p>

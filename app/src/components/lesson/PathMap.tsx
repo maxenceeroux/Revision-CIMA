@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Icon } from '../Icon'
 import { lessonPath, type PathChapter } from '../../lib/lessons'
 import { LIcon, Stars } from './kit'
+import { chapterTitle, chapterTitleFr } from '../../lib/subjects'
+import { useSettings } from '../../state/store'
 
 /** Décalage horizontal en zigzag (px), façon Duolingo. */
 const OFFSETS = [0, 44, 66, 44, 0, -44, -66, -44]
@@ -11,6 +13,7 @@ const OFFSETS = [0, 44, 66, 44, 0, -44, -66, -44]
 export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter[]; resume: Record<string, unknown>; autoScroll?: boolean }) {
   const currentRef = useRef<HTMLAnchorElement>(null)
   const reduce = useReducedMotion()
+  const { questionLang } = useSettings()
   useEffect(() => {
     if (autoScroll) currentRef.current?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
   }, [autoScroll, reduce])
@@ -19,6 +22,13 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
     <ol className="space-y-8" aria-label="Parcours">
       {path.map((pc) => {
         const ch = pc.chapter
+        // en FR : traduction exacte du titre officiel, titre anglais officiel dessous
+        const officialFr = questionLang === 'fr' ? chapterTitleFr(ch.subject, ch.chapter) : undefined
+        const official = chapterTitle(ch.subject, ch.chapter)
+        const chTitle =
+          officialFr && official
+            ? { main: officialFr, sub: official }
+            : { main: ch.title_fr || ch.title, sub: ch.title_fr ? ch.title : undefined }
         return (
           <li key={ch.chapter}>
             <div className={`flex items-center gap-3 rounded-3xl p-4 ${pc.crown ? 'bg-accent text-accent-fg' : 'border border-line bg-surface'} shadow-card`}>
@@ -27,8 +37,8 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                   Chapitre {ch.chapter}
                   {ch.section ? ` · section ${ch.section}` : ''} · {pc.done}/{pc.nodes.length}
                 </p>
-                <h2 className="font-bold leading-snug">{ch.title_fr || ch.title}</h2>
-                {ch.title_fr && <p className={`text-sm ${pc.crown ? 'opacity-80' : 'text-muted'}`} lang="en">{ch.title}</p>}
+                <h2 className="font-bold leading-snug">{chTitle.main}</h2>
+                {chTitle.sub && <p className={`text-sm ${pc.crown ? 'opacity-80' : 'text-muted'}`} lang="en">{chTitle.sub}</p>}
               </div>
               {pc.crown && (
                 <span title={pc.goldCrown ? 'Couronne d’or : tout à 3 étoiles' : 'Chapitre terminé'}>

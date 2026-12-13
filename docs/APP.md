@@ -12,7 +12,7 @@ npm run build      # tsc --noEmit + build (base /Revision-CIMA/ pour GitHub Page
 Aucune clé en dur : uniquement `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`.
 
 ## Contenu
-`src/content/load.ts` embarque `content/*/cards/*.json` et `content/*/fiches/*.md` via `import.meta.glob` (validation légère, doublons ignorés). Si aucune carte n'existe, repli sur `src/dev-fixtures/` (6 cartes, 4 types).
+`src/content/load.ts` embarque `content/*/cards/*.json` et `content/*/fiches/*.md` via `import.meta.glob` (validation légère, doublons ignorés). `chNN.fr.md` est la version française de `chNN.md` (champs `title_fr` / `body_fr`, bascule 🇬🇧/🇫🇷 dans FicheView, masquée sans version FR). Titres de chapitres FR : `titleFr` dans `lib/subjects.ts` (composant `ChapterTitle`) ; thèmes des cartes : table `TOPIC_FR` de `lib/topics.ts`, appliqués quand « Langue des questions » = FR. Si aucune carte n'existe, repli sur `src/dev-fixtures/` (6 cartes, 4 types).
 
 ## Données (local-first)
 - `src/state/store.ts` : API stable documentée en tête de fichier. Chaque écriture va d'abord dans localStorage (`cima:v1:<uid>:data`), puis dans une file (`…:queue`) envoyée à Supabase (`card_states` upsert, `attempts` upsert sur `user_id,client_id` sans écrasement, `exam_sessions` upsert) au retour en ligne, au retour sur l'onglet et toutes les 30 s. Seules les colonnes de `docs/DATA.md` partent. Au login : fusion de la progression distante (date la plus récente) et import unique de la progression invitée. La confiance 1-5 part avec chaque tentative. Date d'examen dans les réglages appareil, copiée dans `profiles.exam_date` (une modification hors ligne est renvoyée à la connexion suivante, sinon la date du profil s'applique).

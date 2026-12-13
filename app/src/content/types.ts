@@ -35,6 +35,9 @@ export interface Fiche {
   section: string
   title: string
   body: string
+  /** Version française (fichier `chNN.fr.md`), si elle existe. */
+  title_fr?: string
+  body_fr?: string
 }
 
 /** Libellés des sections du syllabus CIMA P2 (2019). */
