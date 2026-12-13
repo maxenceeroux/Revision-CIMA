@@ -145,7 +145,7 @@ function CorrectionItem({
       <div className="space-y-4">
         <QuestionText card={card} lang={lang} />
         <AnswerInput card={card} response={response} reveal idPrefix={`res-${k}`} lang={lang} />
-        <Explanation card={card} />
+        <Explanation card={card} lang={lang} />
       </div>
     </li>
   )

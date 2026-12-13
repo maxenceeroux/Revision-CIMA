@@ -12,6 +12,9 @@ export interface SwipeCardHandle {
 }
 
 const THRESHOLD = 110
+/** Position de la carte suivante sous la carte du dessus. */
+export const PREVIEW_SCALE = 0.95
+export const PREVIEW_Y = 10
 const VELOCITY = 500
 
 /**
@@ -64,8 +67,9 @@ export const SwipeCard = forwardRef<
       dragElastic={0.7}
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={onDragEnd}
-      initial={{ scale: 0.95, opacity: 0, y: 12 }}
-      animate={{ scale: 1, opacity: 1, y: 0 }}
+      // part exactement de la position de l'aperçu (CardPreview) : aucune carte vide entre deux cartes
+      initial={{ scale: PREVIEW_SCALE, y: PREVIEW_Y }}
+      animate={{ scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
     >
       <div className="relative h-full w-full" style={{ perspective: 1400 }}>
@@ -107,7 +111,7 @@ export const SwipeCard = forwardRef<
                 <QuestionText card={card} small lang={lang} />
               </details>
               <AnswerInput card={card} response={response} reveal idPrefix={`${card.id}-r`} lang={lang} />
-              <Explanation card={card} />
+              <Explanation card={card} lang={lang} />
             </div>
             <div className="border-t border-line bg-surface px-4 py-3">{flipped && footer}</div>
           </section>
@@ -132,6 +136,31 @@ export const SwipeCard = forwardRef<
     </motion.div>
   )
 })
+
+/**
+ * Carte suivante, déjà rendue (recto, non interactive) sous la carte du dessus : quand celle-ci part,
+ * la suivante est visible tout de suite et la nouvelle carte du dessus démarre au même endroit.
+ */
+export function CardPreview({ card, footer }: { card: Card; footer: React.ReactNode }) {
+  const { questionLang } = useSettings()
+  return (
+    <div
+      aria-hidden
+      inert
+      className="pointer-events-none absolute inset-0"
+      style={{ transform: `translateY(${PREVIEW_Y}px) scale(${PREVIEW_SCALE})`, zIndex: -1 }}
+    >
+      <section className="flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface shadow-card">
+        <CardMeta card={card} lang={questionLang} onLang={() => undefined} />
+        <div className="flex-1 space-y-5 overflow-hidden px-5 pb-5">
+          <QuestionText card={card} lang={questionLang} />
+          <AnswerInput card={card} response={null} idPrefix={`${card.id}-preview`} lang={questionLang} />
+        </div>
+        <div className="border-t border-line bg-surface px-4 py-3">{footer}</div>
+      </section>
+    </div>
+  )
+}
 
 function CardMeta({ card, lang, onLang }: { card: Card; lang: QuestionLang; onLang: (l: QuestionLang) => void }) {
   return (

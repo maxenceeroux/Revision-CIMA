@@ -8,7 +8,7 @@ import { buildSession } from '../lib/session'
 import type { Swipe } from '../lib/srs'
 import { haptic } from '../lib/haptics'
 import { recordSwipe, useData, useSettings } from '../state/store'
-import { SwipeCard, type SwipeCardHandle } from '../components/SwipeCard'
+import { CardPreview, SwipeCard, type SwipeCardHandle } from '../components/SwipeCard'
 import { Button, ProgressBar } from '../components/ui'
 import { Icon } from '../components/Icon'
 
@@ -212,6 +212,24 @@ function Deck({ onRestart }: { onRestart: () => void }) {
     )
   }, [card, flipped, correct, response, settings.confidence, submit])
 
+  // pied de la carte suivante (aperçu figé, état « pas encore répondu »)
+  const idleFooter = settings.confidence ? (
+    <div>
+      <p className="mb-2 text-center text-xs font-medium text-muted">Réponds, puis indique ta confiance</p>
+      <div className="grid grid-cols-5 gap-2">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span key={n} className="grid min-h-12 place-items-center rounded-2xl border-2 border-line bg-surface text-lg font-bold opacity-40">
+            {n}
+          </span>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <Button className="w-full" disabled tabIndex={-1}>
+      Valider
+    </Button>
+  )
+
   if (queue.length === 0) {
     return (
       <Centered>
@@ -244,15 +262,15 @@ function Deck({ onRestart }: { onRestart: () => void }) {
       </header>
 
       <div className="relative flex-1">
-        {/* cartes suivantes en pile */}
-        {queue.slice(index + 1, index + 3).map((c, i) => (
+        {/* pile : 3e carte (silhouette), puis la carte suivante déjà rendue sous celle du dessus */}
+        {queue[index + 2] && (
           <div
-            key={`${c.id}-${index + 1 + i}`}
             aria-hidden
             className="absolute inset-0 rounded-[28px] border border-line bg-surface shadow-card"
-            style={{ transform: `translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.05})`, zIndex: -i - 1, opacity: 1 - (i + 1) * 0.3 }}
+            style={{ transform: 'translateY(20px) scale(0.9)', zIndex: -2, opacity: 0.6 }}
           />
-        ))}
+        )}
+        {queue[index + 1] && <CardPreview key={`${queue[index + 1].id}-${index + 1}`} card={CARD_BY_ID.get(queue[index + 1].id) ?? queue[index + 1]} footer={idleFooter} />}
         <AnimatePresence initial={false}>
           {card && (
             <SwipeCard

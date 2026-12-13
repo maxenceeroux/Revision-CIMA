@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
 import { AuthProvider, useAuth } from './state/auth'
 import { Shell } from './components/Shell'
@@ -22,6 +22,7 @@ const LearnRoutes = lazy(() => import('./pages/learn/LearnRoutes'))
 const Profile = lazy(() => import('./pages/Profile'))
 const McsRoutes = lazy(() => import('./pages/mcs/McsRoutes'))
 const Settings = lazy(() => import('./pages/Settings'))
+const Privacy = lazy(() => import('./pages/Privacy'))
 
 function Splash() {
   return (
@@ -62,14 +63,28 @@ function Gate() {
   )
 }
 
+/** La page Confidentialité passe avant la présentation et la connexion : lisible sans compte. */
+function Root() {
+  const { pathname } = useLocation()
+  if (pathname === '/confidentialite')
+    return (
+      <Suspense fallback={<Splash />}>
+        <Privacy />
+      </Suspense>
+    )
+  return (
+    <FirstRunGate>
+      <Gate />
+    </FirstRunGate>
+  )
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <HashRouter>
-          <FirstRunGate>
-            <Gate />
-          </FirstRunGate>
+          <Root />
         </HashRouter>
       </AuthProvider>
     </MotionConfig>

@@ -179,24 +179,32 @@ export function AnswerInput({
   )
 }
 
-export function Explanation({ card }: { card: Card }) {
+/**
+ * Correction au verso. En français (langue des questions FR) : explication française en premier,
+ * l'anglaise repliable ; en anglais : explication anglaise, aide française repliable.
+ * Le piège classique est rédigé en français.
+ */
+export function Explanation({ card, lang = 'en' }: { card: Card; lang?: QuestionLang }) {
+  const fr = lang === 'fr' && !!card.explanation_fr.trim()
+  const main = fr ? card.explanation_fr : card.explanation_en
+  const other = fr ? card.explanation_en : card.explanation_fr
   return (
     <div className="space-y-3">
-      <div>
-        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Explanation</h3>
-        <Markdown className="text-[15px]">{card.explanation_en}</Markdown>
+      <div lang={fr ? 'fr' : 'en'}>
+        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Explication</h3>
+        <Markdown className="text-[15px]">{main}</Markdown>
       </div>
-      {card.explanation_fr && (
-        <details className="group rounded-2xl bg-surface-2 px-4 py-2">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-semibold">
-            Aide en français
+      {other.trim() && (
+        <details className="group rounded-2xl bg-surface-2 px-4 py-2" lang={fr ? 'en' : 'fr'}>
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-semibold" lang="fr">
+            {fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}
             <Icon name="right" size={18} className="transition group-open:rotate-90" />
           </summary>
-          <Markdown className="pb-2 text-[15px]">{card.explanation_fr}</Markdown>
+          <Markdown className="pb-2 text-[15px]">{other}</Markdown>
         </details>
       )}
       {card.trap && (
-        <div className="rounded-2xl border border-warn/30 bg-warn-soft px-4 py-3 text-[15px]">
+        <div className="rounded-2xl border border-warn/30 bg-warn-soft px-4 py-3 text-[15px]" lang="fr">
           <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-warn">Piège classique</p>
           <Markdown>{card.trap}</Markdown>
         </div>

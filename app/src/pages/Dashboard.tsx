@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CARDS, CARD_BY_ID, chapterTopic } from '../content/load'
-import { P2_SECTION_LABELS } from '../content/types'
+import { sectionLabel, sectionLabelEn } from '../lib/subjects'
 import { useData } from '../state/store'
 import { activeTimeMs, formatDuration, streak } from '../lib/stats'
 import {
@@ -127,8 +127,8 @@ export default function Dashboard() {
                 <div className="flex items-start gap-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft font-bold text-accent">{s.section}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium leading-snug" title={P2_SECTION_LABELS[s.section]}>
-                      {P2_SECTION_LABELS[s.section]}
+                    <p className="font-medium leading-snug" title={sectionLabelEn('P2', s.section)}>
+                      {sectionLabel('P2', s.section)}
                     </p>
                     <p className="text-xs text-muted">Poids examen {Math.round(s.weight * 100)} %</p>
                   </div>

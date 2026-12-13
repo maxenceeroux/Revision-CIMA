@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { cardsOf, chapterTopic, chaptersOf } from '../content/load'
 import type { Section } from '../content/types'
-import { sectionLabel, sectionsOf, useSubject, type SubjectId } from '../lib/subjects'
+import { sectionLabel, sectionLabelEn, sectionsOf, useSubject, type SubjectId } from '../lib/subjects'
 import { SubjectPicker } from '../components/SubjectPicker'
 import { updateSettings, useData, useSettings } from '../state/store'
 import { isDue } from '../lib/srs'
@@ -68,7 +68,14 @@ export default function DeckSetup() {
               </Chip>
             ))}
           </div>
-          {sec && <p className="mt-2 text-sm text-muted">{sectionLabel(subject, sec)}</p>}
+          {sec && (
+            <p className="mt-2 text-sm text-muted">
+              {sectionLabel(subject, sec)}{' '}
+              <span lang="en" className="opacity-70">
+                ({sectionLabelEn(subject, sec)})
+              </span>
+            </p>
+          )}
 
           <h2 className="mb-3 mt-5 font-semibold">Options</h2>
           <div className="flex flex-wrap gap-2">

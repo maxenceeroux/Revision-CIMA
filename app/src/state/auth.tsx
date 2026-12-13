@@ -11,7 +11,8 @@ import {
   type DailyGoal,
   type Profile,
 } from '../lib/profile'
-import { GUEST, startBackgroundSync, switchUser, syncExamDate } from './store'
+import { forgetAccountLocal, GUEST, startBackgroundSync, switchUser, syncExamDate } from './store'
+import { ACCOUNT_DELETED_KEY, deleteMyAccount, unsubscribePush } from '../lib/account'
 
 const GUEST_KEY = 'cima:v1:guest-mode'
 
@@ -49,6 +50,8 @@ interface AuthValue {
   refreshProfile: (next?: Profile) => Promise<void>
   continueAsGuest: () => void
   signOut: () => Promise<void>
+  /** Supprime définitivement le compte, efface l'appareil et revient à l'accueil. Message d'erreur ou null. */
+  deleteAccount: () => Promise<string | null>
   /* ---- Récupération de mot de passe ---- */
   /** Vrai au retour d'un lien « mot de passe oublié » : l'app affiche ResetPassword avant tout routage. */
   recovery: boolean
@@ -229,6 +232,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (supabase) await supabase.auth.signOut()
   }, [])
 
+  const deleteAccount = useCallback(async () => {
+    const id = session?.user.id
+    if (!supabase || !id) return 'Aucun compte connecté.'
+    const err = await deleteMyAccount(id)
+    if (err) return err
+    await unsubscribePush()
+    forgetAccountLocal(id)
+    try {
+      localStorage.removeItem(GUEST_KEY)
+      sessionStorage.setItem(ACCOUNT_DELETED_KEY, '1')
+    } catch {
+      /* ignore */
+    }
+    setGuestChosen(false)
+    // le compte n'existe plus côté serveur : déconnexion locale uniquement
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined)
+    forgetAccountLocal(id)
+    window.location.hash = '#/'
+    return null
+  }, [session])
+
   const value = useMemo<AuthValue>(() => {
     const meta = session?.user.user_metadata ?? {}
     const username = profile?.username || (meta.username as string) || ''
@@ -253,13 +277,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshProfile,
       continueAsGuest,
       signOut,
+      deleteAccount,
       recovery,
       recoveryLinkError: initialRecovery.error,
       requestPasswordReset,
       updatePassword,
       finishRecovery,
     }
-  }, [ready, session, guestChosen, profile, signIn, signUp, refreshProfile, continueAsGuest, signOut, recovery, requestPasswordReset, updatePassword, finishRecovery])
+  }, [ready, session, guestChosen, profile, signIn, signUp, refreshProfile, continueAsGuest, signOut, deleteAccount, recovery, requestPasswordReset, updatePassword, finishRecovery])
 
   return (
     <Ctx.Provider value={value}>

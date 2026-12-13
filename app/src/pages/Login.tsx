@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
+import { ACCOUNT_DELETED_KEY } from '../lib/account'
 import { useAuth } from '../state/auth'
 import { Button } from '../components/ui'
 import { Icon, type IconName } from '../components/Icon'
@@ -253,11 +255,40 @@ function AuthCard() {
   )
 }
 
+/** Message unique après une suppression de compte (drapeau posé juste avant la déconnexion). */
+function useAccountDeletedNotice(): [boolean, () => void] {
+  const [shown, setShown] = useState(() => {
+    try {
+      return sessionStorage.getItem(ACCOUNT_DELETED_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem(ACCOUNT_DELETED_KEY)
+    } catch {
+      /* ignore */
+    }
+  }, [])
+  return [shown, () => setShown(false)]
+}
+
 export default function Login() {
   const { continueAsGuest, enabled } = useAuth()
+  const [deleted, dismissDeleted] = useAccountDeletedNotice()
 
   return (
     <main className="min-h-full overflow-x-hidden px-4 pb-safe pt-safe">
+      {deleted && (
+        <div role="status" className="mx-auto mt-4 flex w-full max-w-5xl items-start gap-3 rounded-2xl bg-ok-soft px-4 py-3 text-sm text-ok">
+          <Icon name="check" size={18} className="mt-0.5 shrink-0" />
+          <p className="flex-1">Ton compte et toutes tes données ont été supprimés définitivement. Merci d’avoir révisé avec nous.</p>
+          <button type="button" onClick={dismissDeleted} aria-label="Fermer le message" className="-m-1 rounded-full p-1 hover:bg-surface-2">
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+      )}
       <div className="mx-auto grid w-full max-w-5xl gap-10 py-8 md:grid-cols-[1.1fr_1fr] md:items-center md:py-16">
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} aria-labelledby="landing-title">
           <div className="flex items-center gap-2 text-lg font-bold">
@@ -311,6 +342,11 @@ export default function Login() {
           </div>
         </motion.section>
       </div>
+      <footer className="mx-auto w-full max-w-5xl border-t border-line py-5 text-center text-sm text-muted">
+        <Link to="/confidentialite" className="underline underline-offset-2 hover:text-fg">
+          Confidentialité et données personnelles
+        </Link>
+      </footer>
     </main>
   )
 }

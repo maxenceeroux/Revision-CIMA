@@ -24,7 +24,10 @@ export interface SubjectConfig {
   nameFr: string
   /** Couleur d'accent (hex) pour pastilles et badges. */
   color: string
+  /** Intitulés officiels (anglais) des sections du syllabus. */
   sections: Partial<Record<Section, string>>
+  /** Intitulés affichés dans l'interface (français). */
+  sectionsFr: Partial<Record<Section, string>>
   chapters: { n: number; title: string; section: Section }[]
   /** Format d'Objective Test, null pour MCS (cas rédigé). */
   exam: OtFormat | null
@@ -43,6 +46,12 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
       B: 'Capital investment decision-making',
       C: 'Managing and controlling the performance of organisational units',
       D: 'Risk and control',
+    },
+    sectionsFr: {
+      A: 'Maîtriser les coûts de la création de valeur',
+      B: 'Décisions d’investissement',
+      C: 'Pilotage et contrôle de la performance des unités',
+      D: 'Risque et contrôle',
     },
     chapters: [
       { n: 1, title: 'Activity-based costing and activity-based management', section: 'A' },
@@ -71,6 +80,11 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
       B: 'Managing people performance',
       C: 'Managing projects',
     },
+    sectionsFr: {
+      A: 'Modèles d’affaires et création de valeur',
+      B: 'Pilotage de la performance des équipes',
+      C: 'Gestion de projet',
+    },
     chapters: [
       { n: 1, title: 'The concept of business ecosystems', section: 'A' },
       { n: 2, title: 'Alternative approaches to business models', section: 'A' },
@@ -98,6 +112,13 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
       C: 'Group accounts',
       D: 'Integrated reporting and sustainability reporting',
       E: 'Analysing financial statements',
+    },
+    sectionsFr: {
+      A: 'Financement des projets d’investissement',
+      B: 'Normes d’information financière',
+      C: 'Comptes consolidés',
+      D: 'Reporting intégré et reporting de durabilité',
+      E: 'Analyse des états financiers',
     },
     chapters: [
       { n: 1, title: 'Long-term finance', section: 'A' },
@@ -134,6 +155,12 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
       C: 'Applying E2, P2 and F2',
       D: 'Exam day',
     },
+    sectionsFr: {
+      A: 'Format, pre-seen et activités clés',
+      B: 'Compétences et technique de réponse',
+      C: 'Mobiliser E2, P2 et F2',
+      D: 'Le jour de l’examen',
+    },
     chapters: [
       { n: 1, title: 'Introduction to case study exams', section: 'A' },
       { n: 2, title: 'Core activities and assessment outcomes', section: 'A' },
@@ -167,7 +194,14 @@ export function sectionsOf(id: string): Section[] {
   return Object.keys(subjectConfig(id).sections) as Section[]
 }
 
+/** Intitulé français d'une section (interface). */
 export function sectionLabel(id: string, s: string): string {
+  const c = subjectConfig(id)
+  return c.sectionsFr[s as Section] ?? c.sections[s as Section] ?? ''
+}
+
+/** Intitulé officiel (anglais) d'une section, tel qu'au syllabus et à l'examen. */
+export function sectionLabelEn(id: string, s: string): string {
   return subjectConfig(id).sections[s as Section] ?? ''
 }
 

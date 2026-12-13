@@ -98,6 +98,13 @@ export default function Settings() {
             <Icon name="book" size={18} />
             Revoir la présentation
           </Link>
+          <Link
+            to="/confidentialite"
+            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2"
+          >
+            <Icon name="shield" size={18} />
+            Confidentialité
+          </Link>
         </div>
       </Panel>
     </div>

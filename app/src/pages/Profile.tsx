@@ -11,6 +11,7 @@ import { Dialog } from '../components/Dialog'
 import { Field, GoalPicker, UsernameField, useUsernameCheck } from '../components/profile/fields'
 import { AvatarCropper } from '../components/profile/AvatarCropper'
 import { NewPasswordForm } from './ResetPassword'
+import { DELETE_CONFIRM_WORD, isDeleteConfirmed } from '../lib/account'
 
 type Img = (ImageBitmap | HTMLImageElement) & { width: number; height: number }
 
@@ -209,6 +210,95 @@ function SecurityPanel() {
   )
 }
 
+function DangerZone() {
+  const { deleteAccount } = useAuth()
+  const [step, setStep] = useState<0 | 1 | 2>(0)
+  const [typed, setTyped] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  function close() {
+    if (busy) return
+    setStep(0)
+    setTyped('')
+    setError(null)
+  }
+
+  async function confirm(e: FormEvent) {
+    e.preventDefault()
+    if (!isDeleteConfirmed(typed) || busy) return
+    setBusy(true)
+    setError(null)
+    const err = await deleteAccount()
+    // succès : l'app repart sur l'accueil, ce composant disparaît
+    if (err) {
+      setBusy(false)
+      setError(err)
+    }
+  }
+
+  return (
+    <section className="rounded-3xl border border-bad/40 bg-surface p-5 shadow-card" aria-labelledby="danger-title">
+      <h2 id="danger-title" className="font-semibold text-bad">
+        Zone danger
+      </h2>
+      <p className="mt-1 text-sm text-muted">
+        Supprime ton compte et toutes tes données : progression, examens, leçons, badges, photo et place au classement. C’est définitif.
+      </p>
+      <Button variant="bad" className="mt-4 w-full" onClick={() => setStep(1)}>
+        Supprimer mon compte
+      </Button>
+      <Dialog open={step > 0} onClose={close} title="Supprimer mon compte">
+        {step === 1 ? (
+          <div className="space-y-4">
+            <p className="text-sm">
+              Ton compte, ta progression, tes examens blancs, tes leçons, tes badges et ta photo seront effacés définitivement. Tu disparaîtras du classement de ta classe.
+            </p>
+            <p className="rounded-xl bg-bad-soft px-3 py-2 text-sm text-bad">Cette action est irréversible : rien ne pourra être récupéré.</p>
+            <div className="flex gap-2">
+              <Button variant="secondary" className="flex-1" onClick={close} data-autofocus>
+                Annuler
+              </Button>
+              <Button variant="bad" className="flex-1" onClick={() => setStep(2)}>
+                Continuer
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={(e) => void confirm(e)} className="space-y-4">
+            <label className="block text-sm">
+              Pour confirmer, tape <strong className="font-mono tracking-wider">{DELETE_CONFIRM_WORD}</strong> :
+              <input
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                autoFocus
+                aria-describedby={error ? 'delete-error' : undefined}
+                className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-surface px-4 font-mono tracking-wider text-fg"
+              />
+            </label>
+            {error && (
+              <p id="delete-error" role="alert" className="rounded-xl bg-bad-soft px-3 py-2 text-sm text-bad">
+                {error}
+              </p>
+            )}
+            <div className="flex gap-2">
+              <Button type="button" variant="secondary" className="flex-1" onClick={close} disabled={busy}>
+                Annuler
+              </Button>
+              <Button type="submit" variant="bad" className="flex-1" disabled={busy || !isDeleteConfirmed(typed)}>
+                {busy ? 'Suppression…' : 'Supprimer définitivement'}
+              </Button>
+            </div>
+          </form>
+        )}
+      </Dialog>
+    </section>
+  )
+}
+
 function GuestProfile() {
   const { enabled, signOut } = useAuth()
   return (
@@ -223,6 +313,9 @@ function GuestProfile() {
           </Button>
         )}
         {enabled && <p className="mt-2 text-xs text-muted">Ta progression invitée sera importée dans ton compte.</p>}
+        <Link to="/confidentialite" className="mt-3 text-sm text-muted underline underline-offset-2 hover:text-fg">
+          Confidentialité et données personnelles
+        </Link>
       </Panel>
       <Panel>
         <h2 className="mb-3 font-semibold">Mes stats</h2>
@@ -296,7 +389,12 @@ export default function Profile() {
               <Icon name="user" size={18} />
               Déconnexion
             </Button>
+            <Link to="/confidentialite" className="mt-3 block text-center text-sm text-muted underline underline-offset-2 hover:text-fg">
+              Confidentialité et données personnelles
+            </Link>
           </Panel>
+
+          <DangerZone />
         </>
       )}
     </div>

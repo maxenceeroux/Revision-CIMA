@@ -130,7 +130,7 @@ export function QuestionStep({
               {expl && <Markdown className="text-[15px]">{expl}</Markdown>}
               {other && (
                 <details className="text-sm text-muted">
-                  <summary className="cursor-pointer font-semibold">{fr ? 'In English' : 'Aide en français'}</summary>
+                  <summary className="cursor-pointer font-semibold">{fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}</summary>
                   <Markdown className="pt-1">{other}</Markdown>
                 </details>
               )}

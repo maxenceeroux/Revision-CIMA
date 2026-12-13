@@ -158,6 +158,24 @@ function clearAccountLocal(id: string): void {
 }
 const ACCOUNT_CACHES = [`${PREFIX}:lb-cache`, `${PREFIX}:lb-winners`]
 
+/**
+ * Compte supprimé : efface TOUT ce que l'appareil garde de lui, file d'envoi comprise
+ * (elle ne pourrait plus partir), puis repasse en invité.
+ */
+export function forgetAccountLocal(id: string): void {
+  if (!id || id === GUEST) return
+  for (const t of mcsTimers.values()) clearTimeout(t.timer) // brouillons en attente : abandonnés
+  mcsTimers.clear()
+  if (uid === id) clearQueue()
+  for (const k of keysWithPrefix(`${PREFIX}:sync:${id}:`)) remove(k)
+  remove(declinedKey(id))
+  remove(`${PREFIX}:lb-tab`)
+  clearAccountLocal(id)
+  if (uid === id) switchUser(GUEST)
+  if (lastAccount === id) lastAccount = null
+  clearAccountLocal(id) // switchUser a pu réécrire des clés en partant
+}
+
 /** Bascule de compte : chaque compte a ses propres données ; jamais de fusion implicite. */
 export function switchUser(id: string): void {
   if (id === uid) return

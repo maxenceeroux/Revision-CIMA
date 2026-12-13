@@ -35,3 +35,7 @@ Apply this migration **before** deploying the v3 app (the app selects `exam_sess
 
 ### Deliberately device-local
 Supabase session, guest-mode choice (`cima:v1:guest-mode`), device onboarding flag (`cima.onboarding.v1`, mirrored by `settings.onboardingSeen`), running mock exam (`cima:v1:<uid>:exam-running`), lesson resume points (`cima:v1:<uid>:lesson-resume`), daily-goal cache (`cima:v1:<uid>:daily-goal-min`), leaderboard cache / last winners / selected tab (`cima:v1:lb-*`), guest-import decision (`cima:v1:guest-import-declined:<uid>`), sync queues.
+
+## Account deletion (migration `supabase/migrations/20261213000000_delete_account.sql`)
+- RPC `delete_my_account()` (security definer, `search_path = ''`, execute granted to `authenticated` only): deletes `auth.users` where `id = auth.uid()`; every per-user table cascades (the migration re-creates any non-cascading FK to `auth.users` / `profiles` with ON DELETE CASCADE). Leftover `avatars/<uid>/*` rows are deleted when Supabase allows it; the app removes the avatar files through the Storage API first.
+- App (Profil → Zone danger, confirmation by typing SUPPRIMER): storage remove, RPC, browser push unsubscribed, every local key of the account removed (sync queue included), local sign-out, landing page with a confirmation message. Tested on Postgres 15: a user only deletes himself, all his rows go, other accounts stay.

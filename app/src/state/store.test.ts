@@ -142,3 +142,28 @@ describe('store : progression par compte', () => {
     expect(m.exams).toHaveLength(1)
   })
 })
+
+describe('store : compte supprimé', () => {
+  it('efface tout ce que l’appareil garde du compte (file comprise), garde l’invité et les autres comptes', async () => {
+    const s = await freshStore({
+      'cima:v1:sync:user-a:queue': '[{"table":"attempts"}]',
+      'cima:v1:sync:user-b:queue': '[{"table":"attempts"}]',
+      'cima:v1:guest-import-declined:user-a': '1',
+      'cima:v1:lb-cache': '{}',
+      'cima:v1:user-b:data': '{}',
+    })
+    s.recordLessonAnswer({ card_id: 'g-q1', subject: 'P2', chapter: 1, section: 'A', correct: true, ms: 900 })
+    s.switchUser('user-a')
+    s.recordLessonAnswer({ card_id: 'a-q1', subject: 'P2', chapter: 1, section: 'A', correct: true, ms: 900 })
+    expect(keysOf('user-a').length).toBeGreaterThan(0)
+    s.forgetAccountLocal('user-a')
+    expect(s.currentUser()).toBe('guest')
+    expect(keysOf('user-a')).toEqual([])
+    expect(storage.getItem('cima:v1:sync:user-a:queue')).toBeNull()
+    expect(storage.getItem('cima:v1:guest-import-declined:user-a')).toBeNull()
+    expect(storage.getItem('cima:v1:lb-cache')).toBeNull()
+    expect(storage.getItem('cima:v1:sync:user-b:queue')).not.toBeNull()
+    expect(storage.getItem('cima:v1:user-b:data')).not.toBeNull()
+    expect(s.getData().attempts.map((a) => a.card_id)).toEqual(['g-q1'])
+  })
+})
