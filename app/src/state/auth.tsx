@@ -11,8 +11,8 @@ import {
   type DailyGoal,
   type Profile,
 } from '../lib/profile'
-import { forgetAccountLocal, GUEST, startBackgroundSync, switchUser, syncExamDate } from './store'
-import { ACCOUNT_DELETED_KEY, deleteMyAccount, unsubscribePush } from '../lib/account'
+import { forgetAccountLocal, GUEST, onSignedOut, startBackgroundSync, switchUser, syncExamDate } from './store'
+import { ACCOUNT_DELETED_KEY, deleteMyAccount, signOutWithFallback, unsubscribePush } from '../lib/account'
 
 const GUEST_KEY = 'cima:v1:guest-mode'
 
@@ -229,7 +229,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setGuestChosen(false)
-    if (supabase) await supabase.auth.signOut()
+    if (!supabase) return
+    await signOutWithFallback(supabase.auth, () => {
+      setSession(null)
+      onSignedOut()
+    })
   }, [])
 
   const deleteAccount = useCallback(async () => {

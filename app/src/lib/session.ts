@@ -52,6 +52,18 @@ export function buildSession(
   const ordered = f.reviewOnly
     ? due
     : [...due, ...(f.mix ? shuffle(fresh, rand) : fresh), ...later]
-  const picked = ordered.slice(0, size)
+  // Liste explicite (session du jour, erreurs…) : toutes les cartes demandées, sans troncature à `size`.
+  const picked = ids ? ordered : ordered.slice(0, size)
   return f.mix ? shuffle(picked, rand) : picked
+}
+
+/**
+ * Matière d'un deck : `subject` explicite, sinon celle des cartes `ids`, sinon la matière choisie
+ * dans les réglages (`fallback` : liens sans paramètre, rappels push).
+ */
+export function deckSubject(params: URLSearchParams, fallback: string, subjectOf: (id: string) => string | undefined): string {
+  const explicit = params.get('subject')
+  if (explicit) return explicit.toUpperCase()
+  const first = params.get('ids')?.split(',').find(Boolean)
+  return (first && subjectOf(first)) || fallback || 'P2'
 }

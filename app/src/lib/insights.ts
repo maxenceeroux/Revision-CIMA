@@ -331,21 +331,8 @@ export function timeSpentSince(attempts: Attempt[], days: number, now = new Date
   return activeTimeMs(attempts, new Date(now.getTime() - days * 86400e3))
 }
 
-/** Plus longue série (jours consécutifs stricts) de l'historique. */
-export function bestStreak(attempts: Attempt[]): number {
-  const days = [...new Set(attempts.map((a) => dayKey(a.created_at)))].sort()
-  let best = 0
-  let run = 0
-  let prev: Date | null = null
-  for (const k of days) {
-    const [y, m, d] = k.split('-').map(Number)
-    const cur = new Date(y, m - 1, d)
-    run = prev && Math.round((cur.getTime() - prev.getTime()) / 86400e3) === 1 ? run + 1 : 1
-    best = Math.max(best, run)
-    prev = cur
-  }
-  return best
-}
+/** Plus longue série : même règle tolérante que `streak` et les badges (un jour manqué ne casse pas la série). */
+export { bestStreak } from './badges'
 
 /** Retire la mise en forme Markdown pour un aperçu d'une ligne. */
 export function excerpt(md: string, max = 90): string {

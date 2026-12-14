@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Card, Section } from '../content/types'
 import type { CardState } from './srs'
-import type { Attempt, ExamRecord } from './stats'
+import { streak, type Attempt, type ExamRecord } from './stats'
 import {
   activity,
   bestStreak,
@@ -242,6 +242,12 @@ describe('activité, temps, séries', () => {
     const at = [0, 1, 2, 5, 6, 7, 8, 20].map((d) => attempt('a1', true, d))
     expect(bestStreak(at)).toBe(4)
     expect(bestStreak([])).toBe(0)
+  })
+
+  it('meilleure série tolérante, cohérente avec la série actuelle (un jour manqué ne la casse pas)', () => {
+    const at = [0, 1, 3, 4].map((d) => attempt('a1', true, d))
+    expect(bestStreak(at)).toBe(4)
+    expect(bestStreak(at)).toBeGreaterThanOrEqual(streak(at, NOW))
   })
 })
 

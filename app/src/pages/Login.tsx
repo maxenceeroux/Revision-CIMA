@@ -6,7 +6,7 @@ import { useAuth } from '../state/auth'
 import { Button } from '../components/ui'
 import { Icon, type IconName } from '../components/Icon'
 import { Field, GoalPicker, PasswordField, UsernameField, useUsernameCheck } from '../components/profile/fields'
-import { DEFAULT_DAILY_GOAL, normalizeClassCode, passwordStrength, type DailyGoal } from '../lib/profile'
+import { DEFAULT_DAILY_GOAL, nativeInvalidMessage, normalizeClassCode, PASSWORD_TOO_SHORT, passwordStrength, type DailyGoal } from '../lib/profile'
 
 type Tab = 'signin' | 'signup'
 
@@ -178,7 +178,7 @@ function SignUpForm() {
     if (!firstName.trim()) return setError('Indique ton prénom.')
     if (status === 'invalid' || status === 'idle') return setError('Choisis un pseudo valide.')
     if (status === 'taken') return setError('Ce pseudo est déjà pris, choisis-en un autre.')
-    if (!passwordStrength(password).ok) return setError('Le mot de passe doit contenir au moins 8 caractères.')
+    if (!passwordStrength(password).ok) return setError(PASSWORD_TOO_SHORT)
     if (!normalizeClassCode(classCode)) return setError('Le code de classe est obligatoire. Demande-le à ton enseignant.')
     setBusy(true)
     const err = await signUp({ firstName, username, email, password, classCode, dailyGoal: goal })
@@ -187,7 +187,14 @@ function SignUpForm() {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form
+      onSubmit={submit}
+      onInvalidCapture={(e) => {
+        const msg = nativeInvalidMessage(e.target as HTMLInputElement)
+        if (msg) setError(msg)
+      }}
+      className="space-y-4"
+    >
       <Field label="Prénom" required autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={40} />
       <UsernameField value={username} onChange={setUsername} />
       <Field label="Email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="prenom.nom@ecole.fr" hint="Sert uniquement à te connecter. Jamais affiché." />

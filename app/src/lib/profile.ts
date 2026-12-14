@@ -54,6 +54,17 @@ export interface Strength {
   ok: boolean
 }
 
+export const PASSWORD_TOO_SHORT = 'Le mot de passe doit contenir au moins 8 caractères.'
+
+/**
+ * Message de l'app pour un champ refusé par la validation native du navigateur (événement `invalid`) :
+ * sans lui, seule la bulle du navigateur s'affiche et le formulaire n'appelle jamais son onSubmit.
+ */
+export function nativeInvalidMessage(el: { autocomplete?: string; value: string }): string | null {
+  if (el.autocomplete === 'new-password' && !passwordStrength(el.value).ok) return PASSWORD_TOO_SHORT
+  return null
+}
+
 /** Force du mot de passe : ≥ 8 caractères obligatoire, bonus longueur et variété. */
 export function passwordStrength(pw: string): Strength {
   if (!pw) return { score: 0, label: '', ok: false }

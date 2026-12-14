@@ -38,7 +38,7 @@ import type { LessonResult, ProgressMap } from '../lib/lessons'
 import type { Response } from '../lib/scoring'
 import { supabase } from '../lib/supabase'
 import {
-  attemptKey,
+  attemptId,
   clearQueue,
   enqueue as syncEnqueue,
   flushNow,
@@ -184,6 +184,8 @@ export function switchUser(id: string): void {
   uid = id
   data = load(id)
   settings = loadSettings(id)
+  settingsPulledFor = null
+  pendingSettings = null
   // Changement direct de compte A → B : les données de A ne restent pas sur l'appareil.
   if (prev !== GUEST && id !== GUEST) clearAccountLocal(prev)
   if (id !== GUEST) lastAccount = id
@@ -195,8 +197,8 @@ export function switchUser(id: string): void {
   notifyMcs()
 }
 
-/** Déconnexion explicite : retour en invité et effacement des données locales du compte. */
-function onSignedOut(): void {
+/** Déconnexion explicite : retour en invité et effacement des données locales du compte (idempotent). */
+export function onSignedOut(): void {
   const prev = lastAccount
   switchUser(GUEST)
   if (prev) clearAccountLocal(prev)
@@ -496,8 +498,8 @@ export function mergeLocalData(account: LocalData, guest: LocalData): LocalData 
   )
   const states = { ...account.states }
   for (const r of toApply) states[r.card_id] = r as unknown as CardState
-  const seen = new Set(account.attempts.map(attemptKey))
-  const attempts = [...account.attempts, ...guest.attempts.filter((a) => !seen.has(attemptKey(a)))].sort((x, y) =>
+  const seen = new Set(account.attempts.map(attemptId))
+  const attempts = [...account.attempts, ...guest.attempts.filter((a) => !seen.has(attemptId(a)))].sort((x, y) =>
     x.created_at.localeCompare(y.created_at),
   )
   const examIds = new Set(account.exams.map((e) => e.id))
@@ -567,9 +569,10 @@ function applyRemoteHistory(remoteAttempts: Attempt[], remoteExams: (ExamRecord 
     }
   }
   const examIds = new Set(data.exams.map((x) => x.id))
-  const seen = new Set(data.attempts.map(attemptKey))
+  // client_id d'abord : le serveur a pu borner created_at (horloge de l'appareil en avance)
+  const seen = new Set(data.attempts.map(attemptId))
   const newExams = remoteExams.filter((x) => !examIds.has(x.id)).map(({ details: _d, ...x }) => x as ExamRecord)
-  const newAttempts = remoteAttempts.filter((x) => !seen.has(attemptKey(x)))
+  const newAttempts = remoteAttempts.filter((x) => !seen.has(attemptId(x)))
   if (!newExams.length && !newAttempts.length) {
     if (detailsAdded) emit()
     return
@@ -604,7 +607,13 @@ const syncAdapter: SyncStore = {
   applyRemoteLessons,
   getSettingsRow: () => (settings.updated_at ? settingsRow(settings) : null),
   applyRemoteSettings: (row) => applyRemoteSettings(row),
-  afterSettingsPull: () => reconcileOnboarding(),
+  afterSettingsPull: () => {
+    settingsPulledFor = uid
+    const pending = pendingSettings
+    pendingSettings = null
+    if (pending) updateSettings(pending) // rejoué sur les réglages du compte, puis envoyé
+    reconcileOnboarding()
+  },
   getMcsDrafts: () => Object.fromEntries(Object.entries(listMcsDrafts(uid)).map(([k, d]) => [k, mcsRow(k, d)])),
   applyRemoteMcsDrafts,
   subscribeUser: (fn) => {
@@ -615,9 +624,31 @@ const syncAdapter: SyncStore = {
   },
 }
 
+/**
+ * Autre onglet du même compte : il a écrit les données (ou les réglages) dans localStorage. Sans rechargement,
+ * cet onglet garderait sa copie en mémoire et l'écraserait à sa prochaine écriture.
+ */
+export function onStorageChange(key: string | null): void {
+  if (key === null || key === `${PREFIX}:${uid}:data`) {
+    data = load(uid)
+    emit()
+  }
+  if (key === null || key === settingsKey(uid)) {
+    settings = loadSettings(uid)
+    notifySettings()
+  }
+}
+
 let authWatch = false
 /** Démarre la synchro (idempotent). Sans Supabase configuré : aucun effet. */
+let storageWatch = false
 export function startBackgroundSync(): void {
+  if (!storageWatch && typeof window !== 'undefined') {
+    storageWatch = true
+    window.addEventListener('storage', (e) => {
+      if (e.storageArea === null || e.storageArea === window.localStorage) onStorageChange(e.key)
+    })
+  }
   startSync(syncAdapter, supabase)
   if (authWatch || !supabase) return
   authWatch = true
@@ -763,9 +794,27 @@ function notifySettings(): void {
   settingsListeners.forEach((l) => l())
 }
 
+/**
+ * Réglages d'un compte jamais synchronisé sur cet appareil (`updated_at` vide), modifiés avant la fin
+ * du premier pull : appliqués localement sans horodatage ni envoi, puis rejoués par-dessus les réglages
+ * du compte une fois ceux-ci reçus. Sinon l'objet local (valeurs par défaut + la modification) serait
+ * plus récent que celui du serveur et écraserait tous les réglages faits sur les autres appareils.
+ */
+let settingsPulledFor: string | null = null
+let pendingSettings: Partial<Settings> | null = null
+
 /** Met à jour les réglages ; ceux du compte partent vers profiles.settings (le plus récent gagne). */
 export function updateSettings(patch: Partial<Settings>): void {
   const synced = SYNCED_KEYS.some((k: SyncedKey) => k in patch && patch[k] !== settings[k])
+  if (synced && uid !== GUEST && settingsPulledFor !== uid && !settings.updated_at) {
+    const delta: Partial<Settings> = {}
+    for (const k of SYNCED_KEYS) if (k in patch) Object.assign(delta, { [k]: patch[k] })
+    pendingSettings = { ...(pendingSettings ?? {}), ...delta }
+    settings = { ...settings, ...patch }
+    write(settingsKey(uid), settings)
+    notifySettings()
+    return
+  }
   settings = { ...settings, ...patch, ...(synced ? { updated_at: nowIso() } : {}) }
   write(settingsKey(uid), settings)
   notifySettings()

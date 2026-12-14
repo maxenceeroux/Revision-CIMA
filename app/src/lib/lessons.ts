@@ -464,7 +464,7 @@ export function questionCard(q: LessonQuestion, id: string, subject = 'P2', chap
 /** Vérifie une case à remplir d'un exemple guidé (tolérance de la ligne, sinon 0,5 % de la valeur, min 0,01). */
 export function checkBlank(raw: string, row: WorkedRow): boolean {
   const tol = row.tolerance ?? Math.max(0.01, Math.abs(row.value) * 0.005)
-  return isNumericCorrect(parseNumeric(raw), row.value, tol)
+  return isNumericCorrect(parseNumeric(raw, row.value), row.value, tol)
 }
 
 /** Nombre d'écrans d'une leçon (le quiz compte une question par écran). */

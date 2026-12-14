@@ -72,7 +72,7 @@ export function AnswerInput({
     const raw = response?.kind === 'numeric' ? response.raw : ''
     const expected = card.answer[0]
     if (reveal) {
-      const v = parseNumeric(raw)
+      const v = parseNumeric(raw, expected)
       const ok = v !== null && Math.abs(v - expected) <= (card.tolerance ?? 0) + 1e-9 * Math.max(1, Math.abs(expected))
       return (
         <div className="space-y-2">

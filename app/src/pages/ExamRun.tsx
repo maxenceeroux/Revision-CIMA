@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { CARD_BY_ID } from '../content/load'
-import { hasFrench, type Card, type QuestionLang } from '../content/types'
-import { checkAnswer, isAnswered, type Response } from '../lib/scoring'
-import { scoreBySection } from '../lib/exam'
+import { hasFrench, type QuestionLang } from '../content/types'
+import { isAnswered, type Response } from '../lib/scoring'
+import { gradeExam } from '../lib/exam'
 import type { Attempt, ExamRecord } from '../lib/stats'
 import { loadRunning, saveRunning, type RunningExam } from '../state/exam'
 import { recordExam, saveExamDetail, useSettings } from '../state/store'
@@ -30,7 +30,10 @@ export default function ExamRun() {
 
 function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) => void }) {
   const nav = useNavigate()
-  const cards = exam.card_ids.map((id) => CARD_BY_ID.get(id)).filter((c): c is Card => !!c)
+  // Index d'origine de card_ids (jamais compactés : responses / flags / langs sont alignés dessus) ;
+  // une carte disparue du contenu est seulement masquée.
+  const valid = exam.card_ids.flatMap((id, k) => (CARD_BY_ID.has(id) ? [k] : []))
+  const count = valid.length
   const [now, setNow] = useState(Date.now())
   const [view, setView] = useState<'question' | 'review'>('question')
   const [calc, setCalc] = useState(false)
@@ -41,8 +44,9 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
   const hasTables = subjectConfig(exam.subject).tables.length > 0
 
   const remaining = exam.startedAt + exam.durationMs - now
-  const i = Math.min(exam.current, cards.length - 1)
-  const card = cards[i]
+  const i = valid.find((k) => k >= exam.current) ?? valid[count - 1] ?? 0
+  const pos = Math.max(0, valid.indexOf(i))
+  const card = CARD_BY_ID.get(exam.card_ids[i])
   const lang: QuestionLang = exam.langs?.[i] ?? questionLang
 
   const update = useCallback(
@@ -55,32 +59,26 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
   )
 
   const finish = useCallback(() => {
-    const correct = cards.map((c, k) => checkAnswer(c, exam.responses[k]))
-    const total = cards.length
-    const ok = correct.filter(Boolean).length
+    const graded = gradeExam(exam.card_ids, exam.responses, (id) => CARD_BY_ID.get(id))
     const duration_s = Math.round(Math.min(Date.now() - exam.startedAt, exam.durationMs) / 1000)
     const created_at = new Date().toISOString()
     const record: ExamRecord = {
       id: exam.id,
       subject: exam.subject,
-      total,
-      correct: ok,
-      by_section: scoreBySection(cards, correct),
+      total: graded.total,
+      correct: graded.correct,
+      by_section: graded.by_section,
       duration_s,
       created_at,
     }
-    const per = Math.round((duration_s * 1000) / Math.max(1, total))
+    const per = Math.round((duration_s * 1000) / Math.max(1, graded.total))
     // Unanswered questions still count in the exam score, but are not logged as attempts (no XP).
-    const answered = (k: number) => {
-      const r = exam.responses[k] as unknown
-      return r != null && r !== '' && !(Array.isArray(r) && r.length === 0)
-    }
-    const attempts: Attempt[] = cards.flatMap((c, k) => (answered(k) ? [{
+    const attempts: Attempt[] = graded.items.flatMap(({ card: c, correct, answered }) => (answered ? [{
       card_id: c.id,
       subject: c.subject,
       chapter: c.chapter,
       section: c.section,
-      correct: correct[k],
+      correct,
       mode: 'exam' as const,
       ms: per,
       created_at,
@@ -89,7 +87,7 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
     recordExam(record, attempts)
     saveRunning(null)
     nav(`/examen/resultat/${exam.id}`, { replace: true })
-  }, [cards, exam, nav])
+  }, [exam, nav])
 
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 1000)
@@ -109,7 +107,7 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
 
   const go = (k: number) => {
     setDir(k > i ? 1 : -1)
-    update({ current: Math.max(0, Math.min(cards.length - 1, k)) })
+    update({ current: k })
     setView('question')
     window.scrollTo({ top: 0 })
   }
@@ -129,8 +127,8 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
     update({ flags })
   }
 
-  const answered = exam.responses.filter((r) => isAnswered(r)).length
-  const flagged = exam.flags.filter(Boolean).length
+  const answered = valid.filter((k) => isAnswered(exam.responses[k])).length
+  const flagged = valid.filter((k) => exam.flags[k]).length
   const low = remaining < 5 * 60_000
 
   if (!card) return <Navigate to="/examen" replace />
@@ -159,7 +157,7 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
         <main className="flex-1 px-4 py-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-muted">
-              Question {i + 1} / {cards.length}
+              Question {pos + 1} / {count}
             </p>
             <span className="ml-auto">
               <LangToggle card={card} lang={lang} onChange={setLang} />
@@ -192,22 +190,22 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
         <main className="flex-1 px-4 py-4">
           <h1 className="text-xl font-bold">Revue avant soumission</h1>
           <p className="mt-1 text-sm text-muted">
-            {answered} répondue{answered > 1 ? 's' : ''} · {cards.length - answered} sans réponse · {flagged} marquée{flagged > 1 ? 's' : ''}. Touchez une case pour y revenir.
+            {answered} répondue{answered > 1 ? 's' : ''} · {count - answered} sans réponse · {flagged} marquée{flagged > 1 ? 's' : ''}. Touchez une case pour y revenir.
           </p>
           <ul className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-10">
-            {cards.map((c, k) => {
+            {valid.map((k, n) => {
               const a = isAnswered(exam.responses[k])
               return (
-                <li key={c.id}>
+                <li key={`${exam.card_ids[k]}-${k}`}>
                   <button
                     type="button"
                     onClick={() => go(k)}
-                    aria-label={`Question ${k + 1}, ${a ? 'répondue' : 'sans réponse'}${exam.flags[k] ? ', marquée' : ''}`}
+                    aria-label={`Question ${n + 1}, ${a ? 'répondue' : 'sans réponse'}${exam.flags[k] ? ', marquée' : ''}`}
                     className={`relative grid aspect-square w-full place-items-center rounded-xl border-2 text-sm font-semibold tabular-nums ${
                       a ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface text-muted'
                     }`}
                   >
-                    {k + 1}
+                    {n + 1}
                     {exam.flags[k] && <span className="absolute -right-1 -top-1 size-3 rounded-full bg-warn ring-2 ring-bg" />}
                   </button>
                 </li>
@@ -227,12 +225,12 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
 
       {view === 'question' && (
         <footer className="sticky bottom-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-line bg-bg/90 px-3 py-3 backdrop-blur-xl">
-          <Button variant="secondary" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Question précédente">
+          <Button variant="secondary" onClick={() => go(valid[pos - 1])} disabled={pos === 0} aria-label="Question précédente">
             <Icon name="left" /> <span className="hidden sm:inline">Précédente</span>
           </Button>
-          <span className="px-2 text-xs text-muted tabular-nums">{answered}/{cards.length}</span>
-          {i < cards.length - 1 ? (
-            <Button variant="secondary" onClick={() => go(i + 1)} aria-label="Question suivante">
+          <span className="px-2 text-xs text-muted tabular-nums">{answered}/{count}</span>
+          {pos < count - 1 ? (
+            <Button variant="secondary" onClick={() => go(valid[pos + 1])} aria-label="Question suivante">
               <span className="hidden sm:inline">Suivante</span> <Icon name="right" />
             </Button>
           ) : (
@@ -249,8 +247,8 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
       </Dialog>
       <Dialog open={confirm} onClose={() => setConfirm(false)} title="Soumettre ?">
         <p>
-          {cards.length - answered > 0
-            ? `${cards.length - answered} question(s) sans réponse : aucune pénalité, mieux vaut tout remplir.`
+          {count - answered > 0
+            ? `${count - answered} question(s) sans réponse : aucune pénalité, mieux vaut tout remplir.`
             : 'Toutes les questions ont une réponse.'}
         </p>
         {flagged > 0 && <p className="mt-2 text-sm text-muted">{flagged} question(s) encore marquée(s).</p>}

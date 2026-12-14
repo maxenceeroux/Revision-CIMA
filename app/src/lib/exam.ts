@@ -1,6 +1,7 @@
 import type { Card, P2Section } from '../content/types'
 import { mulberry32, shuffle } from './rng'
 import { SUBJECTS, subjectConfig } from './subjects'
+import { checkAnswer, isAnswered, type Response } from './scoring'
 
 export const EXAM_QUESTIONS = 60
 export const EXAM_MINUTES = 90
@@ -114,4 +115,35 @@ export function scoreBySection(cards: Card[], correct: boolean[]): Record<string
     if (correct[i]) s.correct += 1
   })
   return out
+}
+
+export interface GradedQuestion {
+  /** Index dans `card_ids` / `responses` (jamais compacté). */
+  k: number
+  card: Card
+  correct: boolean
+  answered: boolean
+}
+
+/**
+ * Corrige une épreuve en gardant les index de `card_ids` : une carte disparue du contenu (mise à jour
+ * de l'app pendant l'épreuve) est ignorée sans décaler les réponses des suivantes.
+ */
+export function gradeExam(
+  cardIds: string[],
+  responses: (Response | null | undefined)[],
+  cardOf: (id: string) => Card | undefined,
+): { items: GradedQuestion[]; total: number; correct: number; by_section: Record<string, SectionScore> } {
+  const items: GradedQuestion[] = []
+  cardIds.forEach((id, k) => {
+    const card = cardOf(id)
+    if (!card) return
+    items.push({ k, card, correct: checkAnswer(card, responses[k]), answered: isAnswered(responses[k]) })
+  })
+  return {
+    items,
+    total: items.length,
+    correct: items.filter((x) => x.correct).length,
+    by_section: scoreBySection(items.map((x) => x.card), items.map((x) => x.correct)),
+  }
 }

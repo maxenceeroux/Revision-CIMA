@@ -206,6 +206,15 @@ describe('mergeQueue', () => {
     expect(q.map((e) => e.key)).toEqual([`at:${attemptKey(attempt('c1', '2026-12-10T10:00:00Z'))}`, expect.stringContaining('c2')])
   })
 
+  it('une entrée remplacée change de qid : l’accusé de l’ancienne version (en vol) ne la retire pas', () => {
+    const first = mergeQueue([], [{ table: 'profile_settings', row: { updated_at: '2026-12-10T10:00:00Z', confidence: false } }], id)
+    const inFlight = new Set(first.map((e) => e.qid))
+    const next = mergeQueue(first, [{ table: 'profile_settings', row: { updated_at: '2026-12-10T10:00:01Z', questionLang: 'fr' } }], id)
+    expect(next).toHaveLength(1)
+    expect(inFlight.has(next[0].qid)).toBe(false)
+    expect(next.filter((e) => !inFlight.has(e.qid))[0].row).toMatchObject({ questionLang: 'fr' })
+  })
+
   it('déduplique les examens par id', () => {
     const ex = { id: 'e1', subject: 'P2', total: 10, correct: 7, by_section: {}, duration_s: 60, created_at: '2026-12-10T10:00:00Z' }
     expect(mergeQueue([], [{ table: 'exam_sessions', row: ex }, { table: 'exam_sessions', row: ex }], id)).toHaveLength(1)

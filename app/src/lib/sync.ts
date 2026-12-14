@@ -27,9 +27,17 @@
  * - mcs_drafts (v3) : brouillons MCS, le plus récent gagne (trigger serveur : écriture plus ancienne ignorée).
  * - Pull complet à chaque connexion (y compris reconnexion du même compte après déconnexion).
  * - Retry avec backoff exponentiel + gigue ; flush à l'événement `online` et au retour au premier plan.
+ * - Erreur permanente du serveur (contrainte, donnée invalide, RLS, refus du trigger : cf. isPermanentError) :
+ *   le lot est renvoyé par moitiés jusqu'à isoler la ligne fautive, retirée de la file (console.warn) sans
+ *   bloquer les autres. Erreur réseau / 5xx : tout le lot reste en file et repart plus tard.
+ * - created_at jamais dans le futur (horloge de l'appareil en avance) : borné à l'heure serveur estimée
+ *   (lib/clock.ts) ; le client_id garde l'horodatage d'origine (idempotence inchangée).
+ * - Pull sauté hors ligne : rejoué au retour en ligne. Après chaque pull, les lignes encore en file sont
+ *   réappliquées localement (données locales effacées à la déconnexion, file gardée).
  */
 import { useSyncExternalStore } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { serverNow, syncServerClock } from './clock'
 
 /* ─── Types ───────────────────────────────────────────────────────────────── */
 
@@ -155,6 +163,8 @@ export interface EngineOptions {
   batchSize?: number
   baseDelayMs?: number
   maxDelayMs?: number
+  /** Heure serveur estimée (ms) : borne des created_at envoyés. */
+  now?: () => number
 }
 
 /* ─── Logique pure (testée) ───────────────────────────────────────────────── */
@@ -177,12 +187,37 @@ export function attemptKey(a: { card_id: string; created_at: string }): string {
   return `${a.card_id}|${ms(a.created_at)}`
 }
 
+/**
+ * Identité d'une tentative : son client_id s'il est connu (ligne distante), sinon attemptKey. Le serveur
+ * peut borner created_at (horloge en avance) : seul le client_id relie alors la ligne distante à la locale.
+ */
+export function attemptId(a: { card_id: string; created_at: string; client_id?: string | null }): string {
+  return a.client_id || attemptKey(a)
+}
+
+/** created_at borné à `nowMs` (jamais dans le futur pour le serveur). */
+export function clampCreatedAt(iso: string, nowMs: number): string {
+  const t = Date.parse(iso)
+  return Number.isFinite(t) && t > nowMs ? new Date(nowMs).toISOString() : iso
+}
+
+/**
+ * Erreur définitive : renvoyer la même ligne échouera toujours (codes PostgreSQL / PostgREST).
+ * 23xxx contrainte (23514 check, 23505 unique…), 22xxx donnée invalide, 42501 droits / RLS,
+ * P0001 exception levée par un trigger (ex. attempts_daily_limit). Le reste (réseau, 5xx, JWT expiré) = transitoire.
+ */
+export function isPermanentError(err: unknown): boolean {
+  const code = (err as { code?: unknown } | null)?.code
+  if (typeof code !== 'string') return false
+  return code === '42501' || code === 'P0001' || /^2[23][0-9A-Z]{3}$/.test(code)
+}
+
 export function itemKey(it: SyncItem): string {
   switch (it.table) {
     case 'card_states':
       return `cs:${it.row.card_id}`
     case 'attempts':
-      return `at:${attemptKey(it.row)}`
+      return `at:${attemptId(it.row)}`
     case 'exam_sessions':
       return `ex:${it.row.id}`
     case 'exam_details':
@@ -299,12 +334,16 @@ export function cleanConfidence(v: unknown): number | null {
   return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 5 ? v : null
 }
 
-/** Ligne attempts envoyée au serveur : colonnes du contrat + client_id + user_id. */
-export function attemptPayload(row: AttemptRow, userId: string): Record<string, unknown> {
+/**
+ * Ligne attempts envoyée au serveur : colonnes du contrat + client_id + user_id.
+ * `nowMs` (heure serveur estimée) borne created_at ; le client_id garde l'horodatage d'origine.
+ */
+export function attemptPayload(row: AttemptRow, userId: string, nowMs = Date.now()): Record<string, unknown> {
   return {
     ...pickCols(row, ATTEMPT_COLS),
+    created_at: clampCreatedAt(row.created_at, nowMs),
     confidence: cleanConfidence(row.confidence),
-    client_id: row.client_id || attemptKey(row),
+    client_id: attemptId(row),
     user_id: userId,
   }
 }
@@ -336,13 +375,15 @@ export function mergeQueue(queue: QueueEntry[], items: SyncItem[], newId: () => 
       continue
     }
     const prev = out[i]
+    // Une entrée modifiée reçoit un nouveau qid : si l'ancienne version est en cours d'envoi,
+    // son accusé (removeSent) ne doit pas retirer la nouvelle, qui partira au passage suivant.
     if (it.table === 'card_states' || it.table === 'mcs_drafts' || it.table === 'profile_settings') {
       const p = prev.row as { updated_at: string }
-      if (ms(it.row.updated_at) >= ms(p.updated_at)) out[i] = { ...prev, row: it.row } as QueueEntry
+      if (ms(it.row.updated_at) >= ms(p.updated_at)) out[i] = { ...prev, row: it.row, qid: newId() } as QueueEntry
     } else if (it.table === 'lesson_progress') {
-      out[i] = { ...prev, row: mergeLessonRow(prev.row as LessonProgressRow, it.row) } as QueueEntry
+      out[i] = { ...prev, row: mergeLessonRow(prev.row as LessonProgressRow, it.row), qid: newId() } as QueueEntry
     } else if (it.table === 'exam_details') {
-      out[i] = { ...prev, row: it.row } as QueueEntry
+      out[i] = { ...prev, row: it.row, qid: newId() } as QueueEntry
     }
   }
   return out
@@ -395,6 +436,7 @@ export function createSyncEngine(opts: EngineOptions) {
     batchSize = 200,
     baseDelayMs = 2_000,
     maxDelayMs = 5 * 60_000,
+    now = serverNow,
   } = opts
   const storage = opts.storage === undefined ? defaultStorage() : opts.storage
 
@@ -470,6 +512,45 @@ export function createSyncEngine(opts: EngineOptions) {
     }, delay)
   }
 
+  /** Session Supabase toujours celle de `u` (sinon un 42501 vient d'un jeton perdu : transitoire). */
+  async function sessionIs(u: string): Promise<boolean> {
+    const auth = (supabase as { auth?: SupabaseClient['auth'] } | null)?.auth
+    if (!auth?.getSession) return true
+    try {
+      const { data } = await auth.getSession()
+      return data.session?.user.id === u
+    } catch {
+      return false
+    }
+  }
+
+  /**
+   * Envoie un lot. Succès : retiré de la file. Erreur transitoire : levée (tout le lot sera renvoyé).
+   * Erreur permanente : renvoi par moitiés jusqu'à isoler chaque ligne fautive, qui est retirée de la file.
+   */
+  async function sendBatch(
+    u: string,
+    batch: QueueEntry[],
+    sent: Set<string>,
+    send: (b: QueueEntry[]) => PromiseLike<{ error: unknown }>,
+  ): Promise<void> {
+    if (!batch.length) return
+    const { error } = await send(batch)
+    if (error) {
+      if (!isPermanentError(error)) throw error
+      if ((error as { code?: string }).code === '42501' && !(await sessionIs(u))) throw error
+      if (batch.length > 1) {
+        const half = Math.ceil(batch.length / 2)
+        await sendBatch(u, batch.slice(0, half), sent, send)
+        await sendBatch(u, batch.slice(half), sent, send)
+        return
+      }
+      console.warn('[sync] ligne refusée par le serveur, retirée de la file', batch[0].table, batch[0].key, error)
+    }
+    batch.forEach((e) => sent.add(e.qid))
+    removeSent(u, sent)
+  }
+
   async function pushStates(sb: SupabaseClient, u: string, entries: QueueEntry[], sent: Set<string>) {
     for (const batch of chunks(entries, batchSize)) {
       const rows = batch.map((e) => e.row as CardStateRow)
@@ -481,50 +562,44 @@ export function createSyncEngine(opts: EngineOptions) {
         .in('card_id', rows.map((r) => r.card_id))
       if (e1) throw e1
       const remoteAt = new Map(((remote ?? []) as { card_id: string; updated_at: string }[]).map((r) => [r.card_id, ms(r.updated_at)]))
-      const fresh = batch.filter((e) => {
+      const isFresh = (e: QueueEntry) => {
         const r = remoteAt.get((e.row as CardStateRow).card_id)
         return r === undefined || ms((e.row as CardStateRow).updated_at) >= r
-      })
-      if (fresh.length) {
-        const { error } = await sb
-          .from('card_states')
-          .upsert(
-            fresh.map((e) => ({ ...pickCols(e.row, STATE_COLS), user_id: u })),
-            { onConflict: 'user_id,card_id' },
-          )
-        if (error) throw error
       }
-      batch.forEach((e) => sent.add(e.qid))
+      batch.filter((e) => !isFresh(e)).forEach((e) => sent.add(e.qid)) // version distante plus récente
+      await sendBatch(u, batch.filter(isFresh), sent, (b) =>
+        sb.from('card_states').upsert(
+          b.map((e) => ({ ...pickCols(e.row, STATE_COLS), user_id: u })),
+          { onConflict: 'user_id,card_id' },
+        ),
+      )
       removeSent(u, sent)
     }
   }
 
   async function pushExams(sb: SupabaseClient, u: string, entries: QueueEntry[], sent: Set<string>) {
     for (const batch of chunks(entries, batchSize)) {
-      const { error } = await sb
-        .from('exam_sessions')
-        .upsert(
-          batch.map((e) => ({ ...pickCols(e.row, EXAM_COLS), user_id: u })),
+      await sendBatch(u, batch, sent, (b) =>
+        sb.from('exam_sessions').upsert(
+          b.map((e) => {
+            const row = e.row as ExamSessionRow
+            return { ...pickCols(row, EXAM_COLS), created_at: clampCreatedAt(row.created_at, now()), user_id: u }
+          }),
           { onConflict: 'id', ignoreDuplicates: true },
-        )
-      if (error) throw error
-      batch.forEach((e) => sent.add(e.qid))
-      removeSent(u, sent)
+        ),
+      )
     }
   }
 
   async function pushAttempts(sb: SupabaseClient, u: string, entries: QueueEntry[], sent: Set<string>) {
     for (const batch of chunks(entries, batchSize)) {
       // Idempotence serveur : une tentative déjà insérée (réponse perdue, autre onglet) est ignorée.
-      const { error } = await sb
-        .from('attempts')
-        .upsert(
-          batch.map((e) => attemptPayload(e.row as AttemptRow, u)),
+      await sendBatch(u, batch, sent, (b) =>
+        sb.from('attempts').upsert(
+          b.map((e) => attemptPayload(e.row as AttemptRow, u, now())),
           { onConflict: 'user_id,client_id', ignoreDuplicates: true },
-        )
-      if (error) throw error
-      batch.forEach((e) => sent.add(e.qid))
-      removeSent(u, sent)
+        ),
+      )
     }
   }
 
@@ -532,25 +607,19 @@ export function createSyncEngine(opts: EngineOptions) {
     for (const e of entries) {
       const row = e.row as ExamDetailsRow
       // Seule la colonne details est modifiable par le client (grant colonne, migration v3).
-      const { error } = await sb.from('exam_sessions').update({ details: row.details }).eq('id', row.id).eq('user_id', u)
-      if (error) throw error
-      sent.add(e.qid)
-      removeSent(u, sent)
+      await sendBatch(u, [e], sent, () => sb.from('exam_sessions').update({ details: row.details }).eq('id', row.id).eq('user_id', u))
     }
   }
 
   async function pushLessons(sb: SupabaseClient, u: string, entries: QueueEntry[], sent: Set<string>) {
     for (const batch of chunks(entries, batchSize)) {
       // Le trigger serveur garde le meilleur résultat : un renvoi ou un appareil en retard est sans risque.
-      const { error } = await sb
-        .from('lesson_progress')
-        .upsert(
-          batch.map((e) => ({ ...pickCols(e.row, LESSON_COLS), user_id: u })),
+      await sendBatch(u, batch, sent, (b) =>
+        sb.from('lesson_progress').upsert(
+          b.map((e) => ({ ...pickCols(e.row, LESSON_COLS), user_id: u })),
           { onConflict: 'user_id,lesson_id' },
-        )
-      if (error) throw error
-      batch.forEach((e) => sent.add(e.qid))
-      removeSent(u, sent)
+        ),
+      )
     }
   }
 
@@ -558,23 +627,19 @@ export function createSyncEngine(opts: EngineOptions) {
     const last = entries[entries.length - 1]
     if (!last) return
     // Le trigger serveur ignore un objet plus ancien que celui en base (autre appareil).
-    const { error } = await sb.from('profiles').update({ settings: last.row }).eq('id', u)
-    if (error) throw error
+    await sendBatch(u, [last], sent, () => sb.from('profiles').update({ settings: last.row }).eq('id', u))
     entries.forEach((e) => sent.add(e.qid))
     removeSent(u, sent)
   }
 
   async function pushMcs(sb: SupabaseClient, u: string, entries: QueueEntry[], sent: Set<string>) {
     for (const batch of chunks(entries, batchSize)) {
-      const { error } = await sb
-        .from('mcs_drafts')
-        .upsert(
-          batch.map((e) => ({ ...pickCols(e.row, MCS_COLS), user_id: u })),
+      await sendBatch(u, batch, sent, (b) =>
+        sb.from('mcs_drafts').upsert(
+          b.map((e) => ({ ...pickCols(e.row, MCS_COLS), user_id: u })),
           { onConflict: 'user_id,task_id' },
-        )
-      if (error) throw error
-      batch.forEach((e) => sent.add(e.qid))
-      removeSent(u, sent)
+        ),
+      )
     }
   }
 
@@ -628,10 +693,11 @@ export function createSyncEngine(opts: EngineOptions) {
   /**
    * Pull complet : card_states, historique (attempts, examens + détails), leçons, réglages, brouillons MCS.
    * Chaque partie est indépendante : une erreur n'empêche pas les autres, mais le pull sera rejoué.
+   * Renvoie false s'il n'a pas eu lieu (hors ligne, invité) : il sera rejoué au retour en ligne.
    */
-  async function pull(): Promise<void> {
+  async function pull(): Promise<boolean> {
     const u = user()
-    if (!supabase || !u || !isOnline()) return
+    if (!supabase || !u || !isOnline()) return false
     const parts: (() => Promise<void>)[] = []
     if (store.applyRemoteStates) parts.push(() => pullStates(supabase, u, store.applyRemoteStates!))
     if (store.applyRemoteHistory) parts.push(() => pullHistory(supabase, u, store.applyRemoteHistory!))
@@ -647,6 +713,43 @@ export function createSyncEngine(opts: EngineOptions) {
       }
     }
     if (failed) throw failed
+    if (user() === u) reapplyQueued(u)
+    return true
+  }
+
+  /**
+   * Lignes encore en file (pas encore sur le serveur, donc absentes du pull) réappliquées localement :
+   * après une déconnexion, les données locales du compte ont été effacées mais sa file a été gardée.
+   * Mêmes fusions que le pull (le plus récent / le meilleur gagne, tentatives et examens dédupliqués).
+   */
+  function reapplyQueued(u: string) {
+    const q = readQueue(u)
+    if (!q.length) return
+    const rows = <T extends QueueEntry['table']>(t: T) =>
+      q.filter((e) => e.table === t).map((e) => e.row as Extract<SyncItem, { table: T }>['row'])
+    const states = rows('card_states')
+    if (states.length && store.applyRemoteStates) {
+      const { toApply } = mergeLatest(store.getCardStates?.() ?? {}, states)
+      if (toApply.length) store.applyRemoteStates(toApply)
+    }
+    const attempts = rows('attempts')
+    const exams = rows('exam_sessions')
+    if ((attempts.length || exams.length) && store.applyRemoteHistory) store.applyRemoteHistory(attempts, exams)
+    const lessons = rows('lesson_progress')
+    if (lessons.length && store.applyRemoteLessons) {
+      const { toApply } = mergeLessons(store.getLessonRows?.() ?? {}, lessons)
+      if (toApply.length) store.applyRemoteLessons(toApply)
+    }
+    const settings = rows('profile_settings').at(-1)
+    if (settings && store.applyRemoteSettings) {
+      const { apply } = mergeSettings(store.getSettingsRow?.() ?? null, settings)
+      if (apply) store.applyRemoteSettings(apply)
+    }
+    const drafts = rows('mcs_drafts')
+    if (drafts.length && store.applyRemoteMcsDrafts) {
+      const { toApply } = mergeLww(store.getMcsDrafts?.() ?? {}, drafts, (r) => r.task_id)
+      if (toApply.length) store.applyRemoteMcsDrafts(toApply)
+    }
   }
 
   const queueItems = (u: string, items: SyncItem[]) => {
@@ -684,15 +787,32 @@ export function createSyncEngine(opts: EngineOptions) {
 
   async function pullHistory(sb: SupabaseClient, u: string, apply: NonNullable<SyncStore['applyRemoteHistory']>) {
     const since = new Date(Date.now() - 120 * 86400e3).toISOString()
-    const [e, a] = await Promise.all([
+    // Pages de 1000 (plafond PostgREST par requête) : un .limit(10000) serait tronqué à 1000 lignes.
+    const attempts: AttemptRow[] = []
+    const page = 1000
+    const [e] = await Promise.all([
       sb.from('exam_sessions').select(EXAM_COLS.join(',')).eq('user_id', u),
-      sb.from('attempts').select(ATTEMPT_COLS.join(',')).eq('user_id', u).gte('created_at', since).limit(10000),
+      (async () => {
+        for (let from = 0; from < 200 * page; from += page) {
+          const { data, error } = await sb
+            .from('attempts')
+            .select([...ATTEMPT_COLS, 'client_id'].join(','))
+            .eq('user_id', u)
+            .gte('created_at', since)
+            .order('created_at')
+            .order('id')
+            .range(from, from + page - 1)
+          if (error) throw error
+          const rows = (data ?? []) as unknown as AttemptRow[]
+          attempts.push(...rows)
+          if (rows.length < page) break
+        }
+      })(),
     ])
     if (e.error) throw e.error
-    if (a.error) throw a.error
     if (user() !== u) return
     const exams = (e.data ?? []) as unknown as ExamSessionRow[]
-    apply((a.data ?? []) as unknown as AttemptRow[], exams)
+    apply(attempts, exams)
     // Examens envoyés avant la v3 (sans détails) : on complète avec la copie locale.
     const local = store.getExamDetails?.() ?? {}
     queueItems(
@@ -738,8 +858,8 @@ export function createSyncEngine(opts: EngineOptions) {
     if (buffered.length) writeQueue(u, mergeQueue(readQueue(u), buffered, newId))
     if (pulledFor !== u) {
       try {
-        await pull()
-        pulledFor = u
+        // hors ligne : pull sauté, pulledFor reste vide → rejoué par onOnline
+        if (await pull()) pulledFor = u
       } catch (err) {
         console.warn('[sync:pull]', err)
       }
@@ -832,7 +952,11 @@ export function startSync(store: SyncStore, supabase: SupabaseClient | null): ()
   const onVisible = () => {
     if (document.visibilityState === 'visible') void eng.flush()
   }
-  const online = () => eng.onOnline()
+  const online = () => {
+    void syncServerClock()
+    eng.onOnline()
+  }
+  void syncServerClock()
   const offline = () => eng.onOffline()
   // filet de sécurité (comme l'ancienne synchro du store) : la file vide ne coûte rien
   const interval = setInterval(() => void eng.flush(), 30_000)

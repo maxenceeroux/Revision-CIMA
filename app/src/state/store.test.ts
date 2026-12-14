@@ -110,7 +110,8 @@ describe('store : progression par compte', () => {
     s.switchUser('user-f')
     expect(s.getSettings()).toMatchObject({ questionLang: 'fr', subject: 'E2' }) // premier compte : repris
     s.updateSettings({ questionLang: 'en' })
-    expect(s.getSettings().updated_at).not.toBe('')
+    // compte pas encore synchronisé sur l'appareil : appliqué localement, horodaté seulement après le premier pull
+    expect(s.getSettings()).toMatchObject({ questionLang: 'en', updated_at: '' })
     s.switchUser('user-g')
     expect(s.getSettings()).toMatchObject({ questionLang: 'en', subject: 'P2', confidence: true }) // défauts
   })
@@ -165,5 +166,53 @@ describe('store : compte supprimé', () => {
     expect(storage.getItem('cima:v1:sync:user-b:queue')).not.toBeNull()
     expect(storage.getItem('cima:v1:user-b:data')).not.toBeNull()
     expect(s.getData().attempts.map((a) => a.card_id)).toEqual(['g-q1'])
+  })
+})
+
+describe('store : deux onglets', () => {
+  it('une écriture de l’autre onglet (événement storage) recharge les données au lieu d’être écrasée', async () => {
+    const s = await freshStore()
+    s.switchUser('user-a')
+    s.recordLessonAnswer({ card_id: 'tab1-q', subject: 'P2', chapter: 1, section: 'A', correct: true, ms: 900 })
+    // l'autre onglet ajoute une réponse et réécrit la clé de données du compte
+    const other = JSON.parse(storage.getItem('cima:v1:user-a:data')!)
+    other.attempts.push({ ...other.attempts[0], card_id: 'tab2-q', created_at: new Date(Date.now() + 1000).toISOString() })
+    storage.setItem('cima:v1:user-a:data', JSON.stringify(other))
+    s.onStorageChange('cima:v1:user-a:data')
+    expect(s.getData().attempts.map((a) => a.card_id)).toEqual(['tab1-q', 'tab2-q'])
+    // l'écriture suivante de cet onglet garde la réponse de l'autre
+    s.recordLessonAnswer({ card_id: 'tab1-q2', subject: 'P2', chapter: 1, section: 'A', correct: true, ms: 900 })
+    expect(JSON.parse(storage.getItem('cima:v1:user-a:data')!).attempts.map((a: { card_id: string }) => a.card_id)).toEqual([
+      'tab1-q',
+      'tab2-q',
+      'tab1-q2',
+    ])
+  })
+
+  it('ignore les clés d’un autre compte', async () => {
+    const s = await freshStore()
+    s.switchUser('user-a')
+    s.recordLessonAnswer({ card_id: 'a-q', subject: 'P2', chapter: 1, section: 'A', correct: true, ms: 900 })
+    storage.setItem('cima:v1:user-b:data', JSON.stringify({ states: {}, attempts: [], exams: [], lessons: {} }))
+    s.onStorageChange('cima:v1:user-b:data')
+    expect(s.getData().attempts).toHaveLength(1)
+  })
+})
+
+describe('store : created_at borné par le serveur', () => {
+  it('une tentative revenue du serveur avec un created_at borné n’est pas dupliquée (client_id)', async () => {
+    const s = await freshStore()
+    const m = s.mergeLocalData(
+      { states: {}, attempts: [{ card_id: 'c1', subject: 'P2', chapter: 1, section: 'A', correct: true, mode: 'swipe', ms: 1, created_at: '2026-12-14T11:00:00.000Z' }], exams: [], lessons: {} },
+      {
+        states: {},
+        attempts: [
+          { card_id: 'c1', subject: 'P2', chapter: 1, section: 'A', correct: true, mode: 'swipe', ms: 1, created_at: '2026-12-14T09:00:00.000Z', client_id: `c1|${Date.parse('2026-12-14T11:00:00.000Z')}` } as never,
+        ],
+        exams: [],
+        lessons: {},
+      },
+    )
+    expect(m.attempts).toHaveLength(1)
   })
 })

@@ -50,3 +50,26 @@ export async function unsubscribePush(): Promise<void> {
     /* ignore */
   }
 }
+
+type SignOutAuth = { signOut(opts?: { scope?: 'global' | 'local' | 'others' }): Promise<{ error: unknown }> }
+
+/**
+ * Déconnexion : révocation globale si le réseau répond ; sinon (hors ligne, serveur injoignable)
+ * déconnexion locale (session de l'appareil effacée) et nettoyage local quand même.
+ * Sans ce repli, supabase-js garde la session en cas d'erreur réseau : l'élève resterait connecté.
+ */
+export async function signOutWithFallback(auth: SignOutAuth, cleanupLocal: () => void): Promise<void> {
+  let failed: boolean
+  try {
+    failed = !!(await auth.signOut()).error
+  } catch {
+    failed = true
+  }
+  if (!failed) return
+  try {
+    await auth.signOut({ scope: 'local' })
+  } catch {
+    /* stockage indisponible : le nettoyage ci-dessous suffit à quitter le compte dans l'app */
+  }
+  cleanupLocal()
+}

@@ -3,7 +3,7 @@ import { useAuth } from '../state/auth'
 import { Button } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { PasswordField } from '../components/profile/fields'
-import { passwordStrength } from '../lib/profile'
+import { nativeInvalidMessage, passwordStrength } from '../lib/profile'
 
 /** Vrai si le mot de passe est acceptable et confirmé ; sinon message d'erreur. */
 export function checkNewPassword(password: string, confirm: string): string | null {
@@ -35,7 +35,14 @@ export function NewPasswordForm({ onDone, submitLabel = 'Enregistrer le mot de p
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form
+      onSubmit={submit}
+      onInvalidCapture={(e) => {
+        const msg = nativeInvalidMessage(e.target as HTMLInputElement)
+        if (msg) setError(msg)
+      }}
+      className="space-y-4"
+    >
       <PasswordField label="Nouveau mot de passe" value={password} onChange={setPassword} autoComplete="new-password" meter />
       <PasswordField label="Confirmer le mot de passe" value={confirm} onChange={setConfirm} autoComplete="new-password" />
       {error && (
