@@ -13,7 +13,7 @@ type Tab = 'signin' | 'signup'
 
 const PERKS: { icon: IconName; hue: Hue; title: string; text: string }[] = [
   { icon: 'cards', hue: 'blue', title: 'Cartes intelligentes', text: 'La répétition espacée te remontre au bon moment ce que tu allais oublier.' },
-  { icon: 'timer', hue: 'bad', title: 'Examens blancs', text: '60 questions en 90 min, au format P2, corrigées par section.' },
+  { icon: 'timer', hue: 'bad', title: 'Examens blancs', text: 'Au format des épreuves E2, P2 et F2 (60 questions en 90 min), plus l’entraînement à l’étude de cas MCS.' },
   { icon: 'trophy', hue: 'violet', title: 'Motivation de classe', text: 'Séries, XP et classement hebdo avec ta promo.' },
 ]
 
@@ -306,11 +306,11 @@ export default function Login() {
               <span className="block text-xs font-bold text-muted">Révision CIMA</span>
             </span>
           </div>
-          <IglooSays text="Salut, moi c’est Igloo ! Je t’aide à décrocher le P2, un petit bout chaque jour." pose="wave" size={104} className="mt-6" />
+          <IglooSays text="Salut, moi c’est Igloo ! Je t’aide à décrocher le CIMA, un petit bout chaque jour." pose="wave" size={104} className="mt-6" />
           <h1 id="landing-title" className="mt-6 text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl">
             Réviser le CIMA <span className="text-accent">en 10 min</span> par jour
           </h1>
-          <p className="mt-4 max-w-md text-lg text-muted">Des cartes à retourner, des fiches claires et des examens blancs pour décrocher le P2, à ton rythme.</p>
+          <p className="mt-4 max-w-md text-lg text-muted">Des cartes à retourner, des fiches claires et des examens blancs pour décrocher E2, P2, F2 et le MCS, à ton rythme.</p>
 
           <div className="mt-8">
             <TeaserVideo />

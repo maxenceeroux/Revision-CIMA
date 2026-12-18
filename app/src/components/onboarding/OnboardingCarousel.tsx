@@ -28,7 +28,7 @@ const SLIDES: Slide[] = [
     body: <>Chaque carte revient juste avant que tu ne l’oublies : plus tu la maîtrises, plus elle s’espace.</>,
   },
   {
-    title: 'L’examen P2',
+    title: 'Les examens CIMA',
     visual: <ExamFacts />,
     body: (
       <ul className="flex flex-col gap-2 text-left">
@@ -43,6 +43,13 @@ const SLIDES: Slide[] = [
           <Icon name="check" size={18} className="mt-0.5 shrink-0 text-ok" />
           <span>
             <strong className="text-fg">Réponds à tout</strong> : une mauvaise réponse ne retire rien, une case vide rapporte zéro.
+          </span>
+        </li>
+        <li className="flex gap-2">
+          <Icon name="check" size={18} className="mt-0.5 shrink-0 text-ok" />
+          <span>
+            <strong className="text-fg">E2, P2 et F2</strong> sont des Objective Tests ; le <strong className="text-fg">MCS</strong> est une étude de
+            cas rédigée de 3 h.
           </span>
         </li>
       </ul>

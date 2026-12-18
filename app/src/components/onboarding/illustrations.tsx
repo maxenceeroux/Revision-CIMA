@@ -150,7 +150,7 @@ export function SpacingDemo() {
   )
 }
 
-/* ---------- 3. Format de l'examen P2 ---------- */
+/* ---------- 3. Format des examens CIMA (Objective Tests) ---------- */
 
 export function ExamFacts() {
   const stats = [

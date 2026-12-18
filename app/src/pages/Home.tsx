@@ -104,7 +104,7 @@ export default function Home() {
 
       {usingFixtures && (
         <p className="rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn" role="note">
-          Contenu de démonstration : les cartes P2 ne sont pas encore générées.
+          Contenu de démonstration : les cartes ne sont pas encore générées.
         </p>
       )}
 

@@ -1,9 +1,14 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CARDS, CARD_BY_ID } from '../content/load'
-import { sectionLabel, sectionLabelEn } from '../lib/subjects'
+import { isSubjectId, sectionLabel, sectionLabelEn, SUBJECT_IDS, SUBJECTS, subjectConfig, useSubject, type SubjectId } from '../lib/subjects'
 import { useData } from '../state/store'
+import { SubjectPicker } from '../components/SubjectPicker'
+import { useCurrentSubject } from '../components/lesson/useDailyPlan'
+import { useLessonProgress } from '../lib/lessonProgress'
+import { pathProgress } from '../lib/lessons'
+import { MCS_TASKS, loadAttempt, selfScore } from './mcs/tasks'
 import { ChapterTitle, useTopicLabel } from '../components/ChapterTitle'
 import { activeTimeMs, formatDuration, streak } from '../lib/stats'
 import {
@@ -13,12 +18,16 @@ import {
   confidentSummary,
   examTrend,
   excerpt,
+  mcsSummary,
   readiness,
   sectionInsights,
+  subjectOverview,
   timeSpentSince,
   topicGaps,
   unseenByChapter,
   weakSpots,
+  type McsSummary,
+  type SubjectOverview,
   type TopicGap,
   type UnseenChapter,
 } from '../lib/insights'
@@ -39,49 +48,126 @@ const RELIABILITY: Record<string, string> = {
   bonne: 'Estimation assez solide, à confirmer en examen blanc.',
 }
 
+/** Matière affichée sur la page Progrès : mémorisée sur l'appareil, sinon la matière du parcours en cours. */
+const PROGRESS_SUBJECT_KEY = 'cima:v1:progress-subject'
+
+function readProgressSubject(): SubjectId | null {
+  try {
+    const v = localStorage.getItem(PROGRESS_SUBJECT_KEY)
+    return isSubjectId(v) ? v : null
+  } catch {
+    return null
+  }
+}
+
+function useProgressSubject(): [SubjectId, (id: SubjectId) => void] {
+  const current = useCurrentSubject()
+  const [subject, setSubject] = useState<SubjectId>(() => readProgressSubject() ?? (isSubjectId(current) ? current : 'P2'))
+  useEffect(() => {
+    try {
+      localStorage.setItem(PROGRESS_SUBJECT_KEY, subject)
+    } catch {
+      /* stockage indisponible : choix non mémorisé */
+    }
+  }, [subject])
+  return [subject, setSubject]
+}
+
+/** Liens vers le deck, toujours sur la matière affichée. */
+function deckLink(subject: string, params: Record<string, string> = {}): string {
+  return `/deck?${new URLSearchParams({ subject, ...params })}`
+}
+
 export default function Dashboard() {
   const data = useData()
   const tl = useTopicLabel()
   const now = useMemo(() => new Date(), [])
-  const p2 = useMemo(() => CARDS.filter((c) => c.subject === 'P2'), [])
+  const [subject, setSubject] = useProgressSubject()
+  const [, setExamSubject] = useSubject()
+  const progress = useLessonProgress()
+  const cfg = subjectConfig(subject)
+  const isOt = cfg.exam != null
+  const cards = useMemo(() => CARDS.filter((c) => c.subject === subject), [subject])
+
+  const overview = useMemo(
+    () =>
+      subjectOverview(
+        SUBJECT_IDS,
+        CARDS,
+        data.states,
+        Object.fromEntries(SUBJECT_IDS.map((s) => [s, pathProgress(s, progress.lessons)])),
+      ),
+    [data.states, progress.lessons],
+  )
 
   const v = useMemo(() => {
-    const attempts = data.attempts.filter((a) => a.subject === 'P2')
-    const exams = data.exams.filter((e) => e.subject === 'P2')
-    const sections = sectionInsights(p2, data.states, now)
+    const attempts = data.attempts.filter((a) => a.subject === subject)
+    const exams = data.exams.filter((e) => e.subject === subject)
+    const sections = sectionInsights(cards, data.states, now, subject)
     return {
       attempts,
       sections,
-      chapters: chapterInsights(p2, data.states, now),
+      chapters: chapterInsights(cards, data.states, now),
       ready: readiness(sections, exams),
       weak: weakSpots(CARD_BY_ID, attempts),
       gaps: topicGaps(CARD_BY_ID, attempts),
-      unseen: unseenByChapter(p2, data.states),
+      unseen: unseenByChapter(cards, data.states),
       sure: confidentSummary(CARD_BY_ID, attempts),
       trend: examTrend(exams),
-      days: activity(attempts, 30, now),
-      streak: streak(attempts, now),
-      best: bestStreak(attempts),
+      // Activité et série : toutes matières (la série est commune à tout le CIMA)
+      days: activity(data.attempts, 30, now),
+      streak: streak(data.attempts, now),
+      best: bestStreak(data.attempts),
       // Temps actif toutes matières : même mesure que l'objectif du jour de l'accueil
       time: activeTimeMs(data.attempts),
       time7: timeSpentSince(data.attempts, 7, now),
     }
-  }, [data, p2, now])
+  }, [data, cards, subject, now])
 
+  // Exercices rédigés MCS (brouillons du compte, lus depuis le store local)
+  const mcs = useMemo<McsSummary | null>(() => {
+    if (subject !== 'MCS') return null
+    return mcsSummary(
+      MCS_TASKS.map((t) => {
+        const a = loadAttempt(t.id)
+        return {
+          id: t.id,
+          totalMarks: t.totalMarks,
+          score: a.submittedAt ? selfScore(t, a.checked) : null,
+          status: a.submittedAt ? 'done' : a.startedAt || a.draft ? 'started' : 'todo',
+        }
+      }),
+    )
+    // data : recalcul quand le store change (brouillons synchronisés en même temps)
+  }, [subject, data])
+
+  const lessons = overview.find((o) => o.subject === subject)
   const isNew = v.attempts.length === 0 && v.trend.length === 0
   const due = v.sections.reduce((n, s) => n + s.due, 0)
   const seen = v.sections.reduce((n, s) => n + s.seen, 0)
   const activeDays = v.days.filter((d) => d.count > 0).length
   const worst = v.gaps.find((g) => g.accuracy < 0.8)
-  const igloo = gapsLine({ attempts: v.attempts.length, worst: worst ? { topic: tl(worst.topic), accuracy: worst.accuracy } : null })
+  const igloo = gapsLine({ attempts: v.attempts.length, worst: worst ? { topic: tl(worst.topic), accuracy: worst.accuracy } : null, exam: isOt })
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Progrès" subtitle="Où tu en es sur le P2, et quoi réviser ensuite." />
+      <PageHeader title="Progrès" subtitle="Où tu en es au CIMA, matière par matière, et quoi réviser ensuite." />
 
-      {isNew ? <Welcome /> : <IglooSays text={igloo.text} pose={igloo.pose} size={68} className="animate-pop" />}
+      <Overview rows={overview} value={subject} onChange={setSubject} />
+
+      <div>
+        <SubjectPicker value={subject} onChange={setSubject} />
+        <p className="text-sm text-muted">
+          <b className="text-fg">{cfg.name}</b> · {isOt ? 'Objective Test : 60 questions, 90 min, réussite à 100/150' : 'Étude de cas rédigée : 3 h, réussite à 80/150'}
+        </p>
+      </div>
+
+      {isNew ? <Welcome subject={subject} /> : <IglooSays text={igloo.text} pose={igloo.pose} size={68} className="animate-pop" />}
 
       <Reveal i={0} className="grid gap-4 lg:grid-cols-5">
+        {!isOt ? (
+          <McsPanel className="lg:col-span-3" summary={mcs} lessons={lessons} />
+        ) : (
         <Panel className="lg:col-span-3">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -115,12 +201,13 @@ export default function Dashboard() {
             {v.trend.length ? ', mélangée aux 3 derniers examens blancs' : ''}). CIMA ne publie pas sa conversion.
           </p>
         </Panel>
+        )}
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-2">
           <Tile icon="flame" hue="warn" label="Série" value={<CountUp value={v.streak} format={(n) => `${n} j`} />} hint={v.best ? `record ${v.best} j` : 'commence aujourd’hui'} />
-          <Tile icon="repeat" hue="accent" label="Dues aujourd’hui" value={<CountUp value={due} />} hint={due ? 'à réviser' : 'rien en retard'} to={due ? '/deck?review=1' : undefined} />
+          <Tile icon="repeat" hue="accent" label="Dues aujourd’hui" value={<CountUp value={due} />} hint={due ? 'à réviser' : 'rien en retard'} to={due ? deckLink(subject, { review: '1' }) : undefined} />
           <Tile icon="timer" hue="ok" label="Temps total" value={formatDuration(v.time)} hint={`${formatDuration(v.time7)} sur 7 j`} />
-          <Tile icon="cards" hue="blue" label="Cartes vues" value={<CountUp value={seen} />} hint={`sur ${p2.length}`} />
+          <Tile icon="cards" hue="blue" label="Cartes vues" value={<CountUp value={seen} />} hint={`sur ${cards.length}`} />
         </div>
       </Reveal>
 
@@ -133,10 +220,10 @@ export default function Dashboard() {
                 <div className="flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft font-black text-accent">{s.section}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium leading-snug" title={sectionLabelEn('P2', s.section)}>
-                      {sectionLabel('P2', s.section)}
+                    <p className="font-medium leading-snug" title={sectionLabelEn(subject, s.section)}>
+                      {sectionLabel(subject, s.section)}
                     </p>
-                    <p className="text-xs text-muted">Poids examen {Math.round(s.weight * 100)} %</p>
+                    {isOt && <p className="text-xs text-muted">Poids examen {Math.round(s.weight * 100)} %</p>}
                   </div>
                   <span className="text-lg font-black tabular-nums">{pct(s.ratio)}</span>
                 </div>
@@ -150,7 +237,7 @@ export default function Dashboard() {
                   <span>{s.mastered} maîtrisées</span>
                   <span>{s.toReview} à revoir</span>
                   {s.due > 0 && <span className="font-semibold text-accent">{s.due} dues</span>}
-                  <Link to={`/deck?sec=${s.section}`} className="-my-2 ml-auto inline-flex min-h-11 items-center px-2 font-extrabold text-accent hover:underline">
+                  <Link to={deckLink(subject, { sec: s.section })} className="-my-2 ml-auto inline-flex min-h-11 items-center px-2 font-extrabold text-accent hover:underline">
                     Réviser
                   </Link>
                 </div>
@@ -169,11 +256,11 @@ export default function Dashboard() {
             <ul className="mt-3 divide-y divide-line">
               {v.chapters.map((c) => (
                 <li key={c.chapter}>
-                  <Link to={`/deck?ch=${c.chapter}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
+                  <Link to={deckLink(subject, { ch: String(c.chapter) })} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
                     <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(c.chapter).padStart(2, '0')}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <ChapterTitle chapter={c.chapter} className="min-w-0 break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]" />
+                        <ChapterTitle chapter={c.chapter} subject={subject} className="min-w-0 break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]" />
                         <span className="shrink-0 text-xs tabular-nums text-muted">
                           {c.mastered}/{c.total}
                         </span>
@@ -218,7 +305,7 @@ export default function Dashboard() {
                     </p>
                   </div>
                   <Link
-                    to={`/deck?${new URLSearchParams({ ch: String(w.chapter), topic: w.topic })}`}
+                    to={deckLink(subject, { ch: String(w.chapter), topic: w.topic })}
                     className={buttonClass('primary', 'min-h-11 shrink-0 px-3 text-sm')}
                   >
                     Réviser ça
@@ -279,15 +366,19 @@ export default function Dashboard() {
       </Reveal>
 
       <Reveal i={4} className="grid gap-4 lg:grid-cols-5">
-        <TopicGaps gaps={v.gaps} className="lg:col-span-3" />
-        <UnseenChapters unseen={v.unseen} className="lg:col-span-2" />
+        <TopicGaps subject={subject} gaps={v.gaps} className="lg:col-span-3" />
+        <UnseenChapters subject={subject} unseen={v.unseen} className="lg:col-span-2" />
       </Reveal>
 
       <Reveal i={5} className="grid gap-4 lg:grid-cols-2">
+        {isOt && (
         <Panel>
-          <SectionTitle title="Examens blancs" subtitle="Score estimé sur 150" />
+          <SectionTitle title={`Examens blancs ${subject}`} subtitle="Score estimé sur 150" />
           {v.trend.length === 0 ? (
-            <Empty text="Pas encore d’examen blanc. 60 questions en 90 minutes, comme le jour J." action={{ to: '/examen', label: 'Passer un examen blanc' }} />
+            <Empty
+              text={`Pas encore d’examen blanc ${subject}. 60 questions en 90 minutes, comme le jour J.`}
+              action={{ to: '/examen', label: 'Passer un examen blanc', onClick: () => setExamSubject(subject) }}
+            />
           ) : (
             <>
               <div className="mt-3 flex items-baseline gap-3">
@@ -316,9 +407,10 @@ export default function Dashboard() {
             </>
           )}
         </Panel>
+        )}
 
-        <Panel>
-          <SectionTitle title="Activité" subtitle="30 derniers jours" />
+        <Panel className={isOt ? undefined : 'lg:col-span-2'}>
+          <SectionTitle title="Activité" subtitle="30 derniers jours, toutes matières" />
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
             <Heatmap days={v.days} label="Questions travaillées par jour sur 30 jours" />
             <dl className="grid grid-cols-3 gap-4 text-center sm:grid-cols-1 sm:text-left">
@@ -336,7 +428,7 @@ export default function Dashboard() {
 
 const GAPS_SHOWN = 8
 
-function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }) {
+function TopicGaps({ subject, gaps, className }: { subject: string; gaps: TopicGap[]; className?: string }) {
   const tl = useTopicLabel()
   const [all, setAll] = useState(false)
   const list = all ? gaps : gaps.slice(0, GAPS_SHOWN)
@@ -364,7 +456,7 @@ function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }
                   </p>
                 </div>
                 <Link
-                  to={`/deck?${new URLSearchParams({ topic: g.topic })}`}
+                  to={deckLink(subject, { topic: g.topic })}
                   aria-label={`Réviser ce thème : ${tl(g.topic)}`}
                   className={buttonClass('secondary', 'min-h-11 shrink-0 px-3 text-sm text-accent')}
                 >
@@ -389,7 +481,7 @@ function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }
   )
 }
 
-function UnseenChapters({ unseen, className }: { unseen: UnseenChapter[]; className?: string }) {
+function UnseenChapters({ subject, unseen, className }: { subject: string; unseen: UnseenChapter[]; className?: string }) {
   const total = unseen.reduce((n, u) => n + u.unseen, 0)
   return (
     <Panel className={className}>
@@ -400,9 +492,9 @@ function UnseenChapters({ unseen, className }: { unseen: UnseenChapter[]; classN
         <ul className="mt-3 divide-y divide-line">
           {unseen.map((u) => (
             <li key={u.chapter}>
-              <Link to={`/deck?ch=${u.chapter}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
+              <Link to={deckLink(subject, { ch: String(u.chapter) })} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
                 <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(u.chapter).padStart(2, '0')}</span>
-                <ChapterTitle chapter={u.chapter} className="flex-1 break-words text-sm leading-snug [overflow-wrap:anywhere]" />
+                <ChapterTitle chapter={u.chapter} subject={subject} className="flex-1 break-words text-sm leading-snug [overflow-wrap:anywhere]" />
                 <span className="shrink-0 text-xs tabular-nums text-muted">
                   <b className="text-fg">{u.unseen}</b>/{u.total}
                 </span>
@@ -473,13 +565,13 @@ function Fact({ label, value }: { label: string; value: string }) {
   )
 }
 
-function Empty({ text, action }: { text: string; action?: { to: string; label: string } }) {
+function Empty({ text, action }: { text: string; action?: { to: string; label: string; onClick?: () => void } }) {
   return (
     <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-5 text-center">
       <Igloo pose="sleep" size={56} />
       <p className="text-sm text-muted">{text}</p>
       {action && (
-        <Link to={action.to} className={buttonClass('primary', 'mt-1 min-h-11 px-4 text-sm')}>
+        <Link to={action.to} onClick={action.onClick} className={buttonClass('primary', 'mt-1 min-h-11 px-4 text-sm')}>
           {action.label}
         </Link>
       )}
@@ -487,19 +579,19 @@ function Empty({ text, action }: { text: string; action?: { to: string; label: s
   )
 }
 
-function Welcome() {
+function Welcome({ subject }: { subject: string }) {
   return (
     <Panel className="border-brand/40 bg-accent-soft">
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
         <Igloo pose="wave" size={96} />
         <div className="min-w-0">
-          <h2 className="text-lg font-black">Ton tableau de bord se remplit en révisant</h2>
+          <h2 className="text-lg font-black">Ton tableau de bord {subject} se remplit en révisant</h2>
           <p className="mt-1 text-sm text-muted">
             Score de préparation, points faibles et historique apparaissent dès tes premières cartes. Igloo te dira où creuser. Commence par une session
             courte.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
-            <Link to="/deck?mix=1" className={buttonClass('primary', 'min-h-11 px-4')}>
+            <Link to={deckLink(subject, { mix: '1' })} className={buttonClass('primary', 'min-h-11 px-4')}>
               Première session
             </Link>
             <Link to="/reviser" className={buttonClass('secondary', 'min-h-11 px-4')}>
@@ -507,6 +599,89 @@ function Welcome() {
             </Link>
           </div>
         </div>
+      </div>
+    </Panel>
+  )
+}
+
+function Overview({ rows, value, onChange }: { rows: SubjectOverview[]; value: SubjectId; onChange: (id: SubjectId) => void }) {
+  return (
+    <Reveal i={0}>
+      <Panel>
+        <SectionTitle title="Vue d’ensemble CIMA" subtitle="Cartes maîtrisées et leçons terminées, par matière" />
+        <ul className="mt-3 space-y-1">
+          {rows.map((r) => {
+            const id = r.subject as SubjectId
+            const s = SUBJECTS[id]
+            const active = id === value
+            return (
+              <li key={r.subject}>
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChange(id)}
+                  className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-surface-2 ${active ? 'bg-surface-2' : ''}`}
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl text-xs font-black text-white" style={{ backgroundColor: s.color }}>
+                    {id}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-sm font-bold">{s.nameFr}</span>
+                      <span className="shrink-0 text-sm font-black tabular-nums">{pct(r.ratio)}</span>
+                    </div>
+                    <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-surface-2 ring-1 ring-line ring-inset">
+                      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${r.ratio * 100}%`, backgroundColor: s.color }} />
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {r.mastered}/{r.total} cartes maîtrisées
+                      {r.lessonsTotal > 0 ? ` · ${r.lessonsDone}/${r.lessonsTotal} leçons` : ''}
+                    </p>
+                  </div>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </Panel>
+    </Reveal>
+  )
+}
+
+function McsPanel({ summary, lessons, className }: { summary: McsSummary | null; lessons?: SubjectOverview; className?: string }) {
+  const s = summary ?? { total: 0, done: 0, started: 0, avgPct: null }
+  return (
+    <Panel className={className}>
+      <SectionTitle title="Étude de cas MCS" subtitle="Épreuve rédigée : pas d’estimation de score Objective Test" />
+      <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
+        <div className="rounded-2xl border-2 border-line p-3">
+          <dt className="text-xs text-muted">Leçons</dt>
+          <dd className="text-xl font-black tabular-nums">
+            {lessons?.lessonsDone ?? 0}/{lessons?.lessonsTotal ?? 0}
+          </dd>
+        </div>
+        <div className="rounded-2xl border-2 border-line p-3">
+          <dt className="text-xs text-muted">Exercices faits</dt>
+          <dd className="text-xl font-black tabular-nums">
+            {s.done}/{s.total}
+          </dd>
+        </div>
+        <div className="rounded-2xl border-2 border-line p-3">
+          <dt className="text-xs text-muted">Auto-éval.</dt>
+          <dd className="text-xl font-black tabular-nums">{s.avgPct == null ? '–' : pct(s.avgPct)}</dd>
+        </div>
+      </dl>
+      <p className="mt-3 text-sm text-muted">
+        {s.started > 0 ? `${s.started} exercice${s.started > 1 ? 's' : ''} en cours. ` : ''}
+        Le jour J : 3 heures, seuil 80/150. Rédige en temps limité puis compare-toi au barème et à la réponse modèle.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Link to="/mcs" className={buttonClass('primary', 'min-h-11 px-4 text-sm')}>
+          Exercices rédigés
+        </Link>
+        <Link to="/apprendre/MCS" className={buttonClass('secondary', 'min-h-11 px-4 text-sm')}>
+          Leçons MCS
+        </Link>
       </div>
     </Panel>
   )

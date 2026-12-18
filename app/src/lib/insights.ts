@@ -1,7 +1,8 @@
-import { SECTIONS, type Card, type Section } from '../content/types'
+import { ALL_SECTIONS, type Card, type Section } from '../content/types'
 import { isDue, type CardState } from './srs'
 import { activeTimeMs, confidentErrors, dayKey, type Attempt, type ExamRecord } from './stats'
-import { P2_WEIGHTS, PASS_SCALED, estimateScaled } from './exam'
+import { PASS_SCALED, estimateScaled, examWeights } from './exam'
+import { sectionsOf } from './subjects'
 
 /**
  * Indicateurs du tableau de bord. Fonctions pures (aucun accès au store ni au DOM),
@@ -56,19 +57,27 @@ function finish<T extends Bucket>(b: T): T {
   return b
 }
 
+/**
+ * Maîtrise par section d'une matière : sections et pondérations propres à la matière
+ * (P2 A–D, E2 A–C, F2 A–E, MCS A–D sans pondération : poids 0). `cards` doit déjà être
+ * filtré sur la matière.
+ */
 export function sectionInsights(
   cards: Card[],
   states: Record<string, CardState>,
   now = new Date(),
+  subject = 'P2',
 ): SectionInsight[] {
+  const sections = sectionsOf(subject)
+  const weights = examWeights(subject)
   const map = new Map<Section, SectionInsight>(
-    SECTIONS.map((s) => [s, { ...emptyBucket(), section: s, weight: P2_WEIGHTS[s] }]),
+    sections.map((s) => [s, { ...emptyBucket(), section: s, weight: weights[s] ?? 0 }]),
   )
   for (const c of cards) {
     const b = map.get(c.section)
     if (b) add(b, states[c.id], now)
   }
-  return SECTIONS.map((s) => finish(map.get(s)!))
+  return sections.map((s) => finish(map.get(s)!))
 }
 
 export function chapterInsights(
@@ -120,7 +129,7 @@ export interface Readiness {
 export function examAccuracyBySection(exams: ExamRecord[], lastN = 3): Partial<Record<Section, number>> {
   const recent = [...exams].sort((a, b) => a.created_at.localeCompare(b.created_at)).slice(-lastN)
   const out: Partial<Record<Section, number>> = {}
-  for (const s of SECTIONS) {
+  for (const s of ALL_SECTIONS) {
     let ok = 0
     let n = 0
     for (const e of recent) {
@@ -160,6 +169,78 @@ export function readiness(sections: SectionInsight[], exams: ExamRecord[] = []):
     coverage,
     reliability,
     parts,
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Vue d'ensemble CIMA (une ligne par matière)                         */
+/* ------------------------------------------------------------------ */
+
+export interface SubjectOverview {
+  subject: string
+  total: number
+  seen: number
+  mastered: number
+  /** mastered / total, 0-1. */
+  ratio: number
+  /** Leçons du parcours Apprendre terminées / disponibles. */
+  lessonsDone: number
+  lessonsTotal: number
+}
+
+/** Progression cartes (et leçons, si fournies) de chaque matière, dans l'ordre de `subjects`. */
+export function subjectOverview(
+  subjects: readonly string[],
+  cards: Card[],
+  states: Record<string, CardState>,
+  lessons: Record<string, { done: number; total: number }> = {},
+): SubjectOverview[] {
+  return subjects.map((subject) => {
+    let total = 0
+    let seen = 0
+    let mastered = 0
+    for (const c of cards) {
+      if (c.subject !== subject) continue
+      total++
+      const st = states[c.id]
+      if (st) {
+        seen++
+        if (st.mastered) mastered++
+      }
+    }
+    const l = lessons[subject] ?? { done: 0, total: 0 }
+    return { subject, total, seen, mastered, ratio: total ? mastered / total : 0, lessonsDone: l.done, lessonsTotal: l.total }
+  })
+}
+
+/* ------------------------------------------------------------------ */
+/* Exercices MCS (étude de cas)                                        */
+/* ------------------------------------------------------------------ */
+
+export interface McsTaskProgress {
+  id: string
+  totalMarks: number
+  /** Points auto-évalués (null si non soumis). */
+  score: number | null
+  status: 'done' | 'started' | 'todo'
+}
+
+export interface McsSummary {
+  total: number
+  done: number
+  started: number
+  /** Moyenne des scores auto-évalués en % des points (null si aucun exercice soumis). */
+  avgPct: number | null
+}
+
+export function mcsSummary(tasks: McsTaskProgress[]): McsSummary {
+  const done = tasks.filter((t) => t.status === 'done')
+  const scored = done.filter((t) => t.totalMarks > 0 && t.score != null)
+  return {
+    total: tasks.length,
+    done: done.length,
+    started: tasks.filter((t) => t.status === 'started').length,
+    avgPct: scored.length ? scored.reduce((n, t) => n + (t.score ?? 0) / t.totalMarks, 0) / scored.length : null,
   }
 }
 

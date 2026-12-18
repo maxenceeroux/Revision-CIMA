@@ -29,9 +29,13 @@ export function homeLine(o: { hour: number; streak: number; today: boolean; fini
 }
 
 /** Réaction d'Igloo aux lacunes (page Progrès). */
-export function gapsLine(o: { attempts: number; worst: { topic: string; accuracy: number } | null }): IglooLine {
+export function gapsLine(o: { attempts: number; worst: { topic: string; accuracy: number } | null; exam?: boolean }): IglooLine {
   if (o.attempts === 0) return { text: 'Je n’ai encore rien à analyser. Fais quelques cartes et je te dis où creuser.', pose: 'idle' }
-  if (!o.worst) return { text: 'Aucun thème sous 80 % : tu gères ! Un examen blanc pour confirmer ?', pose: 'happy' }
+  if (!o.worst)
+    return {
+      text: o.exam === false ? 'Aucun thème sous 80 % : tu gères ! Un exercice rédigé pour t’entraîner ?' : 'Aucun thème sous 80 % : tu gères ! Un examen blanc pour confirmer ?',
+      pose: 'happy',
+    }
   const pct = Math.round(o.worst.accuracy * 100)
   if (o.worst.accuracy < 0.5) return { text: `Aïe, « ${o.worst.topic} » coince (${pct} %). On le retravaille ensemble ?`, pose: 'sad' }
   return { text: `« ${o.worst.topic} » est à ${pct} %. Encore un effort et c’est acquis !`, pose: 'think' }

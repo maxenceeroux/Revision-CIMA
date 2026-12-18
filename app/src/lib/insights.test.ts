@@ -10,8 +10,10 @@ import {
   examPlan,
   examTrend,
   excerpt,
+  mcsSummary,
   readiness,
   sectionInsights,
+  subjectOverview,
   timeSpentSince,
   topicGaps,
   unseenByChapter,
@@ -318,5 +320,60 @@ describe('unseenByChapter', () => {
     expect(ch1).toMatchObject({ unseen: 1, total: 2, section: 'A' })
     expect(u.map((x) => x.chapter)).toEqual([...u.map((x) => x.chapter)].sort((a, b) => a - b))
     expect(unseenByChapter([card('x', 4, 'D')], { x: state('x') })).toEqual([])
+  })
+})
+
+describe('multi-matières', () => {
+  const as = (subject: string, c: Card): Card => ({ ...c, subject })
+
+  it('E2 : sections A–C avec les pondérations E2', () => {
+    const e2 = [as('E2', card('e1', 1, 'A')), as('E2', card('e2', 4, 'B')), as('E2', card('e3', 9, 'C'))]
+    const s = sectionInsights(e2, { e1: state('e1') }, NOW, 'E2')
+    expect(s.map((x) => x.section)).toEqual(['A', 'B', 'C'])
+    expect(s.map((x) => x.weight)).toEqual([0.3, 0.4, 0.3])
+    expect(s[0]).toMatchObject({ total: 1, mastered: 1, ratio: 1 })
+  })
+
+  it('F2 : sections A–E, la somme des poids vaut 1 et le score max reste 150', () => {
+    const f2 = [as('F2', card('f1', 19, 'E'))]
+    const s = sectionInsights(f2, { f1: state('f1') }, NOW, 'F2')
+    expect(s.map((x) => x.section)).toEqual(['A', 'B', 'C', 'D', 'E'])
+    expect(s.reduce((n, x) => n + x.weight, 0)).toBeCloseTo(1)
+    const r = readiness(s)
+    expect(r.parts.reduce((n, p) => n + p.max, 0)).toBeCloseTo(150)
+    expect(r.scaled).toBe(Math.round(150 * 0.25))
+  })
+
+  it('F2 : la précision par section des examens blancs inclut la section E', () => {
+    const f2 = [as('F2', card('f1', 19, 'E'))]
+    const ex = [{ id: 'x', subject: 'F2', created_at: NOW.toISOString(), correct: 1, total: 1, by_section: { E: { correct: 1, total: 1 } } }] as unknown as ExamRecord[]
+    const r = readiness(sectionInsights(f2, {}, NOW, 'F2'), ex)
+    expect(r.parts.find((p) => p.section === 'E')?.examAccuracy).toBe(1)
+  })
+
+  it('MCS : sections sans pondération (poids 0)', () => {
+    const s = sectionInsights([as('MCS', card('m1', 1, 'A'))], {}, NOW, 'MCS')
+    expect(s.map((x) => x.section)).toEqual(['A', 'B', 'C', 'D'])
+    expect(s.every((x) => x.weight === 0)).toBe(true)
+  })
+
+  it('subjectOverview : une ligne par matière, cartes et leçons', () => {
+    const cards = [card('p1', 1, 'A'), as('E2', card('e1', 1, 'A')), as('E2', card('e2', 2, 'A'))]
+    const o = subjectOverview(['P2', 'E2', 'F2'], cards, { e1: state('e1'), p1: state('p1', { mastered: false }) }, { E2: { done: 2, total: 5 } })
+    expect(o.map((x) => x.subject)).toEqual(['P2', 'E2', 'F2'])
+    expect(o[0]).toMatchObject({ total: 1, seen: 1, mastered: 0, ratio: 0, lessonsDone: 0, lessonsTotal: 0 })
+    expect(o[1]).toMatchObject({ total: 2, seen: 1, mastered: 1, ratio: 0.5, lessonsDone: 2, lessonsTotal: 5 })
+    expect(o[2]).toMatchObject({ total: 0, ratio: 0 })
+  })
+
+  it('mcsSummary : faits, en cours et moyenne auto-évaluée', () => {
+    expect(mcsSummary([])).toEqual({ total: 0, done: 0, started: 0, avgPct: null })
+    const m = mcsSummary([
+      { id: 'a', totalMarks: 10, score: 5, status: 'done' },
+      { id: 'b', totalMarks: 20, score: 20, status: 'done' },
+      { id: 'c', totalMarks: 10, score: null, status: 'started' },
+      { id: 'd', totalMarks: 10, score: null, status: 'todo' },
+    ])
+    expect(m).toEqual({ total: 4, done: 2, started: 1, avgPct: 0.75 })
   })
 })

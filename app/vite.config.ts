@@ -24,9 +24,9 @@ export default defineConfig(({ command }) => {
         filename: 'sw.ts',
         includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt'],
         manifest: {
-          name: 'Révision CIMA P2',
+          name: 'Révision CIMA',
           short_name: 'Révi CIMA',
-          description: 'Révision CIMA P2 : cartes, fiches et examens blancs',
+          description: 'Révision CIMA niveau Management : cartes, fiches et examens blancs pour E2, P2 et F2, entraînement à l’étude de cas MCS',
           lang: 'fr',
           start_url: base,
           scope: base,

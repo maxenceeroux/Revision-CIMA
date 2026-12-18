@@ -19,7 +19,7 @@ export default function Settings() {
       <PageHeader title="Réglages" subtitle="Examen, révision et rappels." back="/" />
 
       <Panel>
-        <h2 className="text-lg font-black">Date d’examen P2</h2>
+        <h2 className="text-lg font-black">Date d’examen</h2>
         <p className="mt-1 text-sm text-muted">
           Sert au compte à rebours et à l’objectif quotidien de l’accueil.
           {session ? ' Enregistrée aussi dans ton profil.' : ' Enregistrée sur cet appareil.'}
