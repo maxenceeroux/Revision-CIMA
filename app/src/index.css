@@ -209,7 +209,7 @@ button:disabled {
     transition-duration: 70ms;
   }
   .press-3d:disabled {
-    filter: saturate(0.4);
+    --edge-c: var(--line-strong);
   }
   .edge-accent {
     --edge-c: var(--accent-edge);

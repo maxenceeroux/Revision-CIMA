@@ -124,7 +124,7 @@ export function ReminderSettings() {
 
   return (
     <Panel>
-      <h2 className="font-semibold">Rappels quotidiens</h2>
+      <h2 className="text-lg font-black">Rappels quotidiens</h2>
       <p className="mt-1 text-sm text-muted">
         Une notification à l’heure choisie (heure de Paris), uniquement les jours où tu n’as pas encore révisé. Elle
         ouvre directement la session du jour.
@@ -164,7 +164,7 @@ export function ReminderSettings() {
               value={hour}
               disabled={busy || !loaded}
               onChange={(e) => void onHour(Number(e.target.value))}
-              className="min-h-12 rounded-2xl border border-line bg-surface px-4 text-fg"
+              className="min-h-12 rounded-2xl border-2 border-line bg-surface px-4 font-bold text-fg"
             >
               {HOURS.map((h) => (
                 <option key={h} value={h}>

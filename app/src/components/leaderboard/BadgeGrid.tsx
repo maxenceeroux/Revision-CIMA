@@ -25,9 +25,9 @@ export function BadgeGrid({ userId, title = 'Mes badges', limit }: { userId?: st
   const selected = statuses.find((s) => s.badge.id === open)
 
   return (
-    <section aria-labelledby="badges-title" className="rounded-3xl border border-line bg-surface p-5 shadow-card">
+    <section aria-labelledby="badges-title" className="animate-pop rounded-3xl border-2 border-line bg-surface p-5 shadow-card">
       <div className="flex items-baseline justify-between">
-        <h2 id="badges-title" className="font-semibold">
+        <h2 id="badges-title" className="text-lg font-black">
           {title}
         </h2>
         <span className="text-sm text-muted tabular-nums">

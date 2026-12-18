@@ -7,14 +7,14 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'ok' | 'bad'
 
 /** Boutons en relief : ombre basse pleine qui s'enfonce au toucher (classes `press-3d` / `edge-*` de index.css). */
 const VARIANTS: Record<Variant, string> = {
-  primary: 'press-3d edge-accent bg-accent text-accent-fg',
-  secondary: 'press-3d border-2 border-line bg-surface text-fg',
-  ghost: 'text-accent hover:bg-surface-2 active:bg-accent-soft transition',
-  ok: 'press-3d edge-ok bg-ok text-ok-fg',
-  bad: 'press-3d edge-bad bg-bad text-bad-fg',
+  primary: 'press-3d edge-accent bg-accent text-accent-fg disabled:border-transparent disabled:bg-line disabled:text-muted',
+  secondary: 'press-3d border-2 border-line bg-surface text-fg disabled:text-muted',
+  ghost: 'text-accent hover:bg-surface-2 active:bg-accent-soft transition disabled:opacity-50',
+  ok: 'press-3d edge-ok bg-ok text-ok-fg disabled:bg-line disabled:text-muted',
+  bad: 'press-3d edge-bad bg-bad text-bad-fg disabled:bg-line disabled:text-muted',
 }
 
-const BASE = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-extrabold tracking-wide disabled:opacity-50'
+const BASE = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-extrabold tracking-wide'
 
 /** Classes d'un bouton, pour styler un lien comme un bouton. */
 export function buttonClass(variant: Variant = 'primary', className = ''): string {

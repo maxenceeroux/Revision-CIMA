@@ -3,17 +3,18 @@ import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { ACCOUNT_DELETED_KEY } from '../lib/account'
 import { useAuth } from '../state/auth'
-import { Button } from '../components/ui'
+import { Button, IconBadge, type Hue } from '../components/ui'
+import { Igloo, IglooSays } from '../components/igloo'
 import { Icon, type IconName } from '../components/Icon'
 import { Field, GoalPicker, PasswordField, UsernameField, useUsernameCheck } from '../components/profile/fields'
 import { DEFAULT_DAILY_GOAL, nativeInvalidMessage, normalizeClassCode, PASSWORD_TOO_SHORT, passwordStrength, type DailyGoal } from '../lib/profile'
 
 type Tab = 'signin' | 'signup'
 
-const PERKS: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'cards', title: 'Cartes intelligentes', text: 'La répétition espacée te remontre au bon moment ce que tu allais oublier.' },
-  { icon: 'timer', title: 'Examens blancs', text: '60 questions en 90 min, au format P2, corrigées par section.' },
-  { icon: 'trophy', title: 'Motivation de classe', text: 'Séries, XP et classement hebdo avec ta promo.' },
+const PERKS: { icon: IconName; hue: Hue; title: string; text: string }[] = [
+  { icon: 'cards', hue: 'blue', title: 'Cartes intelligentes', text: 'La répétition espacée te remontre au bon moment ce que tu allais oublier.' },
+  { icon: 'timer', hue: 'bad', title: 'Examens blancs', text: '60 questions en 90 min, au format P2, corrigées par section.' },
+  { icon: 'trophy', hue: 'violet', title: 'Motivation de classe', text: 'Séries, XP et classement hebdo avec ta promo.' },
 ]
 
 /** Carte de démo qui se retourne en boucle (statique si « réduire les animations »). */
@@ -22,7 +23,7 @@ function TeaserVideo() {
   return (
     <figure className="mx-auto w-full max-w-[300px]">
       <video
-        className="aspect-[9/16] w-full rounded-3xl border border-line bg-black shadow-card"
+        className="aspect-[9/16] w-full rounded-3xl border-4 border-surface bg-black shadow-pop"
         src={`${base}teaser.mp4`}
         poster={`${base}teaser-poster.jpg`}
         controls
@@ -234,8 +235,8 @@ function AuthCard() {
     refs.current[next]?.focus()
   }
   return (
-    <div className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6">
-      <div role="tablist" aria-label="Compte" className="mb-5 grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1" onKeyDown={onKey}>
+    <div className="rounded-3xl border-2 border-line bg-surface p-5 shadow-card sm:p-6">
+      <div role="tablist" aria-label="Compte" className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border-2 border-line bg-surface-2 p-1.5" onKeyDown={onKey}>
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -249,7 +250,7 @@ function AuthCard() {
             aria-controls={`panel-${t.id}`}
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
-            className={`min-h-11 rounded-xl text-sm font-semibold transition ${tab === t.id ? 'bg-surface text-fg shadow-card' : 'text-muted hover:text-fg'}`}
+            className={`min-h-11 rounded-xl text-sm font-black transition ${tab === t.id ? 'animate-pop bg-surface text-accent shadow-card' : 'text-muted hover:text-fg'}`}
           >
             {t.label}
           </button>
@@ -298,13 +299,15 @@ export default function Login() {
       )}
       <div className="mx-auto grid w-full max-w-5xl gap-10 py-8 md:grid-cols-[1.1fr_1fr] md:items-center md:py-16">
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} aria-labelledby="landing-title">
-          <div className="flex items-center gap-2 text-lg font-bold">
-            <span className="grid size-10 place-items-center rounded-2xl bg-accent text-accent-fg shadow-card">
-              <Icon name="cards" size={22} />
+          <div className="flex items-center gap-2">
+            <Igloo pose="idle" size={44} />
+            <span className="leading-tight">
+              <span className="block text-xl font-black text-accent">Igloo</span>
+              <span className="block text-xs font-bold text-muted">Révision CIMA</span>
             </span>
-            Révision CIMA
           </div>
-          <h1 id="landing-title" className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+          <IglooSays text="Salut, moi c’est Igloo ! Je t’aide à décrocher le P2, un petit bout chaque jour." pose="wave" size={104} className="mt-6" />
+          <h1 id="landing-title" className="mt-6 text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl">
             Réviser le CIMA <span className="text-accent">en 10 min</span> par jour
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted">Des cartes à retourner, des fiches claires et des examens blancs pour décrocher le P2, à ton rythme.</p>
@@ -317,16 +320,16 @@ export default function Login() {
             {PERKS.map((p, i) => (
               <motion.li
                 key={p.title}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 + i * 0.08 }}
-                className="flex gap-3 rounded-2xl border border-line bg-surface p-4 lg:flex-col"
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: 0.15 + i * 0.08, type: 'spring', stiffness: 500, damping: 24 }}
+                className="flex gap-3 rounded-3xl border-2 border-line bg-surface p-4 shadow-card lg:flex-col"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
-                  <Icon name={p.icon} size={20} />
-                </span>
+                <IconBadge hue={p.hue}>
+                  <Icon name={p.icon} size={22} strokeWidth={2.5} />
+                </IconBadge>
                 <div>
-                  <h2 className="font-semibold">{p.title}</h2>
+                  <h2 className="font-black">{p.title}</h2>
                   <p className="mt-0.5 text-sm text-muted">{p.text}</p>
                 </div>
               </motion.li>
@@ -338,7 +341,7 @@ export default function Login() {
           {enabled ? (
             <AuthCard />
           ) : (
-            <div className="rounded-3xl border border-line bg-surface p-5 text-sm text-muted shadow-card">Comptes indisponibles sur cette version : ta progression reste sur cet appareil.</div>
+            <div className="rounded-3xl border-2 border-line bg-surface p-5 text-sm text-muted shadow-card">Comptes indisponibles sur cette version : ta progression reste sur cet appareil.</div>
           )}
           <div className="mt-5 text-center">
             <Button variant="ghost" className="w-full" onClick={continueAsGuest}>

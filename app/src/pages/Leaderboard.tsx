@@ -6,6 +6,7 @@ import { useAuth } from '../state/auth'
 import { useData } from '../state/store'
 import { Icon } from '../components/Icon'
 import { Button, PageHeader, Panel } from '../components/ui'
+import { Igloo, type IglooPose } from '../components/igloo'
 import { BadgeGrid } from '../components/leaderboard/BadgeGrid'
 import { ChallengeCard } from '../components/leaderboard/ChallengeCard'
 import { Podium } from '../components/leaderboard/Podium'
@@ -104,7 +105,7 @@ export default function Leaderboard() {
             onClick={() => void refresh()}
             disabled={refreshing || offline}
             aria-label="Rafraîchir le classement"
-            className="grid size-11 place-items-center rounded-full border border-line text-muted hover:bg-surface-2 disabled:opacity-60"
+            className="press-3d grid size-11 place-items-center rounded-2xl border-2 border-line bg-surface text-muted disabled:opacity-60"
           >
             <Icon name="repeat" size={20} className={refreshing ? 'animate-spin' : ''} />
           </button>
@@ -121,11 +122,11 @@ export default function Leaderboard() {
       {state === 'loading' && <Skeleton />}
 
       {state === 'offline' && (
-        <StatePanel emoji="📡" title="Tu es hors ligne" text="Le classement s’affichera dès le retour du réseau. Tes révisions, elles, sont bien enregistrées." />
+        <StatePanel pose="sleep" title="Tu es hors ligne" text="Le classement s’affichera dès le retour du réseau. Tes révisions, elles, sont bien enregistrées." />
       )}
 
       {state === 'error' && (
-        <StatePanel emoji="😵" title="Classement indisponible" text="Petit souci côté serveur. Réessaie dans un instant.">
+        <StatePanel pose="sad" title="Classement indisponible" text="Petit souci côté serveur. Réessaie dans un instant.">
           <Button variant="secondary" className="mt-4" onClick={() => void refresh()}>
             Réessayer
           </Button>
@@ -146,8 +147,8 @@ export default function Leaderboard() {
                 aria-selected={i === tab}
                 aria-controls="lb-panel"
                 onClick={() => go(i)}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition ${
-                  i === tab ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-muted hover:bg-surface-2'
+                className={`press-3d flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl border-2 px-4 text-sm font-black [--edge-h:3px] ${
+                  i === tab ? 'edge-accent border-transparent bg-accent text-accent-fg' : 'border-line bg-surface text-muted'
                 }`}
               >
                 <span aria-hidden>{c.emoji}</span>
@@ -219,7 +220,7 @@ function CategoryPanel({ cat, rows, me }: { cat: CategoryId; rows: Parameters<ty
     <Panel>
       <div className="mb-1 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">
+          <h2 className="text-lg font-black">
             {info.emoji} {info.title}
           </h2>
           <p className="text-sm text-muted">{info.blurb}</p>
@@ -233,9 +234,7 @@ function CategoryPanel({ cat, rows, me }: { cat: CategoryId; rows: Parameters<ty
 
       {empty ? (
         <div className="py-8 text-center">
-          <p className="text-4xl" aria-hidden>
-            {info.emoji}
-          </p>
+          <Igloo pose="think" size={88} className="mx-auto" />
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted">{EMPTY[cat]}</p>
         </div>
       ) : (
@@ -293,10 +292,8 @@ function GuestView({ canSignUp, onSignUp }: { canSignUp: boolean; onSignUp: () =
     <div>
       <PageHeader title="Classement" subtitle="La classe, semaine après semaine" />
       <Panel className="text-center">
-        <p className="text-5xl" aria-hidden>
-          🏆
-        </p>
-        <h2 className="mt-3 text-lg font-semibold">Crée un compte pour entrer dans la compétition</h2>
+        <Igloo pose="party" size={112} className="mx-auto" />
+        <h2 className="mt-3 text-lg font-black">Crée un compte pour entrer dans la compétition</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted">
           Cerveau, Marathonien, Machine, Sniper, Fusée : mesure-toi à ta classe chaque semaine. En mode invité, ta progression reste sur cet appareil.
         </p>
@@ -317,13 +314,11 @@ function GuestView({ canSignUp, onSignUp }: { canSignUp: boolean; onSignUp: () =
   )
 }
 
-function StatePanel({ emoji, title, text, children }: { emoji: string; title: string; text: string; children?: ReactNode }) {
+function StatePanel({ pose, title, text, children }: { pose: IglooPose; title: string; text: string; children?: ReactNode }) {
   return (
     <Panel className="text-center">
-      <p className="text-4xl" aria-hidden>
-        {emoji}
-      </p>
-      <p className="mt-2 font-semibold">{title}</p>
+      <Igloo pose={pose} size={96} className="mx-auto" />
+      <p className="mt-2 text-lg font-black">{title}</p>
       <p className="mt-1 text-sm text-muted">{text}</p>
       {children}
     </Panel>

@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Link } from 'react-router-dom'
 import { setExamDate, updateSettings, useSettings } from '../state/store'
 import { useAuth } from '../state/auth'
-import { Button, Chip, PageHeader, Panel } from '../components/ui'
+import { Button, buttonClass, Chip, PageHeader, Panel } from '../components/ui'
 import { ReminderSettings } from '../components/ReminderSettings'
 import { Icon } from '../components/Icon'
 import { DEFAULT_EXAM_DATE } from '../config'
@@ -19,7 +19,7 @@ export default function Settings() {
       <PageHeader title="Réglages" subtitle="Examen, révision et rappels." back="/" />
 
       <Panel>
-        <h2 className="font-semibold">Date d’examen P2</h2>
+        <h2 className="text-lg font-black">Date d’examen P2</h2>
         <p className="mt-1 text-sm text-muted">
           Sert au compte à rebours et à l’objectif quotidien de l’accueil.
           {session ? ' Enregistrée aussi dans ton profil.' : ' Enregistrée sur cet appareil.'}
@@ -33,7 +33,7 @@ export default function Settings() {
             type="date"
             value={examDate}
             onChange={(e) => setExamDate(e.target.value || null)}
-            className="min-h-12 rounded-2xl border border-line bg-surface px-4 text-fg"
+            className="min-h-12 rounded-2xl border-2 border-line bg-surface px-4 font-bold text-fg"
           />
           {settings.examDate && settings.examDate !== DEFAULT_EXAM_DATE && (
             <Button variant="ghost" onClick={() => setExamDate(null)}>
@@ -47,7 +47,7 @@ export default function Settings() {
       </Panel>
 
       <Panel>
-        <h2 className="font-semibold">Révision</h2>
+        <h2 className="text-lg font-black">Révision</h2>
         <p className="mt-1 text-sm text-muted">
           Indiquer ta confiance (1 à 5) avant de valider repère les erreurs commises avec certitude.
         </p>
@@ -59,7 +59,7 @@ export default function Settings() {
       </Panel>
 
       <Panel>
-        <h2 className="font-semibold">Langue des questions</h2>
+        <h2 className="text-lg font-black">Langue des questions</h2>
         <p className="mt-1 text-sm text-muted">
           Langue affichée par défaut quand une carte est traduite. Le bouton 🇬🇧 EN / 🇫🇷 FR de chaque question permet de basculer.
         </p>
@@ -79,28 +79,28 @@ export default function Settings() {
       <ReminderSettings />
 
       <Panel>
-        <h2 className="font-semibold">Compte</h2>
+        <h2 className="text-lg font-black">Compte</h2>
         <p className="mt-1 text-sm text-muted">
           {session ? 'Photo, prénom, pseudo, objectif quotidien et déconnexion sont dans ton profil.' : 'Mode invité : progression gardée sur cet appareil.'}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             to="/profil"
-            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2"
+            className={buttonClass('secondary')}
           >
             <Icon name="user" size={18} />
             Mon profil
           </Link>
           <Link
             to="/bienvenue"
-            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2"
+            className={buttonClass('secondary')}
           >
             <Icon name="book" size={18} />
             Revoir la présentation
           </Link>
           <Link
             to="/confidentialite"
-            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2"
+            className={buttonClass('secondary')}
           >
             <Icon name="shield" size={18} />
             Confidentialité
