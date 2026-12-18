@@ -1,0 +1,5 @@
+export { Igloo, IGLOO_POSES, iglooLabel } from './Igloo'
+export type { IglooPose, IglooProps } from './Igloo'
+export { IglooSays } from './IglooSays'
+export type { IglooSaysProps } from './IglooSays'
+export { IGLOO_COLORS } from './palette'
