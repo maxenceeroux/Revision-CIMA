@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useReducedMotion } from 'motion/react'
 import { type PathChapter } from '../../lib/lessons'
+import { placementPath } from '../../lib/placement'
+import { Link } from 'react-router-dom'
 import { LIcon } from './kit'
 import { ChapterChest, PathNodeView, useFreshUnlocks } from './PathNode'
 import { chapterTitle, chapterTitleFr } from '../../lib/subjects'
@@ -40,6 +42,15 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                 </p>
                 <h2 className="font-bold leading-snug">{chTitle.main}</h2>
                 {chTitle.sub && <p className={`text-sm ${pc.crown ? 'opacity-80' : 'text-muted'}`} lang="en">{chTitle.sub}</p>}
+                {!pc.crown && (
+                  <Link
+                    to={placementPath(ch.subject, ch.chapter)}
+                    aria-label={`Passer le chapitre ${ch.chapter} grâce à un test de passage`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-4 text-sm font-semibold text-accent transition hover:border-accent active:scale-95"
+                  >
+                    <LIcon name="spark" size={16} /> Passer ce chapitre
+                  </Link>
+                )}
               </div>
               {pc.crown && (
                 <span title={pc.goldCrown ? 'Couronne d’or : tout à 3 étoiles' : 'Chapitre terminé'}>

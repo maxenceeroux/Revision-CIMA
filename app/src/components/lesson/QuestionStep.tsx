@@ -13,7 +13,8 @@ import { Burst } from '../fx/Burst'
 import { StreakFlame } from '../fx/StreakFlame'
 import { BOUNCE, BOUNCE_T, SHAKE, SHAKE_T, SPRING } from '../fx/springs'
 
-export type QuestionKind = 'pretest' | 'check' | 'case' | 'quiz'
+/** `test` : test de passage, ni explication ni aide en français après la réponse (juste / faux + bonne réponse). */
+export type QuestionKind = 'pretest' | 'check' | 'case' | 'quiz' | 'test'
 
 const PRAISE = ['Bravo !', 'Exactement !', 'Bien vu !', 'Parfait !', 'Excellent !']
 
@@ -85,6 +86,7 @@ export function QuestionStep({
   const expl = pick(lang, q.explanation_en, q.explanation_fr)
   const other = fr ? (q.explanation_fr ? q.explanation_en : '') : q.explanation_fr
   const pretest = kind === 'pretest'
+  const test = kind === 'test'
   const tone = !revealed ? 'none' : result ? 'ok' : pretest ? 'info' : 'bad'
   const combo = result && !pretest ? streak + 1 : 0
   const numeric = q.qtype === 'numeric'
@@ -162,7 +164,7 @@ export function QuestionStep({
                       </span>
                       {result && <Burst color="bg-ok" radius={34} />}
                     </motion.span>
-                    {result ? praise : pretest ? 'Bien essayé !' : 'Pas tout à fait…'}
+                    {test ? (result ? 'Bonne réponse' : 'Réponse incorrecte') : result ? praise : pretest ? 'Bien essayé !' : 'Pas tout à fait…'}
                   </p>
                   {combo >= 3 ? (
                     <motion.p
@@ -174,12 +176,12 @@ export function QuestionStep({
                       <StreakFlame size={20} delay={0.15} /> {combo} d’affilée !
                     </motion.p>
                   ) : (
-                    !result && <p className="mt-0.5 text-sm font-semibold text-muted">{pretest ? 'Voici la réponse, tu vas l’apprendre.' : 'Pas grave, on retient :'}</p>
+                    !result && !test && <p className="mt-0.5 text-sm font-semibold text-muted">{pretest ? 'Voici la réponse, tu vas l’apprendre.' : 'Pas grave, on retient :'}</p>
                   )}
                 </div>
               </div>
-              {expl && <Markdown className="text-[15px]">{expl}</Markdown>}
-              {other && (
+              {!test && expl && <Markdown className="text-[15px]">{expl}</Markdown>}
+              {!test && other && (
                 <details className="text-sm text-muted">
                   <summary className="cursor-pointer font-semibold">{fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}</summary>
                   <Markdown className="pt-1">{other}</Markdown>

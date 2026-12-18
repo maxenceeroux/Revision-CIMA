@@ -6,7 +6,7 @@
 import type { Card } from '../content/types'
 import type { CardState } from './srs'
 import { activeTimeOnDay, type Attempt } from './stats'
-import { learnedChapters, nextLesson, type LessonChapter, type LessonRef, type ProgressMap } from './lessons'
+import { isTestedOut, learnedChapters, nextLesson, type LessonChapter, type LessonRef, type ProgressMap } from './lessons'
 
 export const DEFAULT_GOAL_MIN = 15
 /** Durée moyenne d'une carte (minutes). */
@@ -49,7 +49,8 @@ export function buildDailyPlan(input: DailyInput): DailyPlan {
   const goalMin = normalizeGoal(input.goalMin)
   const subject = input.subject.toUpperCase()
 
-  const lessonsToday = Object.entries(input.progress).filter(([, r]) => r.done && r.completed_at && sameDay(r.completed_at, now))
+  // une leçon validée par test de passage ne compte pas comme « la leçon du jour »
+  const lessonsToday = Object.entries(input.progress).filter(([, r]) => r.done && !isTestedOut(r) && r.completed_at && sameDay(r.completed_at, now))
   const doneMin = activeTimeOnDay(input.attempts, now) / 60000
   let budget = goalMin - doneMin
 

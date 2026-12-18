@@ -6,6 +6,7 @@ import { PathMap } from '../../components/lesson/PathMap'
 import { useCurrentSubject } from '../../components/lesson/useDailyPlan'
 import { ALL_SUBJECTS, SUBJECT_NAMES, buildPath, lessonPath, nextLesson, pathProgress, subjectsWithLessons, usingLessonFixtures } from '../../lib/lessons'
 import { setLastSubject, useLessonProgress } from '../../lib/lessonProgress'
+import { placementPath } from '../../lib/placement'
 
 /** /apprendre et /apprendre/:subject : choix de la matière puis carte du parcours. */
 export default function LearnHome() {
@@ -89,6 +90,19 @@ export default function LearnHome() {
         </section>
       ) : (
         <p className="rounded-3xl border border-dashed border-line p-6 text-center text-muted">Aucune leçon pour cette matière pour l’instant.</p>
+      )}
+
+      {next && done === 0 && (
+        <Link
+          to={placementPath(subject, next.chapter)}
+          className="flex min-h-14 items-center gap-3 rounded-3xl border border-line bg-surface px-4 py-3 shadow-card transition hover:border-accent"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Déjà des bases en {subject} ?</span>
+            <span className="block text-sm text-muted">Tester mon niveau : réussis le test d’un chapitre pour le passer.</span>
+          </span>
+          <Icon name="right" />
+        </Link>
       )}
 
       <PathMap path={path} resume={progress.resume} autoScroll={done > 0} />

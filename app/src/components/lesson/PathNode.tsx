@@ -125,7 +125,12 @@ export const PathNodeView = forwardRef<
           />
         )}
       </motion.span>
-      {n.status === 'done' && <Stars value={n.stars} className="mt-2" />}
+      {n.status === 'done' &&
+        (n.stars > 0 ? (
+          <Stars value={n.stars} className="mt-2" />
+        ) : (
+          <span className="mt-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted">Validée par test</span>
+        ))}
       <span className={`mt-1 max-w-44 text-center text-sm font-semibold leading-tight ${locked ? 'text-muted' : ''}`}>{title}</span>
       {isCurrent && (
         <span className="mt-1 rounded-full bg-accent-soft px-3 py-0.5 text-xs font-bold text-accent">
@@ -134,7 +139,7 @@ export const PathNodeView = forwardRef<
       )}
     </>
   )
-  const label = `${title} : ${n.status === 'done' ? `terminée, ${n.stars} étoile${n.stars > 1 ? 's' : ''}` : isCurrent ? (started ? 'en cours, reprendre' : 'à faire') : 'verrouillée'}`
+  const label = `${title} : ${n.status === 'done' ? (n.stars > 0 ? `terminée, ${n.stars} étoile${n.stars > 1 ? 's' : ''}` : 'validée par test') : isCurrent ? (started ? 'en cours, reprendre' : 'à faire') : 'verrouillée'}`
   return (
     <li style={{ transform: `translateX(${x}px)` }}>
       {locked ? (
