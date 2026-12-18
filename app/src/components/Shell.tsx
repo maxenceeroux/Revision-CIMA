@@ -1,17 +1,56 @@
 import { useLayoutEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon, type IconName } from './Icon'
+import { Igloo } from './igloo'
 import { useAuth } from '../state/auth'
 import { useSyncStatus } from '../state/store'
 
-const NAV: { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Accueil', icon: 'home' },
-  { to: '/apprendre', label: 'Apprendre', icon: 'bolt' },
-  { to: '/reviser', label: 'Réviser', icon: 'cards' },
-  { to: '/fiches', label: 'Fiches', icon: 'book' },
-  { to: '/examen', label: 'Examen', icon: 'timer' },
-  { to: '/dashboard', label: 'Progrès', icon: 'chart' },
+type NavHue = 'accent' | 'ok' | 'blue' | 'violet' | 'bad' | 'warn'
+type NavItem = { to: string; label: string; icon: IconName; hue: NavHue }
+
+const NAV: NavItem[] = [
+  { to: '/', label: 'Accueil', icon: 'home', hue: 'accent' },
+  { to: '/apprendre', label: 'Apprendre', icon: 'bolt', hue: 'ok' },
+  { to: '/reviser', label: 'Réviser', icon: 'cards', hue: 'blue' },
+  { to: '/fiches', label: 'Fiches', icon: 'book', hue: 'violet' },
+  { to: '/examen', label: 'Examen', icon: 'timer', hue: 'bad' },
+  { to: '/dashboard', label: 'Progrès', icon: 'chart', hue: 'warn' },
 ]
+const PROFILE: NavItem = { to: '/profil', label: 'Profil', icon: 'user', hue: 'blue' }
+const BOARD: NavItem = { to: '/leaderboard', label: 'Classement', icon: 'trophy', hue: 'warn' }
+
+/** Couleur de l'icône (toujours) et état actif (fond doux + bordure) par teinte. */
+const HUES: Record<NavHue, { icon: string; active: string }> = {
+  accent: { icon: 'text-accent', active: 'border-accent/60 bg-accent-soft text-accent' },
+  ok: { icon: 'text-ok', active: 'border-ok/60 bg-ok-soft text-ok' },
+  blue: { icon: 'text-blue', active: 'border-blue/60 bg-blue-soft text-blue' },
+  violet: { icon: 'text-violet', active: 'border-violet/60 bg-violet-soft text-violet' },
+  bad: { icon: 'text-bad', active: 'border-bad/60 bg-bad-soft text-bad' },
+  warn: { icon: 'text-warn', active: 'border-warn/60 bg-warn-soft text-warn' },
+}
+
+function SideLink({ n }: { n: NavItem }) {
+  return (
+    <NavLink
+      to={n.to}
+      end={n.to === '/'}
+      className={({ isActive }) =>
+        `flex min-h-12 items-center gap-3 rounded-2xl border-2 px-3 py-2 text-[15px] font-extrabold tracking-wide uppercase transition ${
+          isActive ? HUES[n.hue].active : 'border-transparent text-muted hover:bg-surface-2 hover:text-fg'
+        }`
+      }
+    >
+      {({ isActive }) => (
+        <>
+          <span key={isActive ? 'on' : 'off'} className={`${HUES[n.hue].icon} ${isActive ? 'animate-hop' : ''}`}>
+            <Icon name={n.icon} size={26} strokeWidth={2.5} />
+          </span>
+          {n.label}
+        </>
+      )}
+    </NavLink>
+  )
+}
 
 export function Shell() {
   const { session } = useAuth()
@@ -22,57 +61,27 @@ export function Shell() {
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  const side = [...NAV, PROFILE, ...(session ? [BOARD] : [])]
+  const bottom = session ? NAV.map((n) => (n.to === '/fiches' ? BOARD : n)) : NAV
   return (
     <div className="min-h-full md:flex">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-surface focus:p-3">
         Aller au contenu
       </a>
-      <nav aria-label="Navigation principale" className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface p-4 md:flex">
-        <div className="mb-8 flex items-center gap-2 px-2 pt-2 text-lg font-bold">
-          <span className="grid size-9 place-items-center rounded-xl bg-accent text-accent-fg">
-            <Icon name="cards" size={20} />
+      <nav aria-label="Navigation principale" className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r-2 border-line bg-surface p-4 md:flex">
+        <div className="mb-6 flex items-center gap-2 px-1 pt-1">
+          <Igloo pose="wave" size={52} />
+          <span className="leading-tight">
+            <span className="block text-2xl font-black tracking-tight text-accent">Igloo</span>
+            <span className="block text-xs font-bold text-muted">Révision CIMA</span>
           </span>
-          Révision CIMA
         </div>
-        <ul className="space-y-1">
-          {NAV.map((n) => (
+        <ul className="space-y-1.5">
+          {side.map((n) => (
             <li key={n.to}>
-              <NavLink
-                to={n.to}
-                end={n.to === '/'}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition ${isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface-2 hover:text-fg'}`
-                }
-              >
-                <Icon name={n.icon} />
-                {n.label}
-              </NavLink>
+              <SideLink n={n} />
             </li>
           ))}
-          <li>
-            <NavLink
-              to="/profil"
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition ${isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface-2 hover:text-fg'}`
-              }
-            >
-              <Icon name="user" />
-              Profil
-            </NavLink>
-          </li>
-          {session && (
-            <li>
-              <NavLink
-                to="/leaderboard"
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition ${isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface-2 hover:text-fg'}`
-                }
-              >
-                <Icon name="trophy" />
-                Classement
-              </NavLink>
-            </li>
-          )}
         </ul>
         {session && (
           <p className="mt-auto flex items-center gap-2 px-3 text-xs text-muted" aria-live="polite">
@@ -88,20 +97,28 @@ export function Shell() {
       </main>
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-30 transform-gpu border-t border-line bg-surface/90 pb-safe backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 transform-gpu border-t-2 border-line bg-surface/95 pb-safe backdrop-blur-xl md:hidden"
       >
-        <ul className="mx-auto flex max-w-lg">
-          {(session ? NAV.map((n) => (n.to === '/fiches' ? { to: '/leaderboard', label: 'Classement', icon: 'trophy' as IconName } : n)) : NAV).map((n) => (
-            <li key={n.to} className="flex-1">
+        <ul className="mx-auto flex max-w-lg gap-0.5 px-1 pt-1.5 pb-1">
+          {bottom.map((n) => (
+            <li key={n.to} className="min-w-0 flex-1">
               <NavLink
                 to={n.to}
                 end={n.to === '/'}
                 className={({ isActive }) =>
-                  `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${isActive ? 'text-accent' : 'text-muted'}`
+                  `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-[11px] font-extrabold transition-colors ${
+                    isActive ? HUES[n.hue].active : 'border-transparent text-muted'
+                  }`
                 }
               >
-                <Icon name={n.icon} />
-                {n.label}
+                {({ isActive }) => (
+                  <>
+                    <span key={isActive ? 'on' : 'off'} className={`${HUES[n.hue].icon} ${isActive ? 'animate-hop' : 'opacity-85'}`}>
+                      <Icon name={n.icon} size={26} strokeWidth={2.5} />
+                    </span>
+                    <span className="max-w-full truncate">{n.label}</span>
+                  </>
+                )}
               </NavLink>
             </li>
           ))}

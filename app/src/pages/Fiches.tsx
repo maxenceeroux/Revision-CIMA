@@ -5,6 +5,7 @@ import { SubjectPicker } from '../components/SubjectPicker'
 import { useData, useSettings } from '../state/store'
 import { PageHeader, ProgressBar, toneFor } from '../components/ui'
 import { Icon } from '../components/Icon'
+import { Igloo } from '../components/igloo'
 
 export default function Fiches() {
   const data = useData()
@@ -27,12 +28,13 @@ export default function Fiches() {
             <li key={f.chapter}>
               <Link
                 to={`/fiches/${subject.toLowerCase()}/${f.chapter}`}
-                className="flex h-full flex-col rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:border-accent"
+                className="card-3d animate-pop flex h-full flex-col rounded-3xl bg-surface p-4"
+                style={{ animationDelay: `${Math.min(fiches.indexOf(f), 8) * 30}ms` }}
               >
                 <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent-soft font-bold text-accent tabular-nums">{f.chapter}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet-soft text-lg font-black text-violet tabular-nums">{f.chapter}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold leading-snug" lang={shown.lang}>{shown.title}</p>
+                    <p className="font-extrabold leading-snug" lang={shown.lang}>{shown.title}</p>
                     {shown.lang === 'fr' && shown.title !== f.title && (
                       <p className="text-xs text-muted" lang="en">
                         {f.title}
@@ -52,7 +54,12 @@ export default function Fiches() {
           )
         })}
       </ul>
-      {fiches.length === 0 && <p className="text-muted">Aucune fiche {subject} disponible pour l'instant.</p>}
+      {fiches.length === 0 && (
+        <div className="flex flex-col items-center gap-2 py-8 text-center">
+          <Igloo pose="think" size={88} />
+          <p className="text-muted">Aucune fiche {subject} disponible pour l'instant.</p>
+        </div>
+      )}
     </div>
   )
 }

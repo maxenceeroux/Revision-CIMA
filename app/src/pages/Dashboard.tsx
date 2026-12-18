@@ -23,7 +23,9 @@ import {
   type UnseenChapter,
 } from '../lib/insights'
 import { Icon, type IconName } from '../components/Icon'
-import { PageHeader, Panel } from '../components/ui'
+import { buttonClass, CountUp, HUE, IconBadge, PageHeader, Panel, type Hue } from '../components/ui'
+import { Igloo, IglooSays } from '../components/igloo'
+import { gapsLine } from '../lib/iglooLines'
 import { ScoreGauge } from '../components/charts/ScoreGauge'
 import { StackedBar, StackedLegend } from '../components/charts/StackedBar'
 import { ScoreLine } from '../components/charts/ScoreLine'
@@ -70,12 +72,14 @@ export default function Dashboard() {
   const due = v.sections.reduce((n, s) => n + s.due, 0)
   const seen = v.sections.reduce((n, s) => n + s.seen, 0)
   const activeDays = v.days.filter((d) => d.count > 0).length
+  const worst = v.gaps.find((g) => g.accuracy < 0.8)
+  const igloo = gapsLine({ attempts: v.attempts.length, worst: worst ? { topic: tl(worst.topic), accuracy: worst.accuracy } : null })
 
   return (
     <div className="space-y-5">
       <PageHeader title="Progrès" subtitle="Où tu en es sur le P2, et quoi réviser ensuite." />
 
-      {isNew && <Welcome />}
+      {isNew ? <Welcome /> : <IglooSays text={igloo.text} pose={igloo.pose} size={68} className="animate-pop" />}
 
       <Reveal i={0} className="grid gap-4 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
@@ -84,7 +88,7 @@ export default function Dashboard() {
               <h2 className="font-semibold">Score de préparation</h2>
               <p className="text-sm text-muted">Estimation non officielle sur 150, réussite à 100</p>
             </div>
-            <span className="shrink-0 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-semibold text-warn">Estimation</span>
+            <span className="shrink-0 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-extrabold text-warn">Estimation</span>
           </div>
           <div className="mt-3 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
             <ScoreGauge value={v.ready.scaled} label={`Score estimé ${v.ready.scaled} sur 150, seuil 100`} />
@@ -99,7 +103,7 @@ export default function Dashboard() {
                       {p.points.toFixed(0)} / {p.max.toFixed(0)}
                     </span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
+                  <div className="h-3 overflow-hidden rounded-full bg-surface-2 ring-1 ring-line ring-inset">
                     <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${p.mastery * 100}%` }} />
                   </div>
                 </li>
@@ -113,10 +117,10 @@ export default function Dashboard() {
         </Panel>
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-2">
-          <Tile icon="flame" tone="text-warn" label="Série" value={`${v.streak} j`} hint={v.best ? `record ${v.best} j` : 'commence aujourd’hui'} />
-          <Tile icon="repeat" tone="text-accent" label="Dues aujourd’hui" value={String(due)} hint={due ? 'à réviser' : 'rien en retard'} to={due ? '/deck?review=1' : undefined} />
-          <Tile icon="timer" tone="text-ok" label="Temps total" value={formatDuration(v.time)} hint={`${formatDuration(v.time7)} sur 7 j`} />
-          <Tile icon="cards" tone="text-fg" label="Cartes vues" value={`${seen}`} hint={`sur ${p2.length}`} />
+          <Tile icon="flame" hue="warn" label="Série" value={<CountUp value={v.streak} format={(n) => `${n} j`} />} hint={v.best ? `record ${v.best} j` : 'commence aujourd’hui'} />
+          <Tile icon="repeat" hue="accent" label="Dues aujourd’hui" value={<CountUp value={due} />} hint={due ? 'à réviser' : 'rien en retard'} to={due ? '/deck?review=1' : undefined} />
+          <Tile icon="timer" hue="ok" label="Temps total" value={formatDuration(v.time)} hint={`${formatDuration(v.time7)} sur 7 j`} />
+          <Tile icon="cards" hue="blue" label="Cartes vues" value={<CountUp value={seen} />} hint={`sur ${p2.length}`} />
         </div>
       </Reveal>
 
@@ -125,16 +129,16 @@ export default function Dashboard() {
           <SectionTitle title="Maîtrise par section" right={<StackedLegend />} />
           <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {v.sections.map((s) => (
-              <li key={s.section} className="rounded-2xl border border-line p-4">
+              <li key={s.section} className="rounded-2xl border-2 border-line p-4">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft font-bold text-accent">{s.section}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft font-black text-accent">{s.section}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium leading-snug" title={sectionLabelEn('P2', s.section)}>
                       {sectionLabel('P2', s.section)}
                     </p>
                     <p className="text-xs text-muted">Poids examen {Math.round(s.weight * 100)} %</p>
                   </div>
-                  <span className="text-lg font-bold tabular-nums">{pct(s.ratio)}</span>
+                  <span className="text-lg font-black tabular-nums">{pct(s.ratio)}</span>
                 </div>
                 <div className="mt-3">
                   <StackedBar total={s.total} mastered={s.mastered} seen={s.seen} label={`Section ${s.section} : ${pct(s.ratio)} maîtrisé`} />
@@ -146,7 +150,7 @@ export default function Dashboard() {
                   <span>{s.mastered} maîtrisées</span>
                   <span>{s.toReview} à revoir</span>
                   {s.due > 0 && <span className="font-semibold text-accent">{s.due} dues</span>}
-                  <Link to={`/deck?sec=${s.section}`} className="-my-2 ml-auto inline-flex min-h-10 items-center px-2 font-semibold text-accent hover:underline">
+                  <Link to={`/deck?sec=${s.section}`} className="-my-2 ml-auto inline-flex min-h-11 items-center px-2 font-extrabold text-accent hover:underline">
                     Réviser
                   </Link>
                 </div>
@@ -205,8 +209,8 @@ export default function Dashboard() {
           ) : (
             <ol className="mt-3 space-y-2">
               {v.weak.map((w, i) => (
-                <li key={`${w.chapter}-${w.topic}`} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bad-soft text-sm font-bold text-bad">{i + 1}</span>
+                <li key={`${w.chapter}-${w.topic}`} className="flex items-center gap-3 rounded-2xl border-2 border-line p-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-bad-soft text-sm font-black text-bad">{i + 1}</span>
                   <div className="min-w-0 flex-1">
                     <p className="break-words text-sm font-medium leading-snug [overflow-wrap:anywhere]">{tl(w.topic)}</p>
                     <p className="text-xs text-muted">
@@ -215,7 +219,7 @@ export default function Dashboard() {
                   </div>
                   <Link
                     to={`/deck?${new URLSearchParams({ ch: String(w.chapter), topic: w.topic })}`}
-                    className="inline-flex min-h-10 shrink-0 items-center rounded-xl bg-accent px-3 text-sm font-semibold text-accent-fg transition hover:brightness-110"
+                    className={buttonClass('primary', 'min-h-11 shrink-0 px-3 text-sm')}
                   >
                     Réviser ça
                   </Link>
@@ -233,7 +237,7 @@ export default function Dashboard() {
               v.sure.items.length > 0 ? (
                 <Link
                   to={`/deck?ids=${v.sure.items.map((m) => encodeURIComponent(m.card_id)).join(',')}`}
-                  className="inline-flex min-h-10 items-center rounded-xl bg-accent px-3 text-sm font-semibold text-accent-fg transition hover:brightness-110"
+                  className={buttonClass('primary', 'min-h-11 px-3 text-sm')}
                 >
                   Réviser ça
                 </Link>
@@ -255,7 +259,7 @@ export default function Dashboard() {
                   const c = CARD_BY_ID.get(m.card_id)
                   return (
                     <li key={m.card_id}>
-                      <Link to={`/deck?ids=${encodeURIComponent(m.card_id)}`} className="flex items-start gap-3 rounded-2xl border border-line p-3 transition hover:border-accent">
+                      <Link to={`/deck?ids=${encodeURIComponent(m.card_id)}`} className="card-3d flex items-start gap-3 rounded-2xl p-3">
                         <span className={`mt-0.5 size-2.5 shrink-0 rounded-full ${m.fixed ? 'bg-ok' : 'bg-bad'}`} aria-hidden="true" />
                         <div className="min-w-0 flex-1">
                           <p className="line-clamp-2 text-sm">{c ? excerpt(c.question) : m.card_id}</p>
@@ -287,7 +291,9 @@ export default function Dashboard() {
           ) : (
             <>
               <div className="mt-3 flex items-baseline gap-3">
-                <span className="text-3xl font-bold tabular-nums">{v.trend[v.trend.length - 1].scaled}</span>
+                <span className="text-3xl font-black">
+                  <CountUp value={v.trend[v.trend.length - 1].scaled} />
+                </span>
                 <span className="text-sm text-muted">dernier score · {pct(v.trend[v.trend.length - 1].pct)} de bonnes réponses</span>
               </div>
               <div className="mt-2">
@@ -301,7 +307,7 @@ export default function Dashboard() {
                     <Link
                       key={p.id}
                       to={`/examen/resultat/${p.id}`}
-                      className={`inline-flex min-h-8 items-center rounded-full px-3 text-xs font-semibold ${p.passed ? 'bg-ok-soft text-ok' : 'bg-surface-2 text-muted'}`}
+                      className={`inline-flex min-h-11 items-center rounded-full px-3 text-xs font-extrabold ${p.passed ? 'bg-ok-soft text-ok' : 'bg-surface-2 text-muted'}`}
                     >
                       {new Date(p.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · {p.scaled}
                     </Link>
@@ -360,9 +366,9 @@ function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }
                 <Link
                   to={`/deck?${new URLSearchParams({ topic: g.topic })}`}
                   aria-label={`Réviser ce thème : ${tl(g.topic)}`}
-                  className="inline-flex min-h-10 shrink-0 items-center rounded-xl border border-line px-3 text-sm font-semibold text-accent transition hover:border-accent"
+                  className={buttonClass('secondary', 'min-h-11 shrink-0 px-3 text-sm text-accent')}
                 >
-                  Réviser ce thème
+                  Réviser
                 </Link>
               </li>
             ))}
@@ -372,7 +378,7 @@ function TopicGaps({ gaps, className }: { gaps: TopicGap[]; className?: string }
               type="button"
               aria-expanded={all}
               onClick={() => setAll(!all)}
-              className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline"
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-extrabold text-accent hover:underline"
             >
               {all ? 'Afficher moins' : `Afficher les ${gaps.length} thèmes`}
             </button>
@@ -412,7 +418,12 @@ function UnseenChapters({ unseen, className }: { unseen: UnseenChapter[]; classN
 
 function Reveal({ i, className, children }: { i: number; className?: string; children: ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.3 }} className={className}>
+    <motion.div
+      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ delay: i * 0.05, type: 'spring', stiffness: 520, damping: 26 }}
+      className={className}
+    >
       {children}
     </motion.div>
   )
@@ -422,7 +433,7 @@ function SectionTitle({ title, subtitle, right }: { title: string; subtitle?: st
   return (
     <div className="flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="text-lg font-black">{title}</h2>
         {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {right}
@@ -430,24 +441,26 @@ function SectionTitle({ title, subtitle, right }: { title: string; subtitle?: st
   )
 }
 
-function Tile({ icon, tone, label, value, hint, to }: { icon: IconName; tone: string; label: string; value: string; hint: string; to?: string }) {
+function Tile({ icon, hue, label, value, hint, to }: { icon: IconName; hue: Hue; label: string; value: ReactNode; hint: string; to?: string }) {
   const body = (
     <>
-      <Icon name={icon} size={20} className={tone} />
+      <IconBadge hue={hue} size="sm">
+        <Icon name={icon} size={20} strokeWidth={2.5} />
+      </IconBadge>
       <div>
-        <p className="text-2xl font-bold tabular-nums">{value}</p>
-        <p className="text-xs font-medium">{label}</p>
+        <p className={`text-2xl font-black tabular-nums ${HUE[hue].text}`}>{value}</p>
+        <p className="text-xs font-extrabold">{label}</p>
         <p className="text-xs text-muted">{hint}</p>
       </div>
     </>
   )
-  const cls = 'flex min-h-28 flex-col justify-between gap-2 rounded-3xl border border-line bg-surface p-4 shadow-card'
+  const cls = 'flex min-h-28 flex-col justify-between gap-2 rounded-3xl bg-surface p-4'
   return to ? (
-    <Link to={to} className={`${cls} transition hover:border-accent`}>
+    <Link to={to} className={`card-3d ${cls}`}>
       {body}
     </Link>
   ) : (
-    <div className={cls}>{body}</div>
+    <div className={`${cls} border-2 border-line shadow-card`}>{body}</div>
   )
 }
 
@@ -455,17 +468,18 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="text-lg font-bold tabular-nums">{value}</dd>
+      <dd className="text-lg font-black tabular-nums">{value}</dd>
     </div>
   )
 }
 
 function Empty({ text, action }: { text: string; action?: { to: string; label: string } }) {
   return (
-    <div className="mt-3 rounded-2xl border border-dashed border-line p-5 text-center">
+    <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-5 text-center">
+      <Igloo pose="sleep" size={56} />
       <p className="text-sm text-muted">{text}</p>
       {action && (
-        <Link to={action.to} className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-accent-fg">
+        <Link to={action.to} className={buttonClass('primary', 'mt-1 min-h-11 px-4 text-sm')}>
           {action.label}
         </Link>
       )}
@@ -475,21 +489,20 @@ function Empty({ text, action }: { text: string; action?: { to: string; label: s
 
 function Welcome() {
   return (
-    <Panel className="bg-accent-soft">
-      <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-fg">
-          <Icon name="chart" />
-        </span>
+    <Panel className="border-brand/40 bg-accent-soft">
+      <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
+        <Igloo pose="wave" size={96} />
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold">Ton tableau de bord se remplit en révisant</h2>
+          <h2 className="text-lg font-black">Ton tableau de bord se remplit en révisant</h2>
           <p className="mt-1 text-sm text-muted">
-            Score de préparation, points faibles et historique apparaissent dès tes premières cartes. Commence par une session courte.
+            Score de préparation, points faibles et historique apparaissent dès tes premières cartes. Igloo te dira où creuser. Commence par une session
+            courte.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link to="/deck?mix=1" className="inline-flex min-h-11 items-center rounded-2xl bg-accent px-4 font-semibold text-accent-fg">
+          <div className="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
+            <Link to="/deck?mix=1" className={buttonClass('primary', 'min-h-11 px-4')}>
               Première session
             </Link>
-            <Link to="/reviser" className="inline-flex min-h-11 items-center rounded-2xl border border-line bg-surface px-4 font-semibold">
+            <Link to="/reviser" className={buttonClass('secondary', 'min-h-11 px-4')}>
               Choisir un chapitre
             </Link>
           </div>

@@ -2,7 +2,7 @@ import { useEffect, useId, useState, type InputHTMLAttributes, type ReactNode } 
 import { checkUsername, DAILY_GOALS, normalizeUsername, passwordStrength, USERNAME_RULES, validateUsername, type DailyGoal } from '../../lib/profile'
 
 export const inputClass =
-  'mt-1.5 block min-h-12 w-full rounded-2xl border border-line bg-surface px-4 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-bad'
+  'mt-1.5 block min-h-12 w-full rounded-2xl border-2 border-line bg-surface-2/60 px-4 text-base font-bold text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none focus:bg-surface focus:ring-4 focus:ring-accent/20 aria-[invalid=true]:border-bad'
 
 /** Champ texte labellisé avec aide / erreur reliées par aria-describedby. */
 export function Field({
@@ -16,7 +16,7 @@ export function Field({
   const hintId = `${id}-hint`
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium">
+      <label htmlFor={id} className="block text-sm font-extrabold">
         {label}
       </label>
       <input id={id} {...rest} aria-invalid={error ? true : undefined} aria-describedby={hint || error ? hintId : undefined} className={`${inputClass} ${rest.className ?? ''}`} />
@@ -74,7 +74,7 @@ export function UsernameField({ value, onChange, selfId, current }: { value: str
   const tone = status === 'invalid' || status === 'taken' ? 'text-bad' : status === 'available' ? 'text-ok' : 'text-muted'
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium">
+      <label htmlFor={id} className="block text-sm font-extrabold">
         Pseudo <span className="font-normal text-muted">(affiché au classement)</span>
       </label>
       <div className="relative">
@@ -116,7 +116,7 @@ export function StrengthMeter({ password }: { password: string }) {
     <div className="mt-2" aria-live="polite">
       <div className="flex gap-1" aria-hidden="true">
         {[1, 2, 3, 4].map((i) => (
-          <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= s.score ? color : 'bg-surface-2'}`} />
+          <span key={i} className={`h-2 flex-1 rounded-full transition-colors ${i <= s.score ? color : 'bg-surface-2'}`} />
         ))}
       </div>
       <p className={`mt-1 text-xs ${text}`}>Force : {s.label}</p>
@@ -141,7 +141,7 @@ export function PasswordField({
   const [show, setShow] = useState(false)
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium">
+      <label htmlFor={id} className="block text-sm font-extrabold">
         {label}
       </label>
       <div className="relative">
@@ -180,7 +180,7 @@ export function PasswordField({
 export function GoalPicker({ value, onChange, legend = 'Objectif quotidien' }: { value: DailyGoal; onChange: (v: DailyGoal) => void; legend?: string }) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">{legend}</legend>
+      <legend className="text-sm font-extrabold">{legend}</legend>
       <div className="mt-2 grid grid-cols-5 gap-2">
         {DAILY_GOALS.map((g) => {
           const active = g === value
@@ -191,8 +191,8 @@ export function GoalPicker({ value, onChange, legend = 'Objectif quotidien' }: {
               aria-pressed={active}
               aria-label={`${g} minutes par jour`}
               onClick={() => onChange(g)}
-              className={`flex min-h-14 flex-col items-center justify-center rounded-2xl border text-sm font-semibold transition ${
-                active ? 'border-accent bg-accent text-accent-fg shadow-card' : 'border-line bg-surface text-fg hover:bg-surface-2'
+              className={`press-3d flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 text-base font-black [--edge-h:3px] ${
+                active ? 'edge-accent border-transparent bg-accent text-accent-fg' : 'border-line bg-surface text-fg'
               }`}
             >
               {g}

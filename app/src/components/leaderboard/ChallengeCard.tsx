@@ -10,7 +10,7 @@ export function ChallengeCard({ challenge }: { challenge: ClassChallenge | null 
   return (
     <Panel className="overflow-hidden">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-semibold">🤝 Défi de classe</h2>
+        <h2 className="text-lg font-black">🤝 Défi de classe</h2>
         <p className="text-sm text-muted tabular-nums">
           <strong className="text-fg">{v.done}</strong> / {v.target} bonnes réponses
         </p>

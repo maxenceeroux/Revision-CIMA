@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { Button } from '../ui'
+import { Igloo } from '../igloo'
 import { Icon } from '../Icon'
 import { CardDemo, ExamFacts, InstallGuide, SpacingDemo } from './illustrations'
 
@@ -110,11 +111,12 @@ export function OnboardingCarousel({ onDone }: { onDone: () => void }) {
       aria-label="Découverte de l’application"
     >
       <div className="mx-auto flex w-full max-w-md items-center justify-between px-4 pt-3">
-        <span className="text-sm font-medium tabular-nums text-muted">
+        <span className="flex items-center gap-2 text-sm font-extrabold tabular-nums text-muted">
+          <Igloo pose={last ? 'party' : 'idle'} size={40} />
           {index + 1} / {SLIDES.length}
         </span>
         {!last && (
-          <button type="button" onClick={onDone} className="min-h-11 rounded-full px-4 text-sm font-semibold text-muted hover:bg-surface-2">
+          <button type="button" onClick={onDone} className="min-h-11 rounded-2xl px-4 text-sm font-black tracking-wide text-muted uppercase hover:bg-surface-2">
             Passer
           </button>
         )}
@@ -144,7 +146,7 @@ export function OnboardingCarousel({ onDone }: { onDone: () => void }) {
           >
             <div className="flex min-h-48 w-full items-center justify-center">{slide.visual}</div>
             <div className="flex max-w-sm flex-col gap-3">
-              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
+              <h1 ref={headingRef} tabIndex={-1} className="text-[28px] leading-tight font-black tracking-tight outline-none">
                 {slide.title}
               </h1>
               <div className="leading-relaxed text-muted">{slide.body}</div>
@@ -154,7 +156,7 @@ export function OnboardingCarousel({ onDone }: { onDone: () => void }) {
       </div>
 
       <div className="mx-auto flex w-full max-w-md flex-col items-center gap-5 px-6 pb-6 pt-2">
-        <div className="flex gap-1">
+        <div className="flex">
           {SLIDES.map((s, i) => (
             <button
               key={s.title}
@@ -162,9 +164,9 @@ export function OnboardingCarousel({ onDone }: { onDone: () => void }) {
               onClick={() => go(i)}
               aria-label={`Écran ${i + 1} : ${s.title}`}
               aria-current={i === index ? 'step' : undefined}
-              className="grid size-6 place-items-center"
+              className="grid h-11 min-w-11 place-items-center"
             >
-              <span className={`h-2 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-accent' : 'w-2 bg-line'}`} />
+              <span className={`h-3 rounded-full transition-all duration-300 ${i === index ? 'w-8 bg-accent' : 'w-3 bg-line-strong'}`} />
             </button>
           ))}
         </div>

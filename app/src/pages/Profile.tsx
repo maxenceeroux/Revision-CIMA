@@ -5,7 +5,7 @@ import { useData } from '../state/store'
 import { streak } from '../lib/stats'
 import { countBadges, loadImage, removeAvatar, updateProfile, uploadAvatar, type DailyGoal } from '../lib/profile'
 import { Avatar } from '../components/Avatar'
-import { Button, PageHeader, Panel } from '../components/ui'
+import { Button, CountUp, HUE, IconBadge, PageHeader, Panel, type Hue } from '../components/ui'
 import { Icon, type IconName } from '../components/Icon'
 import { Dialog } from '../components/Dialog'
 import { Field, GoalPicker, UsernameField, useUsernameCheck } from '../components/profile/fields'
@@ -15,11 +15,15 @@ import { DELETE_CONFIRM_WORD, isDeleteConfirmed } from '../lib/account'
 
 type Img = (ImageBitmap | HTMLImageElement) & { width: number; height: number }
 
-function Stat({ icon, label, value }: { icon: IconName; label: string; value: string }) {
+function Stat({ icon, hue, label, value }: { icon: IconName; hue: Hue; label: string; value: number }) {
   return (
-    <div className="rounded-2xl bg-surface-2 p-3 text-center">
-      <Icon name={icon} size={20} className="mx-auto text-accent" />
-      <dd className="mt-1 text-xl font-bold tabular-nums">{value}</dd>
+    <div className="flex flex-col items-center rounded-2xl border-2 border-line p-3 text-center">
+      <IconBadge hue={hue} size="sm">
+        <Icon name={icon} size={20} strokeWidth={2.5} />
+      </IconBadge>
+      <dd className={`mt-1.5 text-2xl font-black ${HUE[hue].text}`}>
+        <CountUp value={value} format={(n) => n.toLocaleString('fr-FR')} />
+      </dd>
       <dt className="text-xs text-muted">{label}</dt>
     </div>
   )
@@ -33,9 +37,9 @@ function QuickStats({ badges }: { badges: number | null }) {
   }, [attempts])
   return (
     <dl className={`grid gap-2 ${badges === null ? 'grid-cols-2' : 'grid-cols-3'}`}>
-      <Stat icon="flame" label={s.streak > 1 ? 'jours de série' : 'jour de série'} value={String(s.streak)} />
-      <Stat icon="bolt" label="XP total" value={s.xp.toLocaleString('fr-FR')} />
-      {badges !== null && <Stat icon="trophy" label={badges > 1 ? 'badges' : 'badge'} value={String(badges)} />}
+      <Stat icon="flame" hue="warn" label={s.streak > 1 ? 'jours de série' : 'jour de série'} value={s.streak} />
+      <Stat icon="bolt" hue="accent" label="XP total" value={s.xp} />
+      {badges !== null && <Stat icon="trophy" hue="violet" label={badges > 1 ? 'badges' : 'badge'} value={badges} />}
     </dl>
   )
 }
@@ -94,11 +98,11 @@ function AvatarEditor() {
       </div>
       <input ref={input} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => void pick(e)} />
       <div className="mt-3 flex gap-1">
-        <Button variant="ghost" className="min-h-10 px-3 text-sm" onClick={() => input.current?.click()}>
+        <Button variant="ghost" className="min-h-11 px-3 text-sm" onClick={() => input.current?.click()}>
           {avatarUrl ? 'Changer la photo' : 'Ajouter une photo'}
         </Button>
         {avatarUrl && (
-          <Button variant="ghost" className="min-h-10 px-3 text-sm text-muted" onClick={() => void remove()} disabled={busy}>
+          <Button variant="ghost" className="min-h-11 px-3 text-sm text-muted" onClick={() => void remove()} disabled={busy}>
             Retirer
           </Button>
         )}
@@ -173,7 +177,7 @@ function SecurityPanel() {
   const [done, setDone] = useState(false)
   return (
     <Panel>
-      <h2 className="font-semibold">Sécurité</h2>
+      <h2 className="text-lg font-black">Sécurité</h2>
       <p className="mt-1 text-sm text-muted">Choisis un nouveau mot de passe (8 caractères minimum). Il remplace l’ancien sur tous tes appareils.</p>
       {done && (
         <p role="status" className="mt-3 rounded-xl bg-ok-soft px-3 py-2 text-sm text-ok">
@@ -239,7 +243,7 @@ function DangerZone() {
 
   return (
     <section className="rounded-3xl border border-bad/40 bg-surface p-5 shadow-card" aria-labelledby="danger-title">
-      <h2 id="danger-title" className="font-semibold text-bad">
+      <h2 id="danger-title" className="text-lg font-black text-bad">
         Zone danger
       </h2>
       <p className="mt-1 text-sm text-muted">
@@ -276,7 +280,7 @@ function DangerZone() {
                 spellCheck={false}
                 autoFocus
                 aria-describedby={error ? 'delete-error' : undefined}
-                className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-surface px-4 font-mono tracking-wider text-fg"
+                className="mt-2 min-h-12 w-full rounded-2xl border-2 border-line bg-surface px-4 font-mono tracking-wider text-fg"
               />
             </label>
             {error && (
@@ -318,7 +322,7 @@ function GuestProfile() {
         </Link>
       </Panel>
       <Panel>
-        <h2 className="mb-3 font-semibold">Mes stats</h2>
+        <h2 className="mb-3 text-lg font-black">Mes stats</h2>
         <QuickStats badges={null} />
       </Panel>
     </div>
@@ -370,14 +374,14 @@ export default function Profile() {
           </Panel>
 
           <Panel>
-            <h2 className="mb-4 font-semibold">Mes infos</h2>
+            <h2 className="mb-4 text-lg font-black">Mes infos</h2>
             <ProfileForm />
           </Panel>
 
           <SecurityPanel />
 
           <Panel>
-            <h2 className="font-semibold">Compte</h2>
+            <h2 className="text-lg font-black">Compte</h2>
             <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
               <dt className="text-muted">Email</dt>
               <dd className="truncate font-medium">{session.user.email}</dd>

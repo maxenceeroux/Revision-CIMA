@@ -5,7 +5,8 @@ import { sectionsOf, subjectConfig, useSubject } from '../lib/subjects'
 import { SubjectPicker } from '../components/SubjectPicker'
 import { useData } from '../state/store'
 import { loadRunning, saveRunning, uuid } from '../state/exam'
-import { Button, PageHeader, Panel } from '../components/ui'
+import { Button, buttonClass, IconBadge, PageHeader, Panel, type Hue } from '../components/ui'
+import { Igloo } from '../components/igloo'
 import { Icon } from '../components/Icon'
 
 export default function ExamHome() {
@@ -27,7 +28,7 @@ export default function ExamHome() {
             Le {cfg.name} est un cas rédigé de 3 heures corrigé par un humain : pas de QCM. Entraîne-toi sur des exercices chronométrés avec
             barème et réponse modèle.
           </p>
-          <Link to="/mcs" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-accent-fg">
+          <Link to="/mcs" className={buttonClass('primary', 'mt-4 w-full')}>
             <Icon name="timer" /> Entraînement MCS
           </Link>
         </Panel>
@@ -64,10 +65,10 @@ export default function ExamHome() {
       {picker}
       <Panel>
         <ul className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
-          <Fact icon="timer" label="Durée" value={`${fmt.minutes} min`} />
-          <Fact icon="cards" label="Questions" value={String(n)} />
-          <Fact icon="flag" label="Navigation" value="libre + drapeaux" />
-          <Fact icon="calc" label="Outils" value={tools} />
+          <Fact icon="timer" hue="bad" label="Durée" value={`${fmt.minutes} min`} />
+          <Fact icon="cards" hue="blue" label="Questions" value={String(n)} />
+          <Fact icon="flag" hue="violet" label="Navigation" value="libre + drapeaux" />
+          <Fact icon="calc" hue="ok" label="Outils" value={tools} />
         </ul>
         <p className="mt-4 text-sm text-muted">
           Tirage par section (blueprint 2026-27) : {sectionsOf(subject).map((s) => `${s} ${quotas[s] ?? 0}`).join(' · ')}. Aucun feedback pendant
@@ -96,11 +97,14 @@ export default function ExamHome() {
       </Panel>
 
       <section aria-labelledby="hist">
-        <h2 id="hist" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h2 id="hist" className="mb-3 text-sm font-black tracking-wider text-muted uppercase">
           Historique
         </h2>
         {history.length === 0 ? (
-          <p className="text-muted">Aucun examen blanc pour l'instant.</p>
+          <div className="flex items-center gap-3 rounded-3xl border-2 border-dashed border-line p-4">
+            <Igloo pose="think" size={64} />
+            <p className="text-muted">Aucun examen blanc pour l'instant. Igloo t'attend pour le premier !</p>
+          </div>
         ) : (
           <ul className="space-y-2">
             {history.map((e) => {
@@ -108,12 +112,12 @@ export default function ExamHome() {
               const scaled = estimateScaled(e.correct, e.total)
               return (
                 <li key={e.id}>
-                  <Link to={`/examen/resultat/${e.id}`} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 hover:border-accent">
-                    <span className={`grid size-12 place-items-center rounded-2xl font-bold tabular-nums ${scaled >= PASS_SCALED ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad'}`}>
+                  <Link to={`/examen/resultat/${e.id}`} className="card-3d flex items-center gap-4 rounded-2xl bg-surface p-4">
+                    <span className={`grid size-12 place-items-center rounded-2xl font-black tabular-nums ${scaled >= PASS_SCALED ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad'}`}>
                       {Math.round(pct * 100)}%
                     </span>
                     <div className="flex-1">
-                      <p className="font-semibold">
+                      <p className="font-extrabold">
                         {e.correct}/{e.total} · ≈ {scaled}/150
                       </p>
                       <p className="text-sm text-muted">
@@ -133,12 +137,14 @@ export default function ExamHome() {
   )
 }
 
-function Fact({ icon, label, value }: { icon: 'timer' | 'cards' | 'flag' | 'calc'; label: string; value: string }) {
+function Fact({ icon, hue, label, value }: { icon: 'timer' | 'cards' | 'flag' | 'calc'; hue: Hue; label: string; value: string }) {
   return (
-    <li className="rounded-2xl bg-surface-2 p-3">
-      <Icon name={icon} size={18} className="text-accent" />
-      <p className="mt-1 text-xs text-muted">{label}</p>
-      <p className="font-semibold">{value}</p>
+    <li className="rounded-2xl border-2 border-line p-3">
+      <IconBadge hue={hue} size="sm">
+        <Icon name={icon} size={20} strokeWidth={2.5} />
+      </IconBadge>
+      <p className="mt-2 text-xs text-muted">{label}</p>
+      <p className="font-extrabold">{value}</p>
     </li>
   )
 }

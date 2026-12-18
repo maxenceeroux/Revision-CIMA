@@ -15,7 +15,7 @@ export function SubjectPicker({
   subjects?: SubjectId[]
 }) {
   return (
-    <div role="radiogroup" aria-label="Matière" className="flex gap-2 overflow-x-auto pb-1">
+    <div role="radiogroup" aria-label="Matière" className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-0.5 pb-2 [scrollbar-width:none]">
       {subjects.map((id) => {
         const s = SUBJECTS[id]
         const active = id === value
@@ -27,8 +27,8 @@ export function SubjectPicker({
             aria-checked={active}
             title={s.name}
             onClick={() => onChange(id)}
-            className={`flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${
-              active ? 'border-transparent text-white shadow-card' : 'border-line bg-surface text-fg hover:bg-surface-2'
+            className={`press-3d flex min-h-11 shrink-0 items-center gap-2 rounded-2xl border-2 px-4 text-sm font-black [--edge-h:3px] ${
+              active ? 'border-black/10 text-white [--edge-c:rgb(0_0_0/0.28)]' : 'border-line bg-surface text-fg'
             }`}
             style={active ? { backgroundColor: s.color } : undefined}
           >
