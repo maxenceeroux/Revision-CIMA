@@ -9,7 +9,8 @@ import { questionCard, type LessonQuestion } from '../../lib/lessons'
 import { haptic } from '../../lib/haptics'
 import { ActionBar, BigButton, Kbd, LIcon, pick, useEnter } from './kit'
 
-export type QuestionKind = 'pretest' | 'check' | 'case' | 'quiz'
+/** `test` : test de passage, ni explication ni aide en français après la réponse (juste / faux + bonne réponse). */
+export type QuestionKind = 'pretest' | 'check' | 'case' | 'quiz' | 'test'
 
 const PRAISE = ['Bravo !', 'Exactement !', 'Bien vu !', 'Parfait !', 'Excellent !']
 
@@ -77,6 +78,7 @@ export function QuestionStep({
   const expl = pick(lang, q.explanation_en, q.explanation_fr)
   const other = fr ? (q.explanation_fr ? q.explanation_en : '') : q.explanation_fr
   const pretest = kind === 'pretest'
+  const test = kind === 'test'
   const tone = !revealed ? 'none' : result ? 'ok' : pretest ? 'info' : 'bad'
 
   return (
@@ -125,10 +127,10 @@ export function QuestionStep({
             >
               <p className={`flex items-center gap-2 text-lg font-bold ${result ? 'text-ok' : pretest ? 'text-accent' : 'text-bad'}`}>
                 {result ? <Icon name="check" /> : pretest ? <LIcon name="bulb" /> : <Icon name="close" />}
-                {result ? praise : pretest ? 'Bien essayé ! Voici la réponse.' : 'Pas tout à fait. On retient :'}
+                {test ? (result ? 'Bonne réponse' : 'Réponse incorrecte') : result ? praise : pretest ? 'Bien essayé ! Voici la réponse.' : 'Pas tout à fait. On retient :'}
               </p>
-              {expl && <Markdown className="text-[15px]">{expl}</Markdown>}
-              {other && (
+              {!test && expl && <Markdown className="text-[15px]">{expl}</Markdown>}
+              {!test && other && (
                 <details className="text-sm text-muted">
                   <summary className="cursor-pointer font-semibold">{fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}</summary>
                   <Markdown className="pt-1">{other}</Markdown>

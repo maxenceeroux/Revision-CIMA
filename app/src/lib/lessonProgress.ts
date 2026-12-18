@@ -15,7 +15,7 @@ import {
   subscribeSettings,
   updateSettings,
 } from '../state/store'
-import { findLesson, mergeResult, type LessonResult, type ProgressMap } from './lessons'
+import { findLesson, isTestedOut, mergeResult, type LessonResult, type ProgressMap } from './lessons'
 
 export interface ResumePoint {
   lessonId: string
@@ -115,6 +115,53 @@ export function completeLesson(id: string, result: LessonResult): void {
   }
 }
 
+/**
+ * Test de passage réussi : écrit les leçons validées « par test » (cf. lib/placement.ts) avec le même
+ * mécanisme que les leçons jouées (store local puis lesson_progress). Une leçon déjà faite n'est jamais
+ * réécrite. Retourne les ids réellement écrits.
+ */
+export function testOutLessons(results: Record<string, LessonResult>): string[] {
+  const d = current()
+  const written: string[] = []
+  for (const [id, r] of Object.entries(results)) {
+    if (getData().lessons[id]?.done) continue
+    putLessonResult(id, r)
+    written.push(id)
+  }
+  if (written.some((id) => d.resume[id])) {
+    const next = { ...d.resume }
+    for (const id of written) delete next[id]
+    saveResumeMap(next)
+  }
+  return written
+}
+
+/* Échecs au test de passage : locaux à l'appareil (délai de réessai), comme les points de reprise. */
+const placementKey = (uid: string) => `cima:v1:${uid}:placement-fails`
+const placementId = (subject: string, chapter: number) => `${subject.toUpperCase()}:${chapter}`
+
+function readPlacementFails(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(placementKey(currentUser()))
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {}
+  } catch {
+    return {}
+  }
+}
+
+/** Date (ISO) du dernier échec au test de ce chapitre, null si aucun. */
+export function placementFailedAt(subject: string, chapter: number): string | null {
+  return readPlacementFails()[placementId(subject, chapter)] ?? null
+}
+
+export function recordPlacementFailure(subject: string, chapter: number, at = new Date().toISOString()): void {
+  try {
+    localStorage.setItem(placementKey(currentUser()), JSON.stringify({ ...readPlacementFails(), [placementId(subject, chapter)]: at }))
+  } catch {
+    /* stockage indisponible : pas de délai de réessai */
+  }
+}
+
 export function saveResume(p: ResumePoint): void {
   const d = current()
   saveResumeMap({ ...d.resume, [p.lessonId]: p })
@@ -132,11 +179,11 @@ export function setLastSubject(s: string): void {
   if (getSettings().learnSubject !== s) updateSettings({ learnSubject: s })
 }
 
-/** Leçons terminées aujourd'hui (pour la session du jour). */
+/** Leçons terminées aujourd'hui (pour la session du jour), hors leçons validées par test. */
 export function lessonsDoneOn(progress: ProgressMap, day: Date): string[] {
   const k = day.toDateString()
   return Object.entries(progress)
-    .filter(([, r]) => r.done && r.completed_at && new Date(r.completed_at).toDateString() === k)
+    .filter(([, r]) => r.done && !isTestedOut(r) && r.completed_at && new Date(r.completed_at).toDateString() === k)
     .map(([id]) => id)
 }
 

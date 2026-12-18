@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
 import { recordLessonAnswer, useSettings } from '../../state/store'
@@ -10,6 +10,8 @@ import { WorkedStep } from '../../components/lesson/WorkedStep'
 import { ConceptStep, RecapStep } from '../../components/lesson/InfoSteps'
 import { EndScreen } from '../../components/lesson/EndScreen'
 import { LangSwitch, pick } from '../../components/lesson/kit'
+import { Blocked, Overlay } from '../../components/lesson/Screens'
+import { placementPath } from '../../lib/placement'
 import {
   findLesson,
   isUnlocked,
@@ -88,7 +90,14 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     return <Blocked title="Leçon introuvable" text="Cette leçon n’existe pas ou plus." />
   }
   if (!isUnlocked(ref.lesson.id, progress.lessons) && !progress.lessons[ref.lesson.id]?.done) {
-    return <Blocked title="Leçon verrouillée" text="Termine d’abord les leçons précédentes du parcours." subject={ref.subject} />
+    return (
+      <Blocked
+        title="Leçon verrouillée"
+        text="Termine d’abord les leçons précédentes du parcours, ou prouve que tu connais déjà ce chapitre."
+        subject={ref.subject}
+        action={{ to: placementPath(ref.subject, ref.chapter), label: 'Passer ce chapitre par un test' }}
+      />
+    )
   }
 
   const lesson = ref.lesson
@@ -276,28 +285,5 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
         </motion.div>
       </AnimatePresence>
     </Overlay>
-  )
-}
-
-/** Plein écran au-dessus de la navigation du Shell. */
-function Overlay({ children }: { children: ReactNode }) {
-  return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-bg pt-safe">
-      <div className="flex min-h-full flex-col px-4 md:px-8">{children}</div>
-    </div>
-  )
-}
-
-function Blocked({ title, text, subject }: { title: string; text: string; subject?: string }) {
-  return (
-    <div className="grid min-h-[60vh] place-items-center text-center">
-      <div className="space-y-3">
-        <h1 className="text-2xl font-bold">{title}</h1>
-        <p className="text-muted">{text}</p>
-        <Link to={subject ? `/apprendre/${subject.toLowerCase()}` : '/apprendre'} className="inline-flex min-h-12 items-center rounded-2xl bg-accent px-5 font-semibold text-accent-fg">
-          Voir le parcours
-        </Link>
-      </div>
-    </div>
   )
 }

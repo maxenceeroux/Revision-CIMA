@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { Icon } from '../Icon'
 import { lessonPath, type PathChapter } from '../../lib/lessons'
+import { placementPath } from '../../lib/placement'
 import { LIcon, Stars } from './kit'
 import { chapterTitle, chapterTitleFr } from '../../lib/subjects'
 import { useSettings } from '../../state/store'
@@ -39,6 +40,15 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                 </p>
                 <h2 className="font-bold leading-snug">{chTitle.main}</h2>
                 {chTitle.sub && <p className={`text-sm ${pc.crown ? 'opacity-80' : 'text-muted'}`} lang="en">{chTitle.sub}</p>}
+                {!pc.crown && (
+                  <Link
+                    to={placementPath(ch.subject, ch.chapter)}
+                    aria-label={`Passer le chapitre ${ch.chapter} grâce à un test de passage`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-4 text-sm font-semibold text-accent transition hover:border-accent"
+                  >
+                    <LIcon name="spark" size={16} /> Passer ce chapitre
+                  </Link>
+                )}
               </div>
               {pc.crown && (
                 <span title={pc.goldCrown ? 'Couronne d’or : tout à 3 étoiles' : 'Chapitre terminé'}>
@@ -73,7 +83,12 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                         />
                       )}
                     </span>
-                    {n.status === 'done' && <Stars value={n.stars} className="mt-2" />}
+                    {n.status === 'done' &&
+                      (n.stars > 0 ? (
+                        <Stars value={n.stars} className="mt-2" />
+                      ) : (
+                        <span className="mt-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted">Validée par test</span>
+                      ))}
                     <span className={`mt-1 max-w-44 text-center text-sm font-semibold leading-tight ${n.status === 'locked' ? 'text-muted' : ''}`}>{title}</span>
                     {isCurrent && (
                       <span className="mt-1 rounded-full bg-accent-soft px-3 py-0.5 text-xs font-bold text-accent">
@@ -82,7 +97,7 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                     )}
                   </>
                 )
-                const label = `${title} : ${n.status === 'done' ? `terminée, ${n.stars} étoile${n.stars > 1 ? 's' : ''}` : isCurrent ? (started ? 'en cours, reprendre' : 'à faire') : 'verrouillée'}`
+                const label = `${title} : ${n.status === 'done' ? (n.stars > 0 ? `terminée, ${n.stars} étoile${n.stars > 1 ? 's' : ''}` : 'validée par test') : isCurrent ? (started ? 'en cours, reprendre' : 'à faire') : 'verrouillée'}`
                 return (
                   <li key={n.lesson.id} style={{ transform: `translateX(${x}px)` }}>
                     {n.status === 'locked' ? (

@@ -97,6 +97,14 @@ export interface LessonResult {
 }
 export type ProgressMap = Record<string, LessonResult>
 
+/**
+ * Leçon validée par un test de passage (lib/placement.ts) et jamais jouée : faite, 0 étoile.
+ * Une leçon jouée jusqu'au bout donne toujours au moins 1 étoile (starsFor).
+ */
+export function isTestedOut(r: LessonResult | undefined): boolean {
+  return !!r?.done && (r.stars ?? 0) === 0
+}
+
 /* ─── Validation ───────────────────────────────────────────────────────────── */
 
 const QTYPES: CardType[] = ['mcq', 'multi', 'numeric', 'truefalse']
