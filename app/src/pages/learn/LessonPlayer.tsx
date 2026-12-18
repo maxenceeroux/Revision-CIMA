@@ -4,7 +4,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
 import { recordLessonAnswer, useSettings } from '../../state/store'
 import { Icon } from '../../components/Icon'
-import { ProgressBar } from '../../components/ui'
+import { LessonBar } from '../../components/fx/LessonBar'
+import { StreakFlame } from '../../components/fx/StreakFlame'
+import { SPRING } from '../../components/fx/springs'
+import { IglooSays } from '../../components/igloo'
 import { QuestionStep } from '../../components/lesson/QuestionStep'
 import { WorkedStep } from '../../components/lesson/WorkedStep'
 import { ConceptStep, RecapStep } from '../../components/lesson/InfoSteps'
@@ -68,10 +71,24 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     quizCorrect: resume.current?.quizCorrect ?? 0,
   }))
   const [finished, setFinished] = useState<{ stars: number; xp: number } | null>(null)
+  // Purement visuel : série de bonnes réponses en cours (flamme + éclat de la barre), durée de la leçon
+  const [combo, setCombo] = useState(0)
+  const [flash, setFlash] = useState(0)
+  const startedAt = useRef(Date.now())
+  const stage = useRef<HTMLDivElement>(null)
   // Début d'affichage de l'écran courant (temps de réponse des attempts « lesson »)
   const shownAt = useRef(Date.now())
   useEffect(() => {
     shownAt.current = Date.now()
+  }, [i])
+  // Focus sur le nouvel écran (lecteurs d'écran, clavier) sans faire défiler
+  const firstScreen = useRef(true)
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false
+      return
+    }
+    stage.current?.focus({ preventScroll: true })
   }, [i])
 
   // Échap = quitter (avec sauvegarde)
@@ -139,6 +156,11 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
         correct,
         ms: Date.now() - shownAt.current,
       })
+    if (scored) {
+      const nextCombo = correct ? combo + 1 : 0
+      setCombo(nextCombo)
+      if (nextCombo >= 3) setFlash((f) => f + 1)
+    }
     advance(scored ? { correct: correct ? 1 : 0, wrong: correct ? 0 : 1, quizCorrect: quiz && correct ? 1 : 0 } : {})
   }
 
@@ -159,6 +181,8 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
           quizCorrect={c.quizCorrect}
           quizTotal={quizTotal}
           correct={c.correct}
+          wrong={c.wrong}
+          seconds={Math.round((Date.now() - startedAt.current) / 1000)}
           continueLabel={fromSession ? 'Suite de ma session' : nextRef ? 'Leçon suivante' : 'Retour au parcours'}
           onContinue={() => navigate(fromSession ? '/apprendre/session' : nextRef ? lessonPath(nextRef) : subjectPath)}
           onBack={() => navigate(subjectPath)}
@@ -180,6 +204,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
         kind="quiz"
         lang={lang}
         label={`Quiz final · question ${screen.n + 1}/${screen.total}`}
+        streak={combo}
         onDone={(ok) => answered(ok, true)}
       />
     )
@@ -190,7 +215,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
         body = <QuestionStep q={s} id={id} kind="pretest" lang={lang} onDone={() => answered(false, false, false)} />
         break
       case 'check':
-        body = <QuestionStep q={s} id={id} kind="check" lang={lang} label="Vérifie" onDone={(ok) => answered(ok)} />
+        body = <QuestionStep q={s} id={id} kind="check" lang={lang} label="Vérifie" streak={combo} onDone={(ok) => answered(ok)} />
         break
       case 'case':
         body = (
@@ -200,6 +225,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
             kind="case"
             lang={lang}
             label="Mise en situation"
+            streak={combo}
             scenario={{ en: s.scenario_md, fr: s.scenario_fr_md }}
             onDone={(ok) => answered(ok)}
           />
@@ -241,8 +267,24 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
             <Icon name="close" />
           </button>
           <div className="min-w-0 flex-1">
-            <ProgressBar value={i / screens.length} label={`Progression de la leçon : écran ${i + 1} sur ${screens.length}`} tone="ok" />
+            <LessonBar value={i / screens.length} label={`Progression de la leçon : écran ${i + 1} sur ${screens.length}`} tone="ok" flash={flash} hot={combo >= 3} />
           </div>
+          <AnimatePresence initial={false}>
+            {combo >= 3 && (
+              <motion.span
+                key="combo"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0, opacity: 0, transition: { duration: 0.15 } }}
+                transition={SPRING.pop}
+                className="-ml-1 inline-flex items-center text-sm font-extrabold tabular-nums text-warn"
+                aria-label={`${combo} bonnes réponses d’affilée`}
+              >
+                <StreakFlame size={22} />
+                {combo}
+              </motion.span>
+            )}
+          </AnimatePresence>
           <span className="hidden text-xs tabular-nums text-muted sm:inline" aria-hidden="true">
             {i + 1}/{screens.length}
           </span>
@@ -252,6 +294,14 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
           <div className="mx-auto mt-3 max-w-2xl">
             <h1 className="text-lg font-bold leading-tight">{pick(lang, lesson.title, lesson.title_fr)}</h1>
             {lesson.objective_fr && <p className="text-sm text-muted">Objectif : {lesson.objective_fr}</p>}
+            {!resume.current && (
+              <IglooSays
+                className="mt-3"
+                pose="wave"
+                size={56}
+                text={`C’est parti ! ${lesson.minutes} minutes et c’est dans la poche.`}
+              />
+            )}
           </div>
         )}
         {i > 0 && resume.current && i === resume.current.screen && (
@@ -266,11 +316,13 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={id}
-          initial={{ opacity: 0, x: 24 }}
+          ref={stage}
+          tabIndex={-1}
+          initial={{ opacity: 0, x: 48 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -24 }}
-          transition={{ duration: 0.2 }}
-          className="mx-auto flex w-full max-w-2xl flex-1 flex-col"
+          exit={{ opacity: 0, x: -48, transition: { duration: 0.14, ease: 'easeIn' } }}
+          transition={SPRING.bouncy}
+          className="mx-auto flex w-full max-w-2xl flex-1 flex-col outline-none"
         >
           {body}
         </motion.div>

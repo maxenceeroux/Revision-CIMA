@@ -9,7 +9,13 @@ import type { Swipe } from '../lib/srs'
 import { haptic } from '../lib/haptics'
 import { recordSwipe, useData, useSettings } from '../state/store'
 import { CardPreview, SwipeCard, type SwipeCardHandle } from '../components/SwipeCard'
-import { Button, ProgressBar } from '../components/ui'
+import { Button } from '../components/ui'
+import { LessonBar } from '../components/fx/LessonBar'
+import { StreakFlame } from '../components/fx/StreakFlame'
+import { Celebration } from '../components/fx/Celebration'
+import { PressButton } from '../components/fx/PressButton'
+import { SPRING } from '../components/fx/springs'
+import { streak } from '../lib/stats'
 import { Icon } from '../components/Icon'
 import { useTopicLabel } from '../components/ChapterTitle'
 
@@ -57,6 +63,16 @@ function Deck({ onRestart }: { onRestart: () => void }) {
   const shownAt = useRef(Date.now())
   const answerMs = useRef(0)
   const cardRef = useRef<SwipeCardHandle>(null)
+  // Purement visuel : série de bonnes réponses (flamme + éclat de la barre)
+  const [combo, setCombo] = useState(0)
+  const [flash, setFlash] = useState(0)
+  const onReveal = useCallback((ok: boolean) => {
+    setCombo((c) => {
+      const n = ok ? c + 1 : 0
+      if (n >= 3) setFlash((f) => f + 1)
+      return n
+    })
+  }, [])
 
   const card = queue[index]
   const done = index >= queue.length
@@ -69,9 +85,10 @@ function Deck({ onRestart }: { onRestart: () => void }) {
       setConfidence(conf)
       setCorrect(ok)
       setFlipped(true)
+      onReveal(ok)
       haptic(ok ? 'success' : 'error')
     },
-    [card, flipped, response],
+    [card, flipped, response, onReveal],
   )
 
   const onResponse = (r: Response) => {
@@ -83,6 +100,7 @@ function Deck({ onRestart }: { onRestart: () => void }) {
       answerMs.current = Date.now() - shownAt.current
       setCorrect(ok)
       setFlipped(true)
+      onReveal(ok)
       haptic(ok ? 'success' : 'error')
     }
   }
@@ -247,8 +265,24 @@ function Deck({ onRestart }: { onRestart: () => void }) {
           <Icon name="close" />
         </Link>
         <div className="flex-1">
-          <ProgressBar value={Math.min(results.length, initial) / initial} label="Progression de la session" />
+          <LessonBar value={Math.min(results.length, initial) / initial} label="Progression de la session" tone="accent" flash={flash} hot={combo >= 3} />
         </div>
+        <AnimatePresence initial={false}>
+          {combo >= 3 && (
+            <motion.span
+              key="combo"
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0, opacity: 0, transition: { duration: 0.15 } }}
+              transition={SPRING.pop}
+              className="-mx-1 inline-flex items-center text-sm font-extrabold tabular-nums text-warn"
+              aria-label={`${combo} bonnes réponses d’affilée`}
+            >
+              <StreakFlame size={22} />
+              {combo}
+            </motion.span>
+          )}
+        </AnimatePresence>
         <span className="min-w-12 text-right text-sm font-medium tabular-nums text-muted" aria-live="polite">
           {Math.min(index + 1, queue.length)}/{queue.length}
         </span>
@@ -297,6 +331,8 @@ function Centered({ children }: { children: React.ReactNode }) {
 
 function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void }) {
   const tl = useTopicLabel()
+  const { attempts } = useData()
+  const [days] = useState(() => streak(attempts))
   const firsts = new Map<string, Result>()
   for (const r of results) if (!firsts.has(r.card.id)) firsts.set(r.card.id, r)
   const list = [...firsts.values()]
@@ -304,21 +340,24 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
   const mastered = list.filter((r) => r.correct && r.swipe === 'right').length
   const sure = list.filter((r) => !r.correct && (r.confidence ?? 0) >= 4)
   const xp = results.reduce((s, r) => s + (r.correct ? 10 : 2), 0)
+  const ratio = ok / Math.max(1, list.length)
+  useEffect(() => haptic('success'), [])
   return (
     <Centered>
-      <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full">
-        <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-accent text-accent-fg shadow-card">
-          <Icon name={ok / Math.max(1, list.length) >= 0.75 ? 'trophy' : 'bolt'} size={32} />
-        </span>
-        <h1 className="mt-3 text-2xl font-bold">Session terminée</h1>
-        <p className="mt-1 text-muted">+{xp} XP</p>
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          <Big label="Justes" value={`${ok}/${list.length}`} />
-          <Big label="Maîtrisées" value={String(mastered)} />
-          <Big label="À revoir" value={String(list.length - mastered)} />
-        </div>
+      <Celebration
+        title="Session terminée"
+        subtitle={<p>+{xp} XP · {ok}/{list.length} justes</p>}
+        pose={ratio >= 0.75 ? 'party' : 'happy'}
+        confetti={ratio >= 0.5}
+        streakDays={days}
+        stats={[
+          { label: 'XP gagnés', value: xp, format: (n) => `+${Math.round(n)}`, tone: 'warn' },
+          { label: 'Précision', value: Math.round(ratio * 100), format: (n) => `${Math.round(n)} %`, tone: 'ok' },
+          { label: 'Maîtrisées', value: mastered, format: (n) => `${Math.round(n)}/${list.length}`, tone: 'accent' },
+        ]}
+      >
         {sure.length > 0 && (
-          <div className="mt-6 rounded-3xl border border-warn/30 bg-warn-soft p-4 text-left">
+          <div className="w-full rounded-3xl border border-warn/30 bg-warn-soft p-4 text-left">
             <p className="font-semibold text-warn">Erreurs commises avec certitude</p>
             <p className="mb-2 text-sm text-muted">Les plus utiles à revoir : tu pensais savoir.</p>
             <ul className="space-y-1 text-sm">
@@ -330,22 +369,14 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
             </ul>
           </div>
         )}
-        <div className="mt-8 grid gap-3">
-          <Button onClick={onAgain}>Nouvelle session</Button>
-          <Link to="/" className="min-h-12 rounded-2xl px-5 py-3 font-semibold text-accent hover:bg-surface-2">
+        <p className="text-sm text-muted">{list.length - mastered} carte{list.length - mastered > 1 ? 's' : ''} à revoir</p>
+        <div className="grid w-full gap-2">
+          <PressButton onClick={onAgain}>Nouvelle session</PressButton>
+          <Link to="/" className="min-h-12 rounded-2xl px-5 py-3 font-bold uppercase tracking-wide text-accent hover:bg-surface-2">
             Retour à l'accueil
           </Link>
         </div>
-      </motion.div>
+      </Celebration>
     </Centered>
-  )
-}
-
-function Big({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-3xl border border-line bg-surface p-3 shadow-card">
-      <p className="text-2xl font-bold tabular-nums">{value}</p>
-      <p className="text-xs text-muted">{label}</p>
-    </div>
   )
 }
