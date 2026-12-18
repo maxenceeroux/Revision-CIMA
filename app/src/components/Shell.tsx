@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon, type IconName } from './Icon'
 import { useAuth } from '../state/auth'
@@ -17,8 +17,10 @@ export function Shell() {
   const { session } = useAuth()
   const sync = useSyncStatus()
   const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo({ top: 0 })
+  // Avant le rendu : sinon iOS affiche une image avec l'ancien défilement sur une page plus courte
+  // et la barre du bas « saute » le temps de recaler.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
   }, [pathname])
   return (
     <div className="min-h-full md:flex">
@@ -79,14 +81,14 @@ export function Shell() {
           </p>
         )}
       </nav>
-      <main id="main" className="mx-auto w-full max-w-3xl px-4 pb-28 pt-safe md:px-8 md:pb-12">
+      <main id="main" className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-28 pt-safe md:px-8 md:pb-12">
         <div className="pt-5 md:pt-10">
           <Outlet />
         </div>
       </main>
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 pb-safe backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 transform-gpu border-t border-line bg-surface/90 pb-safe backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto flex max-w-lg">
           {(session ? NAV.map((n) => (n.to === '/fiches' ? { to: '/leaderboard', label: 'Classement', icon: 'trophy' as IconName } : n)) : NAV).map((n) => (
