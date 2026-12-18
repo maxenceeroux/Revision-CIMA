@@ -1,18 +1,19 @@
 import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
 import { usingFixtures } from '../content/load'
 import { useData, useSettings } from '../state/store'
 import { useAuth } from '../state/auth'
 import { didStudyToday, streak, type Attempt } from '../lib/stats'
 import { Icon } from '../components/Icon'
 import { Avatar } from '../components/Avatar'
-import { ProgressBar } from '../components/ui'
+import { CountUp, IconBadge, ProgressBar, type Hue } from '../components/ui'
+import { IglooSays } from '../components/igloo'
 import { LIcon } from '../components/lesson/kit'
 import { useDailyPlan } from '../components/lesson/useDailyPlan'
 import { useProfileLite } from '../components/lesson/useProfileLite'
 import { useLessonProgress } from '../lib/lessonProgress'
 import { SUBJECT_NAMES, nextLesson, pathProgress } from '../lib/lessons'
+import { homeLine } from '../lib/iglooLines'
 import { DEFAULT_EXAM_DATE } from '../config'
 import { ReminderPrompt } from '../components/ReminderPrompt'
 
@@ -54,38 +55,52 @@ export default function Home() {
   const next = nextLesson(subject, lessons.lessons)
   const remaining = Math.max(1, Math.ceil(plan.estimatedMin))
   const goalPct = plan.goalMin ? Math.min(1, plan.doneMin / plan.goalMin) : 0
+  const line = homeLine({
+    hour: now.getHours(),
+    streak: s,
+    today,
+    finished: plan.finished,
+    daysToExam: j,
+    dayIndex: Math.floor(now.getTime() / 86400e3),
+  })
+  const danger = line.pose === 'sleep'
 
   return (
     <div className="space-y-6">
       <header className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <Link to="/profil" aria-label="Mon profil" className="rounded-full">
+          <Link to="/profil" aria-label="Mon profil" className="rounded-full ring-4 ring-brand-soft">
             <Avatar url={avatarUrl} name={displayName} firstName={authFirst} username={username} size={48} />
           </Link>
           <div className="min-w-0">
-            <p className="text-sm text-muted">{hello(now)}</p>
-            <h1 className="truncate text-2xl font-bold tracking-tight md:text-3xl">{firstName} 👋</h1>
+            <p className="text-sm font-bold text-muted">{hello(now)}</p>
+            <h1 className="truncate text-2xl font-black tracking-tight md:text-3xl">{firstName}</h1>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <span
-            className={`inline-flex min-h-10 items-center gap-1 rounded-full px-3 font-bold tabular-nums ${today ? 'bg-warn-soft text-warn' : 'bg-surface-2 text-muted'}`}
+            className={`inline-flex min-h-11 items-center gap-1 rounded-2xl border-2 px-3 text-lg font-black ${
+              today ? 'border-gold/50 bg-warn-soft text-warn' : danger ? 'border-bad/40 bg-bad-soft text-bad' : 'border-line bg-surface text-muted'
+            }`}
             title={today ? 'Série prolongée aujourd’hui' : 'Fais ta session pour prolonger ta série'}
           >
-            <span aria-hidden="true">🔥</span> {s}
+            <Icon name="flame" size={22} strokeWidth={2.5} className={today ? 'fill-gold text-warn' : ''} />
+            <CountUp value={s} />
             <span className="sr-only">jour{s > 1 ? 's' : ''} de série</span>
           </span>
           {j !== null && (
             <Link
               to="/reglages"
-              className="inline-flex min-h-10 items-center rounded-full bg-accent-soft px-3 font-bold tabular-nums text-accent"
+              className="press-3d edge-blue inline-flex min-h-11 items-center rounded-2xl bg-blue px-3 text-lg font-black text-surface [--edge-h:3px]"
               aria-label={j > 0 ? `Examen dans ${j} jours` : j === 0 ? 'Examen aujourd’hui' : 'Date d’examen passée'}
             >
-              {j > 0 ? `J-${j}` : j === 0 ? 'Jour J' : 'Passé'}
+              {j > 0 ? <CountUp value={j} format={(n) => `J-${n}`} /> : j === 0 ? 'Jour J' : 'Passé'}
             </Link>
           )}
         </div>
       </header>
+
+      <IglooSays text={line.text} pose={line.pose} size={76} className="animate-pop" />
 
       {usingFixtures && (
         <p className="rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn" role="note">
@@ -93,83 +108,81 @@ export default function Home() {
         </p>
       )}
 
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-        <Link
-          to="/apprendre/session"
-          className={`group block rounded-3xl p-5 shadow-card transition active:scale-[0.99] ${plan.finished ? 'bg-ok-soft text-fg' : 'bg-accent text-accent-fg'}`}
-        >
-          <span className="flex items-center gap-4">
-            <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${plan.finished ? 'bg-ok text-white dark:text-black' : 'bg-white/15'}`}>
-              {plan.finished ? <Icon name="check" size={28} /> : <LIcon name="play" size={28} filled />}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xl font-bold">{plan.finished ? 'Fini pour aujourd’hui 🎉' : `Ma session du jour (~${remaining} min)`}</span>
-              <span className="block text-sm opacity-85">
-                {plan.finished
-                  ? 'Objectif atteint, reviens demain.'
-                  : [
-                      plan.lesson && '1 leçon',
-                      plan.due.length && `${plan.due.length} à revoir`,
-                      plan.fresh.length && `${plan.fresh.length} nouvelle${plan.fresh.length > 1 ? 's' : ''}`,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-              </span>
-            </span>
-            <Icon name="right" className="transition group-hover:translate-x-1" />
+      <Link
+        to="/apprendre/session"
+        className={`group press-3d animate-pop block rounded-3xl p-5 [--edge-h:6px] ${plan.finished ? 'edge-ok bg-ok text-ok-fg' : 'edge-accent bg-accent text-accent-fg'}`}
+      >
+        <span className="flex items-center gap-4">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white/20 ring-2 ring-white/25">
+            {plan.finished ? <Icon name="check" size={34} strokeWidth={3} /> : <LIcon name="play" size={32} filled />}
           </span>
-          <span className="mt-4 block">
-            <span className="mb-1 flex justify-between text-xs font-medium opacity-85">
-              <span>Objectif du jour</span>
-              <span className="tabular-nums">
-                {Math.round(Math.min(plan.doneMin, plan.goalMin))}/{plan.goalMin} min
-              </span>
-            </span>
-            <span className={`block h-2 overflow-hidden rounded-full ${plan.finished ? 'bg-ok/20' : 'bg-white/20'}`} aria-hidden="true">
-              <span className={`block h-full rounded-full ${plan.finished ? 'bg-ok' : 'bg-white'}`} style={{ width: `${Math.round(goalPct * 100)}%` }} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xl leading-tight font-black">{plan.finished ? 'Fini pour aujourd’hui !' : `Ma session du jour (~${remaining} min)`}</span>
+            <span className="mt-0.5 block text-sm font-bold opacity-90">
+              {plan.finished
+                ? 'Objectif atteint, reviens demain.'
+                : [
+                    plan.lesson && '1 leçon',
+                    plan.due.length && `${plan.due.length} à revoir`,
+                    plan.fresh.length && `${plan.fresh.length} nouvelle${plan.fresh.length > 1 ? 's' : ''}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
             </span>
           </span>
-        </Link>
-      </motion.div>
+          <Icon name="right" size={26} strokeWidth={3} className="transition group-hover:translate-x-1" />
+        </span>
+        <span className="mt-4 block">
+          <span className="mb-1.5 flex justify-between text-xs font-extrabold tracking-wide uppercase opacity-90">
+            <span>Objectif du jour</span>
+            <span className="tabular-nums">
+              {Math.round(Math.min(plan.doneMin, plan.goalMin))}/{plan.goalMin} min
+            </span>
+          </span>
+          <span className="block h-4 overflow-hidden rounded-full bg-black/20" aria-hidden="true">
+            <span className="progress-shine block h-full rounded-full bg-white transition-[width] duration-500" style={{ width: `${Math.max(goalPct ? 6 : 0, Math.round(goalPct * 100))}%` }} />
+          </span>
+        </span>
+      </Link>
 
       <ReminderPrompt />
 
       {path.total > 0 && (
-        <Link to="/apprendre" className="block rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:border-accent">
+        <Link to="/apprendre" className="card-3d animate-pop block rounded-3xl bg-surface p-4" style={{ animationDelay: '60ms' }}>
           <div className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
-              <LIcon name="path" />
-            </span>
+            <IconBadge hue="ok">
+              <LIcon name="path" size={24} />
+            </IconBadge>
             <div className="min-w-0 flex-1">
-              <p className="font-semibold">
-                Parcours {subject} <span className="font-normal text-muted">· {SUBJECT_NAMES[subject] ?? ''}</span>
+              <p className="font-black">
+                Parcours {subject} <span className="font-bold text-muted">· {SUBJECT_NAMES[subject] ?? ''}</span>
               </p>
               <p className="truncate text-sm text-muted">
                 {next ? `Prochaine leçon : ${next.lesson.title_fr || next.lesson.title}` : 'Parcours terminé, bravo !'}
               </p>
             </div>
-            <span className="text-sm font-semibold tabular-nums text-muted">
+            <span className="text-sm font-black tabular-nums text-ok">
               {path.done}/{path.total}
             </span>
           </div>
           <div className="mt-3">
-            <ProgressBar value={path.done / path.total} label={`Parcours ${subject}`} tone={path.done === path.total ? 'ok' : 'accent'} />
+            <ProgressBar value={path.done / path.total} label={`Parcours ${subject}`} tone="ok" />
           </div>
         </Link>
       )}
 
       <section aria-labelledby="raccourcis">
-        <h2 id="raccourcis" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h2 id="raccourcis" className="mb-3 text-sm font-black tracking-wider text-muted uppercase">
           Raccourcis
         </h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Quick to="/apprendre" icon={<LIcon name="path" />} label="Apprendre" />
-          <Quick to="/fiches" icon={<Icon name="book" />} label="Fiches" />
-          <Quick to="/examen" icon={<Icon name="timer" />} label="Examen blanc" />
+          <Quick i={0} to="/apprendre" hue="ok" icon={<LIcon name="path" size={24} />} label="Apprendre" />
+          <Quick i={1} to="/fiches" hue="violet" icon={<Icon name="book" size={24} strokeWidth={2.5} />} label="Fiches" />
+          <Quick i={2} to="/examen" hue="bad" icon={<Icon name="timer" size={24} strokeWidth={2.5} />} label="Examen blanc" />
           {session ? (
-            <Quick to="/leaderboard" icon={<Icon name="trophy" />} label="Classements" />
+            <Quick i={3} to="/leaderboard" hue="warn" icon={<Icon name="trophy" size={24} strokeWidth={2.5} />} label="Classements" />
           ) : (
-            <Quick to="/dashboard" icon={<Icon name="chart" />} label="Progrès" />
+            <Quick i={3} to="/dashboard" hue="blue" icon={<Icon name="chart" size={24} strokeWidth={2.5} />} label="Progrès" />
           )}
         </div>
       </section>
@@ -177,11 +190,15 @@ export default function Home() {
   )
 }
 
-function Quick({ to, icon, label }: { to: string; icon: ReactNode; label: string }) {
+function Quick({ to, icon, label, hue, i }: { to: string; icon: ReactNode; label: string; hue: Hue; i: number }) {
   return (
-    <Link to={to} className="flex min-h-20 flex-col justify-between rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:border-accent">
-      <span className="text-accent">{icon}</span>
-      <span className="font-semibold">{label}</span>
+    <Link
+      to={to}
+      className="card-3d animate-pop flex min-h-24 flex-col justify-between gap-2 rounded-3xl bg-surface p-4"
+      style={{ animationDelay: `${100 + i * 40}ms` }}
+    >
+      <IconBadge hue={hue}>{icon}</IconBadge>
+      <span className="font-black">{label}</span>
     </Link>
   )
 }

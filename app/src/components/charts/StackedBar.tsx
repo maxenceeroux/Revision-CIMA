@@ -5,7 +5,7 @@ export function StackedBar({ total, mastered, seen, label }: { total: number; ma
   const s = pct(Math.max(0, seen - mastered))
   return (
     <div
-      className="flex h-2.5 w-full overflow-hidden rounded-full bg-surface-2"
+      className="flex h-3.5 w-full overflow-hidden rounded-full bg-surface-2 ring-1 ring-line ring-inset"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
@@ -13,7 +13,7 @@ export function StackedBar({ total, mastered, seen, label }: { total: number; ma
       aria-valuenow={Math.round(m)}
     >
       <div className="h-full bg-ok transition-[width] duration-500" style={{ width: `${m}%` }} />
-      <div className="h-full bg-warn/60 transition-[width] duration-500" style={{ width: `${s}%` }} />
+      <div className="h-full bg-gold transition-[width] duration-500" style={{ width: `${s}%` }} />
     </div>
   )
 }
@@ -25,7 +25,7 @@ export function StackedLegend() {
         <span className="size-2.5 rounded-full bg-ok" /> Maîtrisées
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-full bg-warn/60" /> Vues, pas encore acquises
+        <span className="size-2.5 rounded-full bg-gold" /> Vues, pas encore acquises
       </li>
       <li className="flex items-center gap-1.5">
         <span className="size-2.5 rounded-full bg-surface-2 ring-1 ring-line" /> Jamais vues
