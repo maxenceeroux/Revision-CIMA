@@ -110,7 +110,10 @@ type Layer =
   | 'openEyes'
   | 'joyEyes'
   | 'sleepEyes'
-  | 'lids'
+  | 'lidL'
+  | 'lidR'
+  | 'browL'
+  | 'browR'
   | 'blush'
   | 'frown'
 
@@ -166,8 +169,8 @@ function anims(pose: IglooPose): Anims {
     earR: { rotate: [0, 0, 7, -2, 0, 0], transition: loop(6.6, { times: [0, 0.3, 0.34, 0.4, 0.46, 1] }) },
     tail: { rotate: [-3, 5, -3], transition: loop(2.8) },
     tailTip: { rotate: [-4, 6, -4], transition: loop(2.8, { delay: 0.25 }) },
-    legL: { rotate: 0, scaleY: 1, transition: settle },
-    legR: { rotate: 0, scaleY: 1, transition: settle },
+    legL: { rotate: 0, scaleY: 1, x: 0, transition: settle },
+    legR: { rotate: 0, scaleY: 1, x: 0, transition: settle },
     pupils: {
       x: [0, 0, 9, 9, -6, -6, 0],
       y: [0, 0, -4, -4, 2, 2, 0],
@@ -176,7 +179,10 @@ function anims(pose: IglooPose): Anims {
     openEyes: { scaleY: 1, opacity: 1, transition: soft },
     joyEyes: { scaleY: 0.3, opacity: 0, transition: fade },
     sleepEyes: { scaleY: 0.3, opacity: 0, transition: fade },
-    lids: { y: -150, transition: soft },
+    lidL: { y: -120, rotate: 0, transition: soft },
+    lidR: { y: -120, rotate: 0, transition: soft },
+    browL: { opacity: 0, y: 10, rotate: 0, transition: soft },
+    browR: { opacity: 0, y: 10, rotate: 0, transition: soft },
     blush: { opacity: 0, transition: fade },
     frown: { opacity: 0, transition: fade },
   }
@@ -226,8 +232,18 @@ function anims(pose: IglooPose): Anims {
         earR: hopEar(-1, d, r),
         tail: { rotate: [-12, 14, -12], transition: loop(0.4) },
         tailTip: { rotate: [-10, 12, -10], transition: loop(0.4, { delay: 0.08 }) },
-        legL: { rotate: [116, 142, 116], scaleY: 0.9, transition: loop(0.37) },
-        legR: { rotate: [-116, -142, -116], scaleY: 0.9, transition: loop(0.37, { delay: 0.18 }) },
+        legL: {
+          rotate: [122, 146, 122],
+          scaleY: 0.86,
+          x: -66,
+          transition: { rotate: loop(0.37), scaleY: settle, x: settle },
+        },
+        legR: {
+          rotate: [-122, -146, -122],
+          scaleY: 0.86,
+          x: 66,
+          transition: { rotate: loop(0.37, { delay: 0.18 }), scaleY: settle, x: settle },
+        },
         pupils: { x: 0, y: 0, transition: soft },
         openEyes: { scaleY: 0.1, opacity: 0, transition: fade },
         joyEyes: { scaleY: 1, opacity: 1, transition: settle },
@@ -245,7 +261,10 @@ function anims(pose: IglooPose): Anims {
         tail: { rotate: [10, 13, 10], transition: loop(4) },
         tailTip: { rotate: [6, 9, 6], transition: loop(4, { delay: 0.4 }) },
         pupils: { x: 0, y: 20, transition: soft },
-        lids: { y: 0, transition: soft },
+        lidL: { y: 6, rotate: -15, transition: soft },
+        lidR: { y: 6, rotate: 15, transition: soft },
+        browL: { opacity: 1, y: 4, rotate: -16, transition: soft },
+        browR: { opacity: 1, y: 4, rotate: 16, transition: soft },
         frown: { opacity: 1, transition: fade },
       }
     case 'sleep':
@@ -275,8 +294,16 @@ function anims(pose: IglooPose): Anims {
         earR: { rotate: [8, 8, 14, 8], transition: loop(3, { times: [0, 0.7, 0.8, 1] }) },
         tail: { rotate: [-2, 7, -2], transition: loop(1.6) },
         tailTip: { rotate: [-6, 8, -6], transition: loop(1.6, { delay: 0.18 }) },
-        legR: { rotate: 136, scaleY: 0.64, transition: settle },
+        legR: { rotate: 124, scaleY: 0.84, x: 66, transition: settle },
         pupils: { x: [16, 22, 16], y: [-40, -36, -40], transition: { ...loop(2.6), type: 'tween' } },
+        lidL: { y: 28, rotate: 6, transition: soft },
+        browL: { opacity: 1, y: 14, rotate: 6, transition: soft },
+        browR: {
+          opacity: 1,
+          y: [-26, -30, -26],
+          rotate: -10,
+          transition: { y: loop(2.6), rotate: soft, opacity: fade },
+        },
       }
     case 'wave':
       return {
@@ -288,9 +315,10 @@ function anims(pose: IglooPose): Anims {
         tail: { rotate: [-7, 9, -7], transition: loop(0.9) },
         tailTip: { rotate: [-8, 10, -8], transition: loop(0.9, { delay: 0.12 }) },
         legL: {
-          rotate: [112, 140, 112],
-          scaleY: 0.92,
-          transition: loop(0.56, { delay: 0.25 }),
+          rotate: [114, 142, 114],
+          scaleY: 0.88,
+          x: -66,
+          transition: { rotate: loop(0.56, { delay: 0.25 }), scaleY: settle, x: settle },
         },
         pupils: { x: -6, y: -2, transition: soft },
         blush: { opacity: 0.4, transition: fade },
@@ -386,62 +414,77 @@ function useChatter(target: MotionValue<number>, enabled: boolean, rest: number)
 /* Effects                                                              */
 /* ------------------------------------------------------------------ */
 
-const CONFETTI_COLORS = ['#4f46e5', '#F8C076', '#FC9C7B', '#22c55e', '#fbbf24', '#8f90fa', '#E4934A']
+/** App accent + Igloo palette, so the party matches the product. */
+const CONFETTI_COLORS = ['#4f46e5', '#8f90fa', '#4ade80', '#fbbf24', '#FC9C7B', '#F8C076', '#38bdf8']
+type ConfettiShape = 'strip' | 'dot' | 'tri' | 'squiggle' | 'star'
+const CONFETTI_SHAPES: ConfettiShape[] = ['strip', 'dot', 'squiggle', 'tri', 'strip', 'star']
+
+function ConfettiPiece({ shape, color }: { shape: ConfettiShape; color: string }) {
+  switch (shape) {
+    case 'strip':
+      return <rect x={-8} y={-20} width={16} height={40} rx={6} fill={color} />
+    case 'dot':
+      return <circle r={12} fill={color} />
+    case 'tri':
+      return <path d="M0,-17 L16,12 L-16,12 Z" fill={color} strokeLinejoin="round" stroke={color} strokeWidth={6} />
+    case 'squiggle':
+      return <path d="M-22,0 q11,-14 22,0 t22,0" fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" />
+    case 'star':
+      return <path d="M0,-18 Q4,-4 18,0 Q4,4 0,18 Q-4,4 -18,0 Q-4,-4 0,-18 Z" fill={color} />
+  }
+}
 
 function Confetti({ still }: { still: boolean }) {
-  const pieces = Array.from({ length: 16 }, (_, i) => {
+  const pieces = Array.from({ length: 22 }, (_, i) => {
     const r = (n: number) => (((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1) + 1) % 1
     return {
-      x: 40 + r(1) * 920,
-      drift: (r(2) - 0.5) * 120,
-      delay: r(3) * 1.6,
-      dur: 1.6 + r(4) * 0.9,
-      spin: (r(5) > 0.5 ? 1 : -1) * (200 + r(6) * 360),
+      x: 20 + r(1) * 960,
+      drift: (r(2) - 0.5) * 140,
+      delay: r(3) * 1.8,
+      dur: 1.9 + r(4) * 1,
+      spin: (r(5) > 0.5 ? 1 : -1) * (160 + r(6) * 300),
+      flip: 0.35 + r(7) * 0.35,
       color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-      w: 16 + r(7) * 10,
-      h: 26 + r(8) * 14,
-      y0: -60 + r(9) * 520,
+      shape: CONFETTI_SHAPES[i % CONFETTI_SHAPES.length],
+      scale: 0.8 + r(8) * 0.5,
+      y0: -40 + r(9) * 520,
     }
   })
   return (
     <g aria-hidden="true">
       {pieces.map((p, i) =>
         still ? (
-          <rect
-            key={i}
-            x={p.x}
-            y={p.y0}
-            width={p.w}
-            height={p.h}
-            rx={4}
-            fill={p.color}
-            transform={`rotate(${p.spin / 8} ${p.x} ${p.y0})`}
-          />
+          <g key={i} transform={`translate(${p.x} ${p.y0}) rotate(${p.spin / 6}) scale(${p.scale})`}>
+            <ConfettiPiece shape={p.shape} color={p.color} />
+          </g>
         ) : (
-          <motion.rect
-            key={i}
-            x={p.x}
-            y={-80}
-            width={p.w}
-            height={p.h}
-            rx={4}
-            fill={p.color}
-            style={{ transformBox: 'fill-box', transformOrigin: '50% 50%' }}
-            initial={{ opacity: 0 }}
-            animate={{
-              y: [0, 380, 760],
-              x: [0, p.drift, p.drift * 0.4],
-              rotate: [0, p.spin / 2, p.spin],
-              opacity: [0, 1, 1, 0],
-            }}
-            transition={{
-              duration: p.dur,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: 'easeIn',
-              opacity: { duration: p.dur, delay: p.delay, repeat: Infinity, times: [0, 0.1, 0.75, 1] },
-            }}
-          />
+          <g key={i} transform={`translate(${p.x} -60) scale(${p.scale})`}>
+            <motion.g
+              initial={{ opacity: 0 }}
+              animate={{
+                y: [0, 420, 820],
+                x: [0, p.drift, p.drift * 0.3],
+                rotate: [0, p.spin / 2, p.spin],
+                opacity: [0, 1, 1, 0],
+              }}
+              transition={{
+                duration: p.dur,
+                delay: p.delay,
+                repeat: Infinity,
+                ease: 'linear',
+                y: { duration: p.dur, delay: p.delay, repeat: Infinity, ease: [0.3, 0, 0.7, 1] },
+                opacity: { duration: p.dur, delay: p.delay, repeat: Infinity, times: [0, 0.08, 0.78, 1] },
+              }}
+            >
+              {/* paper flutter: the piece flips like a falling card */}
+              <motion.g
+                animate={{ scaleX: [1, -1, 1] }}
+                transition={{ duration: p.flip, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <ConfettiPiece shape={p.shape} color={p.color} />
+              </motion.g>
+            </motion.g>
+          </g>
         ),
       )}
     </g>
@@ -507,18 +550,23 @@ function ThinkDots({ still }: { still: boolean }) {
 /* Component                                                            */
 /* ------------------------------------------------------------------ */
 
-/** One closed outline for a front leg: rounded shoulder, column, wide paw. */
-function legPath(cx: number, paw: number): string {
+/** Front leg column, shoulder cap included; the paw is drawn on top of it. */
+function legColumn(cx: number): string {
   const l = cx - 70
   const r = cx + 70
-  const pl = paw - 101
-  const pr = paw + 101
-  return [
-    `M${l},760 C${l},700 ${r},700 ${r},760`,
-    `L${r},902 C${pr - 8},910 ${pr},926 ${pr},943`,
-    `C${pr},970 ${paw + 52},987 ${paw},987 C${paw - 52},987 ${pl},970 ${pl},943`,
-    `C${pl},926 ${pl + 10},910 ${l},902 Z`,
-  ].join(' ')
+  return `M${l},760 C${l},700 ${r},700 ${r},760 L${r - 4},930 L${l + 4},930 Z`
+}
+
+/** Pink pads, seen when the palm faces us (waving, cheering). */
+function Pads({ x }: { x: number }) {
+  return (
+    <g fill={C.pad}>
+      <ellipse cx={x} cy={926} rx={34} ry={24} />
+      <ellipse cx={x - 50} cy={956} rx={17} ry={15} />
+      <ellipse cx={x} cy={968} rx={18} ry={15} />
+      <ellipse cx={x + 50} cy={956} rx={17} ry={15} />
+    </g>
+  )
 }
 
 function Leg({
@@ -527,29 +575,60 @@ function Leg({
   toes,
   anim,
   raised,
+  palm,
+  toeWidth,
 }: {
   cx: number
   paw: number
   toes: [number, number]
   anim: TargetAndTransition
   raised: boolean
+  /** Show the pink pads (palm towards the viewer). */
+  palm: boolean
+  toeWidth: number
 }) {
-  // Column from the shoulder down to the paw; the outline only shows once it leaves the belly.
+  // At rest the leg melts into the belly exactly like the source art. Raised, the shoulder slides
+  // to the flank, the arm shows its ginger fur, and the paw narrows to sit on the cream sock.
+  const pawAnim = {
+    x: raised ? cx - paw : 0,
+    scaleX: raised ? 0.74 : 1,
+    scaleY: raised ? 1.08 : 1,
+    transition: settle,
+  }
   return (
     <motion.g style={pivot(cx, 712)} animate={anim}>
+      {/* Raised, the upper arm shows its ginger fur and a tabby stripe; the cream "sock" and paw stay. */}
+      <motion.path d={legColumn(cx)} initial={false} animate={{ fill: raised ? C.fur : C.cream }} transition={fade} />
       <motion.path
-        d={legPath(cx, paw)}
-        fill={C.cream}
-        stroke={C.limb}
-        strokeWidth={10}
+        d={`M${cx - 66},792 Q${cx},808 ${cx + 66},792 L${cx + 66},818 Q${cx},836 ${cx - 66},818 Z`}
+        fill={C.stripe}
         initial={false}
-        animate={{ strokeOpacity: raised ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
+        animate={{ opacity: raised ? 1 : 0 }}
+        transition={fade}
       />
-      <g stroke={C.toe} strokeWidth={15} strokeLinecap="round">
-        <line x1={toes[0]} y1={928} x2={toes[0]} y2={978} />
-        <line x1={toes[1]} y1={928} x2={toes[1]} y2={978} />
-      </g>
+      <path d={`M${cx - 68},870 Q${cx},858 ${cx + 68},870 L${cx + 66},935 L${cx - 66},935 Z`} fill={C.cream} />
+      <motion.g style={pivot(paw, 943)} initial={false} animate={pawAnim}>
+        <motion.ellipse
+          cx={paw}
+          cy={955}
+          rx={98}
+          ry={44}
+          fill={C.creamShade}
+          initial={false}
+          animate={{ opacity: raised ? 1 : 0 }}
+          transition={fade}
+        />
+        <ellipse cx={paw} cy={943} rx={101} ry={46} fill={C.cream} />
+        <motion.g initial={false} animate={{ opacity: raised && palm ? 0 : 1 }} transition={fade}>
+          <g stroke={C.toe} strokeWidth={toeWidth} strokeLinecap="round">
+            <line x1={toes[0]} y1={928} x2={toes[0]} y2={978} />
+            <line x1={toes[1]} y1={928} x2={toes[1]} y2={978} />
+          </g>
+        </motion.g>
+        <motion.g initial={false} animate={{ opacity: raised && palm ? 1 : 0 }} transition={fade}>
+          <Pads x={paw} />
+        </motion.g>
+      </motion.g>
     </motion.g>
   )
 }
@@ -597,6 +676,10 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
     )
   }, [pose, reduce, animatePop, popScope])
 
+  // Thin lines get thicker as Igloo gets smaller, so whiskers and toes never vanish at 32 px.
+  const boost = size < 48 ? 1.8 : size < 96 ? 1.35 : 1
+  const sw = (w: number) => w * boost
+
   const ariaLabel = label ?? iglooLabel(pose, talking || !!mouth)
   const clip = (name: string) => `url(#${uid}-${name})`
 
@@ -609,6 +692,7 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
       height={size}
       className={className}
       style={{ overflow: 'visible', display: 'block' }}
+      shapeRendering="geometricPrecision"
       data-pose={pose}
     >
       <defs>
@@ -633,16 +717,20 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
         <clipPath id={`${uid}-mouth`}>
           <path d={P.mouthOpen} />
         </clipPath>
+        <radialGradient id={`${uid}-ground`}>
+          <stop offset="0" stopColor={C.shadow} stopOpacity={0.26} />
+          <stop offset="0.6" stopColor={C.shadow} stopOpacity={0.12} />
+          <stop offset="1" stopColor={C.shadow} stopOpacity={0} />
+        </radialGradient>
       </defs>
 
       {/* ground shadow */}
       <motion.ellipse
-        cx={420}
-        cy={994}
-        rx={330}
-        ry={16}
-        fill="#7a4a1a"
-        fillOpacity={0.1}
+        cx={430}
+        cy={990}
+        rx={380}
+        ry={34}
+        fill={`url(#${uid}-ground)`}
         style={pivot(420, 994)}
         animate={a.shadow}
       />
@@ -676,6 +764,8 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
               <path d={P.hauchR} fill={C.creamShade} />
               <path d={P.belly} fill={C.cream} />
               <path d={P.gap} fill={C.creamShade} />
+              {/* soft shadow the head casts on the chest */}
+              <ellipse cx={412} cy={606} rx={250} ry={50} fill={C.shadow} fillOpacity={0.11} />
             </g>
           </motion.g>
 
@@ -700,9 +790,14 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
               ))}
             </g>
 
+            <g fill="none" stroke={C.brow} strokeWidth={sw(20)} strokeLinecap="round">
+              <motion.path d="M198,252 Q246,236 294,250" style={pivot(246, 246)} initial={false} animate={a.browL} />
+              <motion.path d="M520,246 Q568,230 616,244" style={pivot(568, 240)} initial={false} animate={a.browR} />
+            </g>
+
             <motion.g fill={C.blush} initial={false} animate={a.blush}>
-              <ellipse cx={168} cy={478} rx={44} ry={22} />
-              <ellipse cx={654} cy={470} rx={44} ry={22} />
+              <ellipse cx={170} cy={474} rx={48} ry={26} />
+              <ellipse cx={652} cy={466} rx={48} ry={26} />
             </motion.g>
 
             {/* eyes */}
@@ -710,22 +805,26 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
               <motion.g style={pivot(407, 358)} initial={false} animate={a.openEyes}>
                 {([EYE_L, EYE_R] as const).map((e, i) => (
                   <motion.g key={i} style={{ ...pivot(e.cx, e.cy), scaleY: lid }}>
-                    <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill={C.eye} />
-                    <g clipPath={clip(i ? 'eyeR' : 'eyeL')}>
-                      <motion.g animate={a.pupils}>
-                        <ellipse cx={e.px} cy={e.py} rx={46} ry={64} fill={C.pupil} />
-                        <circle cx={e.hx} cy={e.hy} r={21} fill={C.eye} />
-                      </motion.g>
-                      <motion.path
-                        d={
-                          i
-                            ? 'M460,250 L680,250 L680,312 C620,280 540,272 460,300 Z'
-                            : 'M140,250 L360,250 L360,306 C290,276 210,284 140,316 Z'
-                        }
-                        fill={C.fur}
-                        initial={false}
-                        animate={a.lids}
-                      />
+                    {/* The lid cuts the eye (no cover shape), so no seam can show around it. */}
+                    <defs>
+                      <clipPath id={`${uid}-lid${i}`}>
+                        <motion.path
+                          d={`M${e.cx - 140},${e.cy - 50} Q${e.cx},${e.cy - 66} ${e.cx + 140},${e.cy - 50} L${e.cx + 140},${e.cy + 420} L${e.cx - 140},${e.cy + 420} Z`}
+                          style={pivot(e.cx, e.cy)}
+                          initial={false}
+                          animate={i ? a.lidR : a.lidL}
+                        />
+                      </clipPath>
+                    </defs>
+                    <g clipPath={clip(`lid${i}`)}>
+                      <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill={C.eye} />
+                      <g clipPath={clip(i ? 'eyeR' : 'eyeL')}>
+                        <motion.g animate={a.pupils}>
+                          <ellipse cx={e.px} cy={e.py} rx={46} ry={64} fill={C.pupil} />
+                          <circle cx={e.hx} cy={e.hy} r={21} fill={C.eye} />
+                          <circle cx={e.px + 20} cy={e.py + 32} r={9} fill={C.eye} fillOpacity={0.9} />
+                        </motion.g>
+                      </g>
                     </g>
                   </motion.g>
                 ))}
@@ -734,7 +833,7 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
                 style={pivot(407, 350)}
                 fill="none"
                 stroke={C.pupil}
-                strokeWidth={26}
+                strokeWidth={sw(26)}
                 strokeLinecap="round"
                 initial={false}
                 animate={a.joyEyes}
@@ -746,7 +845,7 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
                 style={pivot(407, 370)}
                 fill="none"
                 stroke={C.pupil}
-                strokeWidth={22}
+                strokeWidth={sw(22)}
                 strokeLinecap="round"
                 initial={false}
                 animate={a.sleepEyes}
@@ -767,14 +866,14 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
               d={P.frown}
               fill="none"
               stroke={C.nose}
-              strokeWidth={9}
+              strokeWidth={sw(10)}
               strokeLinecap="round"
               initial={false}
               animate={a.frown}
             />
             <path d={P.nose} fill={C.nose} />
 
-            <motion.g style={{ y: whiskerY }} stroke={C.whisker} strokeWidth={17} strokeLinecap="round" fill="none">
+            <motion.g style={{ y: whiskerY }} stroke={C.whisker} strokeWidth={sw(17)} strokeLinecap="round" fill="none">
               <path d="M92,470 Q140,462 184,458" />
               <path d="M116,520 Q156,500 196,488" />
               <path d="M656,460 Q700,463 738,472" />
@@ -784,8 +883,24 @@ function IglooImpl({ pose = 'idle', size = 96, talking = false, mouth, className
 
           {/* front legs, in front of the head so a raised paw can reach the chin */}
           <g data-layer="legs">
-            <Leg cx={325} paw={307} toes={[285, 338]} anim={a.legL} raised={pose === 'party' || pose === 'wave'} />
-            <Leg cx={509} paw={528} toes={[495, 548]} anim={a.legR} raised={pose === 'party' || pose === 'think'} />
+            <Leg
+              cx={325}
+              paw={307}
+              toes={[285, 338]}
+              anim={a.legL}
+              raised={pose === 'party' || pose === 'wave'}
+              palm
+              toeWidth={sw(15)}
+            />
+            <Leg
+              cx={509}
+              paw={528}
+              toes={[495, 548]}
+              anim={a.legR}
+              raised={pose === 'party' || pose === 'think'}
+              palm={pose === 'party'}
+              toeWidth={sw(15)}
+            />
           </g>
         </g>
       </motion.g>

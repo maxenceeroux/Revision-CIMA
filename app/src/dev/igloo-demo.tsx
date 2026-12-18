@@ -3,9 +3,9 @@
  * Served by `npm run dev` at /igloo-demo.html; not part of the production build
  * (vite only bundles index.html).
  */
-import { StrictMode, useState } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MotionConfig } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import { Igloo, IglooSays, IGLOO_POSES, type IglooPose } from '../components/igloo'
 import '../index.css'
 
@@ -152,7 +152,51 @@ function Playground() {
   )
 }
 
+type Scene = { pose: IglooPose; say?: string }
+
+declare global {
+  interface Window {
+    /** Driven by the Playwright renderer: switch pose, optionally with a line of dialogue. */
+    __iglooScene?: (scene: Scene) => void
+  }
+}
+
+/** Full-bleed stage for HD captures: one big Igloo on a plain light background. */
+function Stage() {
+  const [scene, setScene] = useState<Scene>({ pose: (params.get('pose') as IglooPose) ?? 'idle' })
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    window.__iglooScene = (s) => {
+      setScene(s)
+      setN((x) => x + 1)
+    }
+  }, [])
+  const size = Number(params.get('size') ?? 300)
+  return (
+    <MotionConfig reducedMotion="user">
+      <div id="stage" className="grid h-screen w-screen place-items-center" style={{ background: '#F7F4EE' }}>
+        {scene.say ? (
+          <motion.div
+            key="say"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35 }}
+            style={{ width: 524, fontSize: 23 }}
+          >
+            <IglooSays key={n} text={scene.say} pose={scene.pose} size={size * 0.58} />
+          </motion.div>
+        ) : (
+          <div style={{ paddingTop: size * 0.08 }}>
+            <Igloo pose={scene.pose} size={size} />
+          </div>
+        )}
+      </div>
+    </MotionConfig>
+  )
+}
+
 function Demo() {
+  if (params.has('stage')) return <Stage />
   return (
     <MotionConfig reducedMotion="user">
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4" id="demo">
