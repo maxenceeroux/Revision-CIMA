@@ -12,6 +12,7 @@ import {
   type Profile,
 } from '../lib/profile'
 import { forgetAccountLocal, GUEST, onSignedOut, startBackgroundSync, switchUser, syncExamDate } from './store'
+import { refreshPushSubscription } from '../lib/push'
 import { ACCOUNT_DELETED_KEY, deleteMyAccount, signOutWithFallback, unsubscribePush } from '../lib/account'
 
 const GUEST_KEY = 'cima:v1:guest-mode'
@@ -115,6 +116,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void fetchProfile(userId).then((p) => {
       if (alive) setProfile(p)
     })
+    // réenregistre l'abonnement push de ce téléphone s'il a changé (silencieux)
+    void refreshPushSubscription(supabase, userId).catch(() => undefined)
     return () => {
       alive = false
     }

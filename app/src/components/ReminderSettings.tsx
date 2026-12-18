@@ -8,6 +8,7 @@ import {
   disableReminders,
   enableReminders,
   loadReminderPrefs,
+  sendServerTest,
   showTestNotification,
   updateReminderHour,
   vapidPublicKey,
@@ -67,7 +68,8 @@ export function ReminderSettings() {
     setBusy(false)
     if (r.ok) {
       setEnabled(true)
-      setMessage({ tone: 'ok', text: `Rappels activés vers ${fmtHour(hour)}.` })
+      const t = await sendServerTest(client)
+      setMessage({ tone: 'ok', text: `Rappels activés vers ${fmtHour(hour)}.${t.ok ? ' Une notification de test arrive.' : ''}` })
     } else if (r.reason === 'denied') {
       setMessage({ tone: 'bad', text: 'Notifications refusées. Autorise-les dans les réglages du navigateur pour ce site, puis réessaie.' })
     } else {
@@ -101,13 +103,23 @@ export function ReminderSettings() {
     }
   }
 
+  // Vrai test : le serveur envoie une notification push à ce téléphone
   const onTest = async () => {
     setMessage(null)
-    try {
-      await showTestNotification()
-    } catch {
-      setMessage({ tone: 'bad', text: 'Notification de test impossible.' })
+    setBusy(true)
+    const r = await sendServerTest(client)
+    setBusy(false)
+    if (r.ok) {
+      setMessage({ tone: 'ok', text: 'Notification envoyée par le serveur : elle doit arriver dans quelques secondes.' })
+      return
     }
+    if (r.reason === 'no-subscription') {
+      setMessage({ tone: 'bad', text: 'Ce téléphone n’est plus abonné : désactive puis réactive les rappels.' })
+      return
+    }
+    // serveur injoignable : au moins vérifier l'affichage local
+    await showTestNotification().catch(() => undefined)
+    setMessage({ tone: 'bad', text: `Le serveur n’a pas pu envoyer le test${r.message ? ` (${r.message})` : ''}. Désactive puis réactive les rappels.` })
   }
 
   return (

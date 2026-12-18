@@ -8,6 +8,7 @@ import {
   iosVersion,
   isIOS,
   loadReminderPrefs,
+  sendServerTest,
   subscriptionRow,
   urlBase64ToUint8Array,
   type PushEnv,
@@ -217,5 +218,30 @@ describe('loadReminderPrefs', () => {
   it('lit le profil', async () => {
     const { client } = fakeClient({ reminders_enabled: true, reminder_hour: 8 })
     expect(await loadReminderPrefs(client, 'u1')).toEqual({ enabled: true, hour: 8 })
+  })
+})
+
+describe('sendServerTest', () => {
+  const client = (impl: () => Promise<unknown>) =>
+    ({ functions: { invoke: vi.fn(impl) } }) as unknown as SupabaseClient
+
+  it('appelle send-reminders en mode test', async () => {
+    const c = client(async () => ({ data: { sent: 1, failed: 0 }, error: null }))
+    expect(await sendServerTest(c)).toEqual({ ok: true })
+    expect((c.functions.invoke as ReturnType<typeof vi.fn>).mock.calls[0]).toEqual(['send-reminders', { body: { test: true } }])
+  })
+  it('signale un téléphone non abonné', async () => {
+    const c = client(async () => ({ data: { sent: 0, error: 'no_subscription' }, error: null }))
+    expect(await sendServerTest(c)).toEqual({ ok: false, reason: 'no-subscription' })
+  })
+  it('remonte un échec du service push', async () => {
+    const c = client(async () => ({ data: { sent: 0, failed: 1, errors: ['403'] }, error: null }))
+    expect(await sendServerTest(c)).toEqual({ ok: false, reason: 'push-failed', message: '403' })
+  })
+  it('gère une erreur réseau sans lever', async () => {
+    const c = client(async () => ({ data: null, error: { message: 'Failed to fetch' } }))
+    expect(await sendServerTest(c)).toMatchObject({ ok: false, reason: 'network' })
+    const t = client(async () => { throw new Error('boom') })
+    expect(await sendServerTest(t)).toMatchObject({ ok: false, reason: 'network', message: 'boom' })
   })
 })

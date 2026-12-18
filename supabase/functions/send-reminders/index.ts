@@ -3,7 +3,9 @@
 // Called every hour by pg_cron + pg_net (private.invoke_send_reminders), which
 // sends the shared secret in the `x-cron-secret` header. Deployed with
 // verify_jwt = false (see supabase/config.toml); the secret check below is the
-// only way in.
+// only way in for the hourly run. Without the secret, the only accepted call is
+// `{ test: true }` from a signed-in user (JWT checked), which pushes one test
+// notification to that user's own subscriptions.
 //
 // Secrets (supabase secrets set, never in the repo):
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (mailto:...), CRON_SECRET
@@ -94,11 +96,86 @@ export function buildMessage(t: Target, day: string): Payload {
   }
 }
 
+// Browser origins allowed to call the self-test path (the app on GitHub Pages + local dev).
+const ALLOWED_ORIGINS = [/^https:\/\/maxenceeroux\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/]
+
+function cors(req: Request): Record<string, string> {
+  const origin = req.headers.get('origin') ?? ''
+  if (!ALLOWED_ORIGINS.some((r) => r.test(origin))) return {}
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    Vary: 'Origin',
+  }
+}
+
+const TEST_PAYLOAD: Payload = {
+  title: '✅ Rappels activés',
+  body: 'Tout fonctionne : tu recevras ton rappel à l\'heure choisie, les jours où tu n\'as pas encore révisé.',
+  url: '#/',
+  tag: 'cima-reminder-test',
+}
+
+/**
+ * Self-test: a signed-in user asks for one push on their own subscriptions.
+ * Auth = the user's JWT (verified with Supabase Auth); only their rows are used.
+ */
+async function selfTest(req: Request): Promise<Response> {
+  const headers = cors(req)
+  const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
+  if (!token) return Response.json({ error: 'unauthorized' }, { status: 401, headers })
+  const sb = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
+  const { data: u, error: authError } = await sb.auth.getUser(token)
+  if (authError || !u.user) return Response.json({ error: 'unauthorized' }, { status: 401, headers })
+
+  const { data: subs, error } = await sb.from('push_subscriptions').select('endpoint, p256dh, auth').eq('user_id', u.user.id)
+  if (error) throw error
+  if (!subs?.length) return Response.json({ sent: 0, failed: 0, removed: 0, error: 'no_subscription' }, { headers })
+
+  webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
+  let sent = 0
+  let failed = 0
+  const expired: string[] = []
+  const errors: string[] = []
+  const results = await Promise.allSettled(subs.map((s) =>
+    webpush.sendNotification(
+      { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+      JSON.stringify(TEST_PAYLOAD),
+      { TTL: 600, urgency: 'high' },
+    )
+  ))
+  results.forEach((r, k) => {
+    if (r.status === 'fulfilled') return void sent++
+    const status = (r.reason as { statusCode?: number })?.statusCode
+    if (status === 404 || status === 410) expired.push(subs[k].endpoint)
+    else {
+      failed++
+      errors.push(String(status ?? 'error'))
+      console.error('[send-reminders] test push failed', status ?? '', String((r.reason as Error)?.message ?? r.reason))
+    }
+  })
+  if (expired.length) await sb.from('push_subscriptions').delete().in('endpoint', expired)
+  console.log('[send-reminders] self-test', JSON.stringify({ sent, failed, removed: expired.length }))
+  return Response.json({ sent, failed, removed: expired.length, errors }, { headers })
+}
+
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) })
   if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 })
 
   const secret = Deno.env.get('CRON_SECRET')
   if (!secret || !safeEqual(req.headers.get('x-cron-secret') ?? '', secret)) {
+    // No cron secret: only the per-user self-test is allowed.
+    try {
+      const body = await req.json().catch(() => null) as { test?: boolean } | null
+      if (body?.test === true) return await selfTest(req)
+    } catch (e) {
+      console.error('[send-reminders] self-test error', e instanceof Error ? e.message : e)
+      return Response.json({ error: 'internal_error' }, { status: 500, headers: cors(req) })
+    }
     return new Response('Unauthorized', { status: 401 })
   }
 

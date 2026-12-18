@@ -14,6 +14,7 @@ import { useProfileLite } from '../components/lesson/useProfileLite'
 import { useLessonProgress } from '../lib/lessonProgress'
 import { SUBJECT_NAMES, nextLesson, pathProgress } from '../lib/lessons'
 import { DEFAULT_EXAM_DATE } from '../config'
+import { ReminderPrompt } from '../components/ReminderPrompt'
 
 function daysUntil(date: string, now: Date): number | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
@@ -130,6 +131,8 @@ export default function Home() {
           </span>
         </Link>
       </motion.div>
+
+      <ReminderPrompt />
 
       {path.total > 0 && (
         <Link to="/apprendre" className="block rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:border-accent">

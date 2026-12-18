@@ -222,6 +222,53 @@ export async function updateReminderHour(client: SupabaseClient, userId: string,
   if (error) throw new Error(error.message)
 }
 
+/* ─── Test réel et entretien de l'abonnement ─────────────────────────────── */
+
+export type ServerTestResult =
+  | { ok: true }
+  | { ok: false; reason: 'no-subscription' | 'push-failed' | 'network'; message?: string }
+
+/**
+ * Demande au serveur d'envoyer une vraie notification push à mes appareils :
+ * vérifie toute la chaîne (abonnement en base, clés VAPID, service Apple/Google, SW).
+ */
+export async function sendServerTest(client: SupabaseClient): Promise<ServerTestResult> {
+  try {
+    const { data, error } = await client.functions.invoke('send-reminders', { body: { test: true } })
+    if (error) return { ok: false, reason: 'network', message: error.message }
+    const r = data as { sent?: number; failed?: number; error?: string; errors?: string[] } | null
+    if (r?.error === 'no_subscription') return { ok: false, reason: 'no-subscription' }
+    if (r && (r.sent ?? 0) > 0) return { ok: true }
+    return { ok: false, reason: 'push-failed', message: r?.errors?.join(', ') }
+  } catch (e) {
+    return { ok: false, reason: 'network', message: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+/**
+ * Au lancement : si les rappels sont actifs et la permission accordée, réenregistre
+ * l'abonnement du navigateur (iOS / Chrome peuvent le renouveler ou l'effacer).
+ * Silencieux : ne demande jamais la permission.
+ */
+export async function refreshPushSubscription(client: SupabaseClient, userId: string): Promise<void> {
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return
+  const key = vapidPublicKey()
+  if (!key) return
+  const prefs = await loadReminderPrefs(client, userId)
+  if (!prefs.enabled) return
+  const reg = await navigator.serviceWorker.ready
+  const appKey = urlBase64ToUint8Array(key)
+  let sub = await reg.pushManager.getSubscription()
+  if (sub && !sameKey(sub.options?.applicationServerKey, appKey)) {
+    await sub.unsubscribe().catch(() => false)
+    sub = null
+  }
+  sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey })
+  const { error } = await client.from('push_subscriptions').upsert(subscriptionRow(userId, sub), { onConflict: 'endpoint' })
+  if (error) throw new Error(error.message)
+}
+
 /** Notification locale de test (sans passer par le serveur). */
 export async function showTestNotification(registration?: Pick<ServiceWorkerRegistration, 'showNotification'>): Promise<void> {
   const reg = registration ?? (await navigator.serviceWorker.ready)
