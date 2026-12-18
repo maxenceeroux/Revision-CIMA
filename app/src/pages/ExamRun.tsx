@@ -15,6 +15,8 @@ import { Dialog } from '../components/Dialog'
 import { Button } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { subjectConfig } from '../lib/subjects'
+import { LessonBar } from '../components/fx/LessonBar'
+import { SPRING } from '../components/fx/springs'
 
 function fmt(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
@@ -145,7 +147,10 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
             <Icon name="timer" size={18} />
             {fmt(remaining)}
           </div>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="mx-1 min-w-0 flex-1">
+            <LessonBar value={answered / Math.max(1, count)} label={`Questions répondues : ${answered} sur ${count}`} tone="accent" className="!h-3" />
+          </div>
+          <div className="flex items-center gap-1">
             <ToolButton icon="calc" label="Calculatrice" onClick={() => setCalc(true)} />
             {hasTables && <ToolButton icon="table" label="Tables" onClick={() => setTables(true)} />}
             <ToolButton icon="grid" label="Revue des réponses" onClick={() => setView(view === 'review' ? 'question' : 'review')} active={view === 'review'} />
@@ -175,10 +180,10 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
             <motion.div
               key={card.id}
               custom={dir}
-              initial={{ opacity: 0, x: 24 * dir }}
+              initial={{ opacity: 0, x: 48 * dir }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 * dir }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, x: -48 * dir, transition: { duration: 0.12, ease: 'easeIn' } }}
+              transition={SPRING.bouncy}
               className="space-y-5 rounded-3xl border border-line bg-surface p-5 shadow-card"
             >
               <QuestionText card={card} lang={lang} />

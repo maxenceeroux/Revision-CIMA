@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
 import { recordLessonAnswer, useSettings } from '../../state/store'
 import { Icon } from '../../components/Icon'
-import { ProgressBar } from '../../components/ui'
+import { LessonBar } from '../../components/fx/LessonBar'
+import { SPRING } from '../../components/fx/springs'
+import { Igloo } from '../../components/igloo'
 import { QuestionStep } from '../../components/lesson/QuestionStep'
 import { Confetti } from '../../components/lesson/EndScreen'
 import { BigButton, Kbd, LIcon, LangSwitch, useEnter } from '../../components/lesson/kit'
@@ -201,7 +203,7 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
             <Icon name="close" />
           </button>
           <div className="min-w-0 flex-1">
-            <ProgressBar value={i / questions.length} label={`Test de passage : question ${i + 1} sur ${questions.length}`} tone="accent" />
+            <LessonBar value={i / questions.length} label={`Test de passage : question ${i + 1} sur ${questions.length}`} tone="accent" />
           </div>
           <span className="hidden text-xs tabular-nums text-muted sm:inline" aria-hidden="true">
             {i + 1}/{questions.length}
@@ -215,10 +217,10 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={id}
-          initial={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 48 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -24 }}
-          transition={{ duration: 0.2 }}
+          exit={{ opacity: 0, x: -48, transition: { duration: 0.14, ease: 'easeIn' } }}
+          transition={SPRING.bouncy}
           className="mx-auto flex w-full max-w-2xl flex-1 flex-col"
         >
           <QuestionStep
@@ -257,13 +259,23 @@ function Intro({
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 py-8">
       <div className="text-center">
-        <span className="mx-auto grid size-20 place-items-center rounded-full bg-accent-soft text-accent">
-          <LIcon name="spark" size={40} />
-        </span>
+        <motion.span
+          className="mx-auto block w-fit"
+          initial={{ scale: 0.4, y: 30, opacity: 0 }}
+          animate={{ scale: 1, y: 0, opacity: 1 }}
+          transition={SPRING.pop}
+        >
+          <Igloo pose="think" size={104} />
+        </motion.span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Passer le chapitre {chapter}</h1>
         <p className="mt-1 text-muted">Tu connais déjà ce chapitre ? Prouve-le et avance directement.</p>
       </div>
-      <ul className="space-y-2 rounded-3xl border border-line bg-surface p-4 text-[15px] shadow-card">
+      <motion.ul
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...SPRING.bouncy, delay: 0.12 }}
+        className="space-y-2 rounded-3xl border border-line bg-surface p-4 text-[15px] shadow-card"
+      >
         <li>
           <strong>{total} questions</strong> mélangées, sans explication ni indice.
         </li>
@@ -279,7 +291,7 @@ function Intro({
           Réussi : {plural(lessons, 'leçon')} {lessons > 1 ? 'validées' : 'validée'} d’un coup (sans XP de leçon).
         </li>
         <li>Les cartes du chapitre restent dans tes révisions.</li>
-      </ul>
+      </motion.ul>
       {wait ? (
         <p className="rounded-2xl bg-warn-soft px-4 py-3 text-center text-sm text-warn" role="status">
           Test raté récemment : tu pourras le retenter à {hhmm(wait)}.
@@ -317,19 +329,42 @@ function EndPanel({
     <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8 text-center" role="status" aria-live="polite">
       {confetti && <Confetti />}
       <motion.div
-        initial={{ scale: 0.6, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-        className={`grid size-24 place-items-center rounded-full shadow-card ${confetti ? 'bg-accent text-accent-fg' : 'bg-accent-soft text-accent'}`}
+        className="relative"
+        initial={{ scale: 0.3, y: 40, opacity: 0 }}
+        animate={{ scale: 1, y: 0, opacity: 1 }}
+        transition={SPRING.pop}
       >
-        <LIcon name={icon} size={48} filled={icon === 'crown'} />
+        <Igloo pose={confetti ? 'party' : 'sad'} size={128} />
+        {confetti && (
+          <motion.span
+            className="absolute -right-2 -top-1 grid size-11 place-items-center rounded-full bg-amber-400 text-white shadow-card"
+            initial={{ scale: 0, rotate: -40 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ ...SPRING.pop, delay: 0.35 }}
+          >
+            <LIcon name={icon} size={24} filled={icon === 'crown'} />
+          </motion.span>
+        )}
       </motion.div>
       <div className="max-w-sm space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-        {lines.map((l) => (
-          <p key={l} className="text-muted first:font-semibold first:text-fg">
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...SPRING.bouncy, delay: 0.15 }}
+          className={`text-3xl font-extrabold tracking-tight ${confetti ? 'text-warn' : ''}`}
+        >
+          {title}
+        </motion.h1>
+        {lines.map((l, k) => (
+          <motion.p
+            key={l}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING.bouncy, delay: 0.3 + k * 0.12 }}
+            className="text-muted first-of-type:font-semibold first-of-type:text-fg"
+          >
             {l}
-          </p>
+          </motion.p>
         ))}
       </div>
       <div className="w-full max-w-sm space-y-2">
@@ -337,7 +372,7 @@ function EndPanel({
           {primary.label} <Kbd>Entrée</Kbd>
         </BigButton>
         {secondary && (
-          <button type="button" onClick={secondary.onClick} className="min-h-12 w-full rounded-2xl font-semibold text-accent hover:bg-surface-2">
+          <button type="button" onClick={secondary.onClick} className="min-h-12 w-full rounded-2xl font-bold uppercase tracking-wide text-accent hover:bg-surface-2">
             {secondary.label}
           </button>
         )}

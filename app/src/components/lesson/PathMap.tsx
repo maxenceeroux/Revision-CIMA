@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
-import { Icon } from '../Icon'
-import { lessonPath, type PathChapter } from '../../lib/lessons'
+import { useReducedMotion } from 'motion/react'
+import { type PathChapter } from '../../lib/lessons'
 import { placementPath } from '../../lib/placement'
-import { LIcon, Stars } from './kit'
+import { LIcon } from './kit'
+import { ChapterChest, PathNodeView, useFreshUnlocks } from './PathNode'
 import { chapterTitle, chapterTitleFr } from '../../lib/subjects'
 import { useSettings } from '../../state/store'
 
@@ -15,6 +15,7 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
   const currentRef = useRef<HTMLAnchorElement>(null)
   const reduce = useReducedMotion()
   const { questionLang } = useSettings()
+  const fresh = useFreshUnlocks(path.flatMap((pc) => pc.nodes.filter((n) => n.status !== 'locked').map((n) => n.lesson.id)))
   useEffect(() => {
     if (autoScroll) currentRef.current?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
   }, [autoScroll, reduce])
@@ -44,7 +45,7 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
                   <Link
                     to={placementPath(ch.subject, ch.chapter)}
                     aria-label={`Passer le chapitre ${ch.chapter} grâce à un test de passage`}
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-4 text-sm font-semibold text-accent transition hover:border-accent"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-4 text-sm font-semibold text-accent transition hover:border-accent active:scale-95"
                   >
                     <LIcon name="spark" size={16} /> Passer ce chapitre
                   </Link>
@@ -59,64 +60,18 @@ export function PathMap({ path, resume, autoScroll = true }: { path: PathChapter
             </div>
 
             <ul className="mt-6 flex flex-col items-center gap-6">
-              {pc.nodes.map((n) => {
-                const x = OFFSETS[n.index % OFFSETS.length]
-                const title = n.lesson.title_fr || n.lesson.title
-                const isCurrent = n.status === 'current'
-                const started = !!resume[n.lesson.id]
-                const circle =
-                  n.status === 'done'
-                    ? 'bg-accent text-accent-fg shadow-[0_6px_0_0_color-mix(in_oklab,var(--accent)_60%,black)]'
-                    : isCurrent
-                      ? 'bg-accent text-accent-fg shadow-[0_6px_0_0_color-mix(in_oklab,var(--accent)_60%,black)] ring-4 ring-accent/30 ring-offset-4 ring-offset-bg'
-                      : 'bg-surface-2 text-muted shadow-[0_6px_0_0_var(--line)]'
-                const inner = (
-                  <>
-                    <span className={`relative grid size-18 place-items-center rounded-full transition active:translate-y-1 ${circle}`}>
-                      {n.status === 'done' ? <Icon name="check" size={32} /> : isCurrent ? <LIcon name="play" size={30} filled /> : <LIcon name="lock" size={26} />}
-                      {isCurrent && !reduce && (
-                        <motion.span
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-accent"
-                          animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
-                          transition={{ duration: 1.6, repeat: Infinity }}
-                        />
-                      )}
-                    </span>
-                    {n.status === 'done' &&
-                      (n.stars > 0 ? (
-                        <Stars value={n.stars} className="mt-2" />
-                      ) : (
-                        <span className="mt-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted">Validée par test</span>
-                      ))}
-                    <span className={`mt-1 max-w-44 text-center text-sm font-semibold leading-tight ${n.status === 'locked' ? 'text-muted' : ''}`}>{title}</span>
-                    {isCurrent && (
-                      <span className="mt-1 rounded-full bg-accent-soft px-3 py-0.5 text-xs font-bold text-accent">
-                        {started ? 'Reprendre' : 'Commencer'} · {n.lesson.minutes} min
-                      </span>
-                    )}
-                  </>
-                )
-                const label = `${title} : ${n.status === 'done' ? (n.stars > 0 ? `terminée, ${n.stars} étoile${n.stars > 1 ? 's' : ''}` : 'validée par test') : isCurrent ? (started ? 'en cours, reprendre' : 'à faire') : 'verrouillée'}`
-                return (
-                  <li key={n.lesson.id} style={{ transform: `translateX(${x}px)` }}>
-                    {n.status === 'locked' ? (
-                      <span className="flex cursor-not-allowed flex-col items-center opacity-70" aria-label={label} role="img">
-                        {inner}
-                      </span>
-                    ) : (
-                      <Link
-                        ref={isCurrent ? currentRef : undefined}
-                        to={lessonPath(n)}
-                        aria-label={label}
-                        className="flex flex-col items-center rounded-3xl p-1"
-                      >
-                        {inner}
-                      </Link>
-                    )}
-                  </li>
-                )
-              })}
+              {pc.nodes.map((n) => (
+                <PathNodeView
+                  key={n.lesson.id}
+                  ref={n.status === 'current' ? currentRef : undefined}
+                  node={n}
+                  x={OFFSETS[n.index % OFFSETS.length]}
+                  started={!!resume[n.lesson.id]}
+                  fresh={fresh.has(n.lesson.id)}
+                  order={n.index}
+                />
+              ))}
+              <ChapterChest open={pc.crown} gold={pc.goldCrown} />
             </ul>
           </li>
         )

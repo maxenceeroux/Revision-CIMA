@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { CARD_BY_ID } from '../content/load'
 import { ALL_SECTIONS, type Card, type QuestionLang } from '../content/types'
@@ -10,6 +11,10 @@ import { AnswerInput, Explanation, LangToggle, QuestionText } from '../component
 import { Chip, PageHeader, Panel, ProgressBar, toneFor } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { topicLabel } from '../lib/topics'
+import { Igloo } from '../components/igloo'
+import { Confetti } from '../components/fx/Confetti'
+import { CountUp } from '../components/fx/CountUp'
+import { SPRING } from '../components/fx/springs'
 
 export default function ExamResult() {
   const { id = '' } = useParams()
@@ -17,6 +22,9 @@ export default function ExamResult() {
   const exam = data.exams.find((e) => e.id === id)
   const detail = loadExamDetail(id)
   const [filter, setFilter] = useState<'all' | 'wrong' | 'flagged'>('wrong')
+  // Célébration seulement à l'arrivée juste après la soumission (pas en relisant l'historique)
+  const [fresh] = useState(() => !!exam && Date.now() - new Date(exam.created_at).getTime() < 60_000)
+  const [skip, setSkip] = useState(false)
   if (!exam) return <Navigate to="/examen" replace />
 
   const pct = exam.total ? exam.correct / exam.total : 0
@@ -34,8 +42,31 @@ export default function ExamResult() {
   return (
     <div className="space-y-5">
       <PageHeader back="/examen" title="Résultat" subtitle={`${exam.subject} · ${new Date(exam.created_at).toLocaleString('fr-FR')}`} />
+      {fresh && pass && !skip && <Confetti onEnd={() => setSkip(true)} />}
       <Panel className="text-center">
-        <p className={`text-5xl font-black tabular-nums ${pass ? 'text-ok' : 'text-bad'}`}>{Math.round(pct * 100)}%</p>
+        <div onPointerDown={() => setSkip(true)}>
+          <motion.div
+            className="mx-auto w-fit"
+            initial={fresh ? { scale: 0.3, y: 30, opacity: 0 } : false}
+            animate={{ scale: 1, y: 0, opacity: 1 }}
+            transition={SPRING.pop}
+          >
+            <Igloo pose={pass ? 'party' : 'think'} size={fresh ? 104 : 72} />
+          </motion.div>
+          {fresh && (
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...SPRING.bouncy, delay: 0.2 }}
+              className={`mb-1 text-base font-extrabold ${pass ? 'text-warn' : 'text-muted'}`}
+            >
+              {pass ? 'Seuil atteint, bravo !' : 'Chaque examen blanc te rapproche du seuil.'}
+            </motion.p>
+          )}
+        </div>
+        <p className={`text-5xl font-black tabular-nums ${pass ? 'text-ok' : 'text-bad'}`}>
+          <CountUp value={Math.round(pct * 100)} format={(n) => `${Math.round(n)}%`} duration={1.1} delay={0.25} skip={!fresh || skip} />
+        </p>
         <p className="mt-1 font-semibold">
           {exam.correct}/{exam.total} bonnes réponses · {Math.round(exam.duration_s / 60)} min
         </p>

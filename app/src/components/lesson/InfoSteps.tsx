@@ -1,4 +1,6 @@
+import { motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
+import { SPRING } from '../fx/springs'
 import { Markdown } from '../Markdown'
 import { Icon } from '../Icon'
 import type { LessonStep } from '../../lib/lessons'
@@ -63,12 +65,23 @@ export function RecapStep({ step, lang, onDone, cta = 'Continuer' }: { step: Rec
         <h2 className="text-2xl font-bold tracking-tight">L’essentiel en {bullets.length} points</h2>
         <ul className="space-y-2" lang={fr ? 'fr' : 'en'}>
           {bullets.map((b, i) => (
-            <li key={i} className="flex gap-3 rounded-2xl border border-line bg-surface p-3">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ok-soft text-ok">
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ ...SPRING.bouncy, delay: 0.08 + i * 0.07 }}
+              className="flex gap-3 rounded-2xl border border-line bg-surface p-3"
+            >
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ ...SPRING.pop, delay: 0.2 + i * 0.07 }}
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-ok-soft text-ok"
+              >
                 <Icon name="check" size={16} />
-              </span>
+              </motion.span>
               <Markdown className="text-[15px]">{b}</Markdown>
-            </li>
+            </motion.li>
           ))}
         </ul>
         {step.trap_fr && (

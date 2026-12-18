@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
 import { AnswerInput, QuestionText } from '../Answer'
 import { Markdown } from '../Markdown'
@@ -8,6 +8,10 @@ import { checkAnswer, type Response } from '../../lib/scoring'
 import { questionCard, type LessonQuestion } from '../../lib/lessons'
 import { haptic } from '../../lib/haptics'
 import { ActionBar, BigButton, Kbd, LIcon, pick, useEnter } from './kit'
+import { Igloo } from '../igloo'
+import { Burst } from '../fx/Burst'
+import { StreakFlame } from '../fx/StreakFlame'
+import { BOUNCE, BOUNCE_T, SHAKE, SHAKE_T, SPRING } from '../fx/springs'
 
 /** `test` : test de passage, ni explication ni aide en français après la réponse (juste / faux + bonne réponse). */
 export type QuestionKind = 'pretest' | 'check' | 'case' | 'quiz' | 'test'
@@ -30,6 +34,7 @@ export function QuestionStep({
   lang,
   scenario,
   label,
+  streak = 0,
   onDone,
 }: {
   q: LessonQuestion
@@ -38,6 +43,8 @@ export function QuestionStep({
   lang: QuestionLang
   scenario?: { en: string; fr?: string }
   label?: string
+  /** Bonnes réponses d'affilée avant cette question (affichage seulement). */
+  streak?: number
   onDone: (correct: boolean) => void
 }) {
   const card = useMemo(() => questionCard(q, id), [q, id])
@@ -45,6 +52,7 @@ export function QuestionStep({
   const [result, setResult] = useState<boolean | null>(null)
   const revealed = result !== null
   const praise = useMemo(() => PRAISE[Math.floor(Math.random() * PRAISE.length)], [])
+  const reduce = useReducedMotion()
 
   function validate() {
     if (revealed || !filled(response)) return
@@ -80,6 +88,11 @@ export function QuestionStep({
   const pretest = kind === 'pretest'
   const test = kind === 'test'
   const tone = !revealed ? 'none' : result ? 'ok' : pretest ? 'info' : 'bad'
+  const combo = result && !pretest ? streak + 1 : 0
+  const numeric = q.qtype === 'numeric'
+  // Retour visuel : rebond si juste, tremblement doux si faux
+  // (les choix QCM s'animent eux-mêmes dans AnswerInput ; ici seulement la saisie numérique)
+  const answerFx = !revealed || reduce || !numeric ? undefined : result ? BOUNCE : pretest ? undefined : SHAKE
 
   return (
     <div className="flex flex-1 flex-col">
@@ -94,6 +107,12 @@ export function QuestionStep({
         ) : label ? (
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">{label}</p>
         ) : null}
+        {numeric && !revealed && (
+          <div className="flex items-center gap-2 text-sm font-semibold text-muted">
+            <Igloo pose="think" size={44} />
+            <span>Sors la calculette, on réfléchit ensemble.</span>
+          </div>
+        )}
 
         {scenario && (
           <div className="rounded-3xl border border-line bg-surface-2 p-4" lang={fr && scenario.fr ? 'fr' : 'en'}>
@@ -103,15 +122,20 @@ export function QuestionStep({
         )}
 
         <QuestionText card={card} lang={lang} />
-        <AnswerInput
-          card={card}
-          response={response}
-          onChange={setResponse}
-          onSubmit={validate}
-          reveal={revealed}
-          idPrefix={id}
-          lang={lang}
-        />
+        <motion.div animate={answerFx} transition={result ? BOUNCE_T : SHAKE_T}>
+          <AnswerInput
+            card={card}
+            response={response}
+            onChange={(r) => {
+              setResponse(r)
+              if (r.kind === 'choice') haptic('tap')
+            }}
+            onSubmit={validate}
+            reveal={revealed}
+            idPrefix={id}
+            lang={lang}
+          />
+        </motion.div>
       </div>
 
       <ActionBar tone={tone}>
@@ -119,16 +143,44 @@ export function QuestionStep({
           {revealed && (
             <motion.div
               key="fb"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-3 space-y-2"
+              transition={{ ...SPRING.bouncy, delay: 0.05 }}
+              className="mb-3 max-h-[45dvh] space-y-2 overflow-y-auto overscroll-contain"
               role="status"
               aria-live="polite"
             >
-              <p className={`flex items-center gap-2 text-lg font-bold ${result ? 'text-ok' : pretest ? 'text-accent' : 'text-bad'}`}>
-                {result ? <Icon name="check" /> : pretest ? <LIcon name="bulb" /> : <Icon name="close" />}
-                {test ? (result ? 'Bonne réponse' : 'Réponse incorrecte') : result ? praise : pretest ? 'Bien essayé ! Voici la réponse.' : 'Pas tout à fait. On retient :'}
-              </p>
+              <div className="flex items-center gap-3">
+                <Igloo pose={result ? (combo >= 3 ? 'party' : 'happy') : pretest ? 'think' : 'sad'} size={56} />
+                <div className="min-w-0 flex-1">
+                  <p className={`flex items-center gap-2 text-xl font-extrabold ${result ? 'text-ok' : pretest ? 'text-accent' : 'text-bad'}`}>
+                    <motion.span
+                      className="relative grid size-8 shrink-0 place-items-center rounded-full bg-current"
+                      initial={reduce ? false : { scale: 0, rotate: -45 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={SPRING.pop}
+                    >
+                      <span className="text-white dark:text-black">
+                        {result ? <Icon name="check" size={20} /> : pretest ? <LIcon name="bulb" size={18} /> : <Icon name="close" size={18} />}
+                      </span>
+                      {result && <Burst color="bg-ok" radius={34} />}
+                    </motion.span>
+                    {test ? (result ? 'Bonne réponse' : 'Réponse incorrecte') : result ? praise : pretest ? 'Bien essayé !' : 'Pas tout à fait…'}
+                  </p>
+                  {combo >= 3 ? (
+                    <motion.p
+                      initial={reduce ? false : { scale: 0.5, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ ...SPRING.pop, delay: 0.15 }}
+                      className="mt-0.5 inline-flex origin-left items-center gap-1 text-sm font-extrabold text-warn"
+                    >
+                      <StreakFlame size={20} delay={0.15} /> {combo} d’affilée !
+                    </motion.p>
+                  ) : (
+                    !result && !test && <p className="mt-0.5 text-sm font-semibold text-muted">{pretest ? 'Voici la réponse, tu vas l’apprendre.' : 'Pas grave, on retient :'}</p>
+                  )}
+                </div>
+              </div>
               {!test && expl && <Markdown className="text-[15px]">{expl}</Markdown>}
               {!test && other && (
                 <details className="text-sm text-muted">

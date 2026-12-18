@@ -1,5 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
+import { PressButton } from '../fx/PressButton'
+import { SPRING } from '../fx/springs'
 
 /* ─── Icônes propres au parcours ──────────────────────────────────────────── */
 
@@ -68,10 +71,24 @@ export function useEnter(fn: () => void, enabled = true): void {
 /* ─── Barre d'action (gros bouton en bas, zone du pouce) ──────────────────── */
 
 export function ActionBar({ children, tone = 'none' }: { children: ReactNode; tone?: 'none' | 'ok' | 'bad' | 'info' }) {
-  const bg = { none: 'bg-bg', ok: 'bg-ok-soft', bad: 'bg-bad-soft', info: 'bg-accent-soft' }[tone]
+  const bg = { none: '', ok: 'bg-ok-soft', bad: 'bg-bad-soft', info: 'bg-accent-soft' }[tone]
   return (
-    <div className={`sticky bottom-0 z-10 -mx-4 mt-6 border-t border-line px-4 pb-safe pt-3 md:-mx-8 md:px-8 ${bg}`}>
-      <div className="mx-auto max-w-2xl pb-3">{children}</div>
+    <div className="sticky bottom-0 z-10 -mx-4 mt-6 overflow-hidden border-t-2 border-line bg-bg px-4 pb-safe pt-3 md:-mx-8 md:px-8">
+      {/* Bandeau de résultat : la couleur glisse depuis le bas (ressort) */}
+      <AnimatePresence initial={false}>
+        {tone !== 'none' && (
+          <motion.div
+            key={tone}
+            aria-hidden="true"
+            className={`absolute inset-0 ${bg}`}
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={SPRING.bouncy}
+          />
+        )}
+      </AnimatePresence>
+      <div className="relative mx-auto max-w-2xl pb-3">{children}</div>
     </div>
   )
 }
@@ -89,22 +106,10 @@ export function BigButton({
   variant?: 'primary' | 'ok' | 'bad' | 'secondary'
   autoFocus?: boolean
 }) {
-  const cls = {
-    primary: 'bg-accent text-accent-fg',
-    ok: 'bg-ok text-white dark:text-black',
-    bad: 'bg-bad text-white dark:text-black',
-    secondary: 'border border-line bg-surface text-fg',
-  }[variant]
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      autoFocus={autoFocus}
-      className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-5 text-lg font-bold shadow-card transition active:scale-[0.98] disabled:opacity-40 disabled:shadow-none ${cls}`}
-    >
+    <PressButton onClick={onClick} disabled={disabled} variant={variant} autoFocus={autoFocus}>
       {children}
-    </button>
+    </PressButton>
   )
 }
 
