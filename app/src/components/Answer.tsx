@@ -1,7 +1,9 @@
+import { motion } from 'motion/react'
 import { hasFrench, type Card, type QuestionLang } from '../content/types'
 import { formatNumber, parseNumeric, type Response } from '../lib/scoring'
 import { Icon } from './Icon'
 import { Markdown } from './Markdown'
+import { SPRING } from './fx/springs'
 
 const LETTERS = 'ABCDEFGH'
 
@@ -155,14 +157,25 @@ export function AnswerInput({
           badge = 'bg-bad text-white dark:text-black'
         } else if (reveal) cls = 'border-line bg-surface opacity-70'
         return (
-          <button
+          <motion.button
             key={i}
             type="button"
             role={multi ? 'checkbox' : 'radio'}
             aria-checked={isSel}
             disabled={disabled}
             onClick={() => toggle(i)}
-            className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-3 py-2.5 text-left transition ${cls} ${reveal ? 'cursor-default' : ''}`}
+            // le choix sélectionné se « soulève » ; à la correction : rebond si juste, secousse si faux
+            initial={false}
+            animate={
+              reveal && isSel && isRight
+                ? { y: 0, scale: [1, 1.05, 0.98, 1] }
+                : reveal && isSel
+                  ? { y: 0, x: [0, -8, 7, -4, 0] }
+                  : { y: !reveal && isSel ? -3 : 0, scale: 1, x: 0 }
+            }
+            transition={reveal ? { duration: 0.36, ease: 'easeOut' } : SPRING.pop}
+            whileTap={disabled || reveal ? undefined : { scale: 0.97, y: 1 }}
+            className={`flex min-h-14 w-full touch-manipulation items-center gap-3 rounded-2xl border-2 border-b-4 px-3 py-2.5 text-left transition-colors ${cls} ${!reveal && isSel ? 'shadow-card' : ''} ${reveal ? 'cursor-default' : ''}`}
           >
             <span className={`grid size-8 shrink-0 place-items-center ${multi ? "rounded-lg" : "rounded-full"} text-sm font-bold ${badge}`}>
               {reveal && isRight ? <Icon name="check" size={18} /> : reveal && isSel ? <Icon name="close" size={16} /> : LETTERS[i]}
@@ -172,7 +185,7 @@ export function AnswerInput({
             </span>
             {reveal && isSel && <span className="sr-only">(ta réponse)</span>}
             {reveal && isRight && <span className="sr-only">(bonne réponse)</span>}
-          </button>
+          </motion.button>
         )
       })}
     </div>

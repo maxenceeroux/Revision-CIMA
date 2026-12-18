@@ -14,6 +14,7 @@ import { LessonBar } from '../components/fx/LessonBar'
 import { StreakFlame } from '../components/fx/StreakFlame'
 import { Celebration } from '../components/fx/Celebration'
 import { PressButton } from '../components/fx/PressButton'
+import { CountUp } from '../components/fx/CountUp'
 import { SPRING } from '../components/fx/springs'
 import { streak } from '../lib/stats'
 import { Icon } from '../components/Icon'
@@ -346,15 +347,18 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
     <Centered>
       <Celebration
         title="Session terminée"
-        subtitle={<p>+{xp} XP · {ok}/{list.length} justes</p>}
+        subtitle={<p className="text-lg font-extrabold text-warn">+{xp} XP</p>}
         pose={ratio >= 0.75 ? 'party' : 'happy'}
         confetti={ratio >= 0.5}
         streakDays={days}
-        stats={[
-          { label: 'XP gagnés', value: xp, format: (n) => `+${Math.round(n)}`, tone: 'warn' },
-          { label: 'Précision', value: Math.round(ratio * 100), format: (n) => `${Math.round(n)} %`, tone: 'ok' },
-          { label: 'Maîtrisées', value: mastered, format: (n) => `${Math.round(n)}/${list.length}`, tone: 'accent' },
-        ]}
+        stats={[]}
+        extra={(skip) => (
+          <div className="grid w-full grid-cols-3 gap-3">
+            <Big label="Justes" value={ok} total={list.length} tone="text-ok" delay={0.45} skip={skip} />
+            <Big label="Maîtrisées" value={mastered} tone="text-accent" delay={0.63} skip={skip} />
+            <Big label="À revoir" value={list.length - mastered} tone="text-warn" delay={0.81} skip={skip} />
+          </div>
+        )}
       >
         {sure.length > 0 && (
           <div className="w-full rounded-3xl border border-warn/30 bg-warn-soft p-4 text-left">
@@ -369,7 +373,6 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
             </ul>
           </div>
         )}
-        <p className="text-sm text-muted">{list.length - mastered} carte{list.length - mastered > 1 ? 's' : ''} à revoir</p>
         <div className="grid w-full gap-2">
           <PressButton onClick={onAgain}>Nouvelle session</PressButton>
           <Link to="/" className="min-h-12 rounded-2xl px-5 py-3 font-bold uppercase tracking-wide text-accent hover:bg-surface-2">
@@ -378,5 +381,21 @@ function Summary({ results, onAgain }: { results: Result[]; onAgain: () => void 
         </div>
       </Celebration>
     </Centered>
+  )
+}
+
+function Big({ label, value, total, tone, delay, skip }: { label: string; value: number; total?: number; tone: string; delay: number; skip: boolean }) {
+  return (
+    <motion.div
+      initial={skip ? false : { opacity: 0, y: 24, scale: 0.7 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ ...SPRING.pop, delay: skip ? 0 : delay }}
+      className="rounded-3xl border-2 border-b-4 border-line bg-surface p-3"
+    >
+      <p className={`text-2xl font-extrabold tabular-nums ${tone}`}>
+        <CountUp value={value} delay={delay + 0.1} duration={0.7} skip={skip} format={(n) => (total === undefined ? String(Math.round(n)) : `${Math.round(n)}/${total}`)} />
+      </p>
+      <p className="text-xs font-semibold text-muted">{label}</p>
+    </motion.div>
   )
 }

@@ -42,7 +42,7 @@ export function Celebration({
   const reduce = useReducedMotion()
   const [skip, setSkip] = useState(!!reduce)
   const base = extra ? 0.75 : 0.45
-  const streakDelay = base + stats.length * 0.18 + 0.5
+  const streakDelay = base + Math.max(stats.length, 3) * 0.18 + 0.5
   return (
     <div className="flex w-full flex-1 flex-col items-center justify-center gap-5 py-8 text-center" onPointerDown={() => setSkip(true)}>
       {confetti && !skip && <Confetti />}
@@ -58,11 +58,13 @@ export function Celebration({
         {subtitle && <div className="mt-1 text-muted">{subtitle}</div>}
       </motion.div>
       {extra?.(skip)}
-      <dl className="grid w-full max-w-sm gap-2" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
-        {stats.map((s, i) => (
-          <StatCard key={s.label} {...s} delay={base + i * 0.18} skip={skip} />
-        ))}
-      </dl>
+      {stats.length > 0 && (
+        <dl className="grid w-full max-w-sm gap-2" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+          {stats.map((s, i) => (
+            <StatCard key={s.label} {...s} delay={base + i * 0.18} skip={skip} />
+          ))}
+        </dl>
+      )}
       {streakDays !== undefined && streakDays > 0 && (
         <motion.p
           initial={skip ? false : { opacity: 0, scale: 0.6 }}

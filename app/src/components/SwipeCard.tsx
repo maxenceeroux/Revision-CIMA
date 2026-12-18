@@ -73,7 +73,14 @@ export const SwipeCard = forwardRef<
       animate={{ scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
     >
-      <div className="relative h-full w-full" style={{ perspective: 1400 }}>
+      {/* réaction à la correction : petit rebond si juste, secousse douce si faux */}
+      <motion.div
+        className="relative h-full w-full"
+        style={{ perspective: 1400 }}
+        initial={false}
+        animate={flipped ? (correct ? { scale: [1, 1.035, 0.99, 1], x: 0 } : { x: [0, -10, 9, -6, 4, 0], scale: 1 }) : { scale: 1, x: 0 }}
+        transition={{ duration: 0.4, ease: 'easeOut', delay: flipped && correct ? 0.12 : 0 }}
+      >
         <motion.div
           className="relative h-full w-full"
           style={{ transformStyle: 'preserve-3d' }}
@@ -102,7 +109,14 @@ export const SwipeCard = forwardRef<
             style={{ transform: 'rotateY(180deg)' }}
           >
             <div className={`flex items-center gap-2 px-5 py-3 font-bold ${correct ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad'}`} role="status">
-              <Icon name={correct ? 'check' : 'close'} />
+              <motion.span
+                className="grid"
+                initial={false}
+                animate={flipped ? { scale: [0.4, 1.25, 1], rotate: [-30, 8, 0] } : { scale: 1, rotate: 0 }}
+                transition={{ duration: 0.4, delay: 0.18 }}
+              >
+                <Icon name={correct ? 'check' : 'close'} />
+              </motion.span>
               {correct ? 'Bonne réponse' : 'Pas tout à fait'}
               <span className="ml-auto text-xs font-medium text-muted">{topicLabel(card.topic, lang)}</span>
             </div>
@@ -117,7 +131,7 @@ export const SwipeCard = forwardRef<
             <div className="border-t border-line bg-surface px-4 py-3">{flipped && footer}</div>
           </section>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Tampons de swipe */}
       <motion.div

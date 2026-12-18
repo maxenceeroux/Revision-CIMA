@@ -90,8 +90,9 @@ export function QuestionStep({
   const tone = !revealed ? 'none' : result ? 'ok' : pretest ? 'info' : 'bad'
   const combo = result && !pretest ? streak + 1 : 0
   const numeric = q.qtype === 'numeric'
-  // Retour visuel sur le bloc de réponses : rebond si juste, tremblement doux si faux
-  const answerFx = !revealed || reduce ? undefined : result ? BOUNCE : pretest ? undefined : SHAKE
+  // Retour visuel : rebond si juste, tremblement doux si faux
+  // (les choix QCM s'animent eux-mêmes dans AnswerInput ; ici seulement la saisie numérique)
+  const answerFx = !revealed || reduce || !numeric ? undefined : result ? BOUNCE : pretest ? undefined : SHAKE
 
   return (
     <div className="flex flex-1 flex-col">

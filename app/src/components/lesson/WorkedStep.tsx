@@ -7,6 +7,7 @@ import { formatNumber } from '../../lib/scoring'
 import { checkBlank, type WorkedRow } from '../../lib/lessons'
 import { haptic } from '../../lib/haptics'
 import { ActionBar, BigButton, Kbd, pick, useEnter } from './kit'
+import { SPRING } from '../fx/springs'
 
 type RowState = { input: string; tries: number; solved: boolean; gaveUp: boolean }
 
@@ -79,8 +80,9 @@ export function WorkedStep({
             return (
               <motion.li
                 key={i}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={SPRING.bouncy}
                 className={`rounded-2xl border p-3 ${i === cur ? 'border-accent bg-surface shadow-card' : 'border-line bg-surface'}`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -89,10 +91,15 @@ export function WorkedStep({
                     {pick(lang, r.label, r.label_fr)}
                   </span>
                   {!ask && (
-                    <span className={`font-bold tabular-nums ${r.blank ? (s.solved ? 'text-ok' : 'text-warn') : ''}`}>
+                    <motion.span
+                      initial={r.blank ? { scale: 0.4, opacity: 0 } : false}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={SPRING.pop}
+                      className={`inline-block font-bold tabular-nums ${r.blank ? (s.solved ? 'text-ok' : 'text-warn') : ''}`}
+                    >
                       {r.blank && s.solved && <Icon name="check" size={16} className="mr-1 inline" />}
                       {fmt(r)}
-                    </span>
+                    </motion.span>
                   )}
                 </div>
                 {r.formula && <p className="mt-1 font-mono text-sm text-muted">{r.formula}{ask ? ' = ?' : ` = ${fmt(r)}`}</p>}
