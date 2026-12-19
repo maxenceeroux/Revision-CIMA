@@ -3,17 +3,20 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Icon } from '../Icon'
 import { lessonPath, type PathNode as PathNodeData } from '../../lib/lessons'
+import { currentUser } from '../../state/store'
 import { Burst } from '../fx/Burst'
 import { SPRING } from '../fx/springs'
 import { LIcon, Stars } from './kit'
 
 /* ─── Mémoire locale des nœuds déjà vus débloqués (animation de déblocage une seule fois) ── */
 
-const SEEN_KEY = 'cima.fx.unlocked'
+/** Par compte (id ou 'guest') : un autre compte du même appareil a son propre historique. */
+const seenKey = () => `cima:v1:${currentUser()}:fx-unlocked`
 
 function readSeen(): Set<string> | null {
   try {
-    const raw = localStorage.getItem(SEEN_KEY)
+    localStorage.removeItem('cima.fx.unlocked') // ancienne clé commune à tous les comptes
+    const raw = localStorage.getItem(seenKey())
     return raw ? new Set(JSON.parse(raw) as string[]) : null
   } catch {
     return null
@@ -35,7 +38,7 @@ export function useFreshUnlocks(unlockedIds: string[]): Set<string> {
     try {
       const seen = readSeen() ?? new Set<string>()
       for (const id of unlockedIds) seen.add(id)
-      localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]))
+      localStorage.setItem(seenKey(), JSON.stringify([...seen]))
     } catch {
       /* stockage indisponible : pas d'animation de déblocage, rien de grave */
     }

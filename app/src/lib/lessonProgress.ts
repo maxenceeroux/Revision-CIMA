@@ -16,6 +16,7 @@ import {
   updateSettings,
 } from '../state/store'
 import { findLesson, isTestedOut, mergeResult, type LessonResult, type ProgressMap } from './lessons'
+import { placementFailKey } from './placement'
 
 export interface ResumePoint {
   lessonId: string
@@ -138,9 +139,10 @@ export function testOutLessons(results: Record<string, LessonResult>): string[] 
 
 /* Échecs au test de passage : locaux à l'appareil (délai de réessai), comme les points de reprise. */
 const placementKey = (uid: string) => `cima:v1:${uid}:placement-fails`
-const placementId = (subject: string, chapter: number) => `${subject.toUpperCase()}:${chapter}`
+const placementId = placementFailKey
 
-function readPlacementFails(): Record<string, string> {
+/** Échecs au test de passage de cet appareil pour le compte courant (clé « MATIÈRE:chapitre » → date ISO). */
+export function readPlacementFails(): Record<string, string> {
   try {
     const raw = localStorage.getItem(placementKey(currentUser()))
     return raw ? (JSON.parse(raw) as Record<string, string>) : {}

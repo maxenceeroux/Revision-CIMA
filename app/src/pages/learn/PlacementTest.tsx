@@ -15,18 +15,18 @@ import { BigButton, Kbd, LIcon, LangSwitch, useEnter } from '../../components/le
 import { Blocked, Overlay } from '../../components/lesson/Screens'
 import { haptic } from '../../lib/haptics'
 import { chaptersFor, lessonPath, nextLesson } from '../../lib/lessons'
-import { getLessonProgress, placementFailedAt, recordPlacementFailure, setLastSubject, testOutLessons } from '../../lib/lessonProgress'
+import { getLessonProgress, readPlacementFails, recordPlacementFailure, setLastSubject, testOutLessons } from '../../lib/lessonProgress'
 import {
   PLACEMENT_COOLDOWN_MS,
+  abandonIsFailure,
   cannotPass,
   isPassed,
   mistakesLeft,
   passMark,
   pickPlacementQuestions,
   placementPath,
+  placementRetryAt,
   placementScope,
-  placementSize,
-  retryAt,
   testedOutResults,
   type PlacementQuestion,
   type PlacementScope,
@@ -52,6 +52,8 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
   // Portée figée à l'ouverture : la réussite modifie la progression, l'écran final doit rester stable.
   const [scope] = useState<PlacementScope | null>(() => placementScope(subject, chapter, getLessonProgress().lessons))
   const [phase, setPhase] = useState<Phase>('intro')
+  // Tirage fait dès l'intro : elle annonce le vrai nombre de questions (et aucun bouton si le stock est vide)
+  const [planned] = useState<PlacementQuestion[]>(() => (scope ? pickPlacementQuestions(scope) : []))
   const [questions, setQuestions] = useState<PlacementQuestion[]>([])
   const [i, setI] = useState(0)
   const [correct, setCorrect] = useState(0)
@@ -64,6 +66,23 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
   useEffect(() => {
     if (scope) setLastSubject(scope.subject)
   }, [scope])
+
+  // Test en cours avec au moins une réponse : quitter de n'importe quelle façon compte comme un échec
+  // (bouton, Échap, retour, navigation = démontage, fermeture d'onglet = pagehide)
+  const abandon = useRef(false)
+  abandon.current = abandonIsFailure(phase, correct + wrong)
+  useEffect(() => {
+    const leave = () => {
+      if (!abandon.current) return
+      abandon.current = false
+      recordPlacementFailure(subject, chapter)
+    }
+    window.addEventListener('pagehide', leave)
+    return () => {
+      window.removeEventListener('pagehide', leave)
+      leave()
+    }
+  }, [subject, chapter])
 
   const subjectPath = `/apprendre/${subject.toLowerCase()}`
   const quitRef = useRef<() => void>(() => {})
@@ -86,21 +105,19 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
     )
   }
 
-  const total = questions.length || placementSize(scope.chapters.length)
-  const wait = retryAt(placementFailedAt(subject, chapter))
+  const total = questions.length || planned.length
+  const wait = placementRetryAt(readPlacementFails(), subject, chapter)
   const others = scope.chapters.filter((c) => c !== chapter)
 
   function quit() {
-    // Abandon après au moins une erreur = échec (sinon on pourrait contourner le délai de réessai).
-    if (phase === 'run' && wrong > 0) recordPlacementFailure(subject, chapter)
+    // Abandon après au moins une réponse = échec (enregistré au démontage, cf. `abandon`).
     navigate(subjectPath)
   }
   quitRef.current = quit
 
   function start() {
-    const qs = pickPlacementQuestions(scope!)
-    if (!qs.length) return
-    setQuestions(qs)
+    if (!planned.length || placementRetryAt(readPlacementFails(), subject, chapter)) return
+    setQuestions(planned)
     setI(0)
     setCorrect(0)
     setWrong(0)
@@ -124,9 +141,11 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
     setWrong(w)
     const last = i + 1 >= questions.length
     if (cannotPass(w, questions.length) || (last && !isPassed(c, questions.length))) {
+      abandon.current = false
       recordPlacementFailure(subject, chapter)
       setPhase('failed')
     } else if (last) {
+      abandon.current = false
       // seules les leçons encore non faites sont écrites (lecture fraîche : une leçon finie entre-temps garde son résultat)
       setWritten(testOutLessons(testedOutResults(scope!, getLessonProgress().lessons, new Date().toISOString())).length)
       haptic('success')
@@ -264,7 +283,8 @@ function Intro({
   onStart: () => void
   onCancel: () => void
 }) {
-  useEnter(onStart, !wait)
+  const empty = total === 0
+  useEnter(onStart, !wait && !empty)
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 py-8">
       <div className="text-center">
@@ -280,6 +300,7 @@ function Intro({
         <Said line={mascotLine(host, 'placementIntro')} className="mt-1" />
         <p className="mt-1 text-muted">Réussis le test et avance directement.</p>
       </div>
+      {!empty && (
       <motion.ul
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -287,7 +308,7 @@ function Intro({
         className="space-y-2 rounded-3xl border border-line bg-surface p-4 text-[15px] shadow-card"
       >
         <li>
-          <strong>{total} questions</strong> mélangées, sans explication ni indice.
+          <strong>{plural(total, 'question')}</strong> mélangées, sans explication ni indice.
         </li>
         <li>
           Il faut <strong>{passMark(total)} bonnes réponses sur {total}</strong> (80 %).
@@ -302,15 +323,22 @@ function Intro({
         </li>
         <li>Les cartes du chapitre restent dans tes révisions.</li>
       </motion.ul>
-      {wait ? (
+      )}
+      {empty ? (
+        <p className="rounded-2xl bg-warn-soft px-4 py-3 text-center text-sm text-warn" role="status">
+          Pas encore de questions pour tester ce chapitre : fais les leçons du parcours.
+        </p>
+      ) : wait ? (
         <p className="rounded-2xl bg-warn-soft px-4 py-3 text-center text-sm text-warn" role="status">
           Test raté récemment : tu pourras le retenter à {hhmm(wait)}.
         </p>
       ) : null}
       <div className="space-y-2">
-        <BigButton onClick={onStart} disabled={!!wait} autoFocus={!wait}>
-          Commencer le test {!wait && <Kbd>Entrée</Kbd>}
-        </BigButton>
+        {!empty && (
+          <BigButton onClick={onStart} disabled={!!wait} autoFocus={!wait}>
+            Commencer le test {!wait && <Kbd>Entrée</Kbd>}
+          </BigButton>
+        )}
         <button type="button" onClick={onCancel} className="min-h-12 w-full rounded-2xl font-semibold text-muted hover:bg-surface-2">
           Plus tard
         </button>

@@ -67,12 +67,13 @@ function Deck({ onRestart }: { onRestart: () => void }) {
   // Purement visuel : série de bonnes réponses (flamme + éclat de la barre)
   const [combo, setCombo] = useState(0)
   const [flash, setFlash] = useState(0)
+  // série tenue dans une ref : pas de setState imbriqué dans un updater (doublé en StrictMode)
+  const comboRef = useRef(0)
   const onReveal = useCallback((ok: boolean) => {
-    setCombo((c) => {
-      const n = ok ? c + 1 : 0
-      if (n >= 3) setFlash((f) => f + 1)
-      return n
-    })
+    const n = ok ? comboRef.current + 1 : 0
+    comboRef.current = n
+    setCombo(n)
+    if (n >= 3) setFlash((f) => f + 1)
   }, [])
 
   const card = queue[index]

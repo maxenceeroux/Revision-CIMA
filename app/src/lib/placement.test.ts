@@ -3,6 +3,7 @@ import type { Card } from '../content/types'
 import { buildPath, collectChapters, isUnlocked, learnedChapters, mergeResult, nextLesson, type LessonChapter, type LessonResult, type ProgressMap } from './lessons'
 import {
   PLACEMENT_COOLDOWN_MS,
+  abandonIsFailure,
   cannotPass,
   isPassed,
   isTestedOut,
@@ -10,7 +11,9 @@ import {
   passMark,
   pickPlacementQuestions,
   placementPath,
+  placementFailKey,
   placementPool,
+  placementRetryAt,
   placementScope,
   placementSize,
   retryAt,
@@ -241,5 +244,51 @@ describe('réessai après un échec', () => {
     expect(retryAt(NOW, failed + 10 * 60_000)).toBe(failed + PLACEMENT_COOLDOWN_MS)
     expect(retryAt(NOW, failed + PLACEMENT_COOLDOWN_MS)).toBeNull()
     expect(retryAt('n’importe quoi')).toBeNull()
+  })
+})
+
+describe('réessai : le délai couvre le chapitre raté et au-delà', () => {
+  const failed = Date.parse(NOW)
+  const fails = { [placementFailKey('p2', 2)]: NOW }
+  const soon = failed + 10 * 60_000
+  it('bloque le chapitre raté et tout test qui le couvre (chapitres suivants)', () => {
+    expect(placementRetryAt(fails, 'P2', 2, soon)).toBe(failed + PLACEMENT_COOLDOWN_MS)
+    expect(placementRetryAt(fails, 'P2', 3, soon)).toBe(failed + PLACEMENT_COOLDOWN_MS)
+  })
+  it('laisse ouverts les chapitres avant, les autres matières, et tout après une heure', () => {
+    expect(placementRetryAt(fails, 'P2', 1, soon)).toBeNull()
+    expect(placementRetryAt(fails, 'E2', 3, soon)).toBeNull()
+    expect(placementRetryAt(fails, 'P2', 3, failed + PLACEMENT_COOLDOWN_MS)).toBeNull()
+  })
+  it('garde le délai le plus lointain', () => {
+    const later = new Date(failed + 20 * 60_000).toISOString()
+    expect(placementRetryAt({ ...fails, [placementFailKey('P2', 1)]: later }, 'P2', 3, soon)).toBe(failed + 20 * 60_000 + PLACEMENT_COOLDOWN_MS)
+  })
+  it('abandon après au moins une réponse = échec ; avant la première réponse ou hors test, non', () => {
+    expect(abandonIsFailure('run', 1)).toBe(true)
+    expect(abandonIsFailure('run', 0)).toBe(false)
+    expect(abandonIsFailure('intro', 0)).toBe(false)
+    expect(abandonIsFailure('passed', 10)).toBe(false)
+    expect(abandonIsFailure('failed', 3)).toBe(false)
+  })
+})
+
+describe('chapitre sans question', () => {
+  const bare: LessonChapter[] = collectChapters({
+    'content/p2/lessons/ch01.json': {
+      subject: 'P2',
+      chapter: 1,
+      section: 'A',
+      title: 'Bare',
+      lessons: [{ id: 'z1', title: 'z1', minutes: 5, steps: [{ type: 'concept', title: 'c', body_md: 'x' }] }],
+    },
+  })
+  it('aucun tirage (l’intro masque le bouton) ; sinon le nombre annoncé = questions réellement tirées', () => {
+    const scope = placementScope('P2', 1, {}, bare)!
+    expect(scope).not.toBeNull()
+    expect(pickPlacementQuestions(scope, mulberry32(1), bare, [])).toEqual([])
+    const few = pickPlacementQuestions(scope, mulberry32(1), bare, [card('p2-ch01-a', 1), card('p2-ch01-b', 1)])
+    expect(few.length).toBeLessThan(placementSize(1))
+    expect(few).toHaveLength(2)
   })
 })

@@ -247,6 +247,40 @@ export function retryAt(failedAt: string | null | undefined, now: number = Date.
   return at > now ? at : null
 }
 
+/** Clé d'un échec enregistré (matière + chapitre visé), cf. lib/lessonProgress.ts. */
+export function placementFailKey(subject: string, chapter: number): string {
+  return `${subject.toUpperCase()}:${chapter}`
+}
+
+/**
+ * Délai de réessai d'un test visant `target` : un échec sur le chapitre F bloque pendant
+ * PLACEMENT_COOLDOWN_MS tous les tests visant F ou un chapitre au-delà (ils couvrent F),
+ * pas seulement le même chapitre. Les tests visant un chapitre avant F restent ouverts.
+ */
+export function placementRetryAt(
+  fails: Record<string, string>,
+  subject: string,
+  target: number,
+  now: number = Date.now(),
+): number | null {
+  const s = subject.toUpperCase()
+  let at: number | null = null
+  for (const [k, failedAt] of Object.entries(fails)) {
+    const i = k.lastIndexOf(':')
+    if (k.slice(0, i) !== s) continue
+    const ch = Number(k.slice(i + 1))
+    if (!Number.isFinite(ch) || ch > target) continue
+    const r = retryAt(failedAt, now)
+    if (r !== null && (at === null || r > at)) at = r
+  }
+  return at
+}
+
+/** Quitter le test en cours (bouton, retour, navigation, fermeture) après au moins une réponse = échec. */
+export function abandonIsFailure(phase: string, answered: number): boolean {
+  return phase === 'run' && answered > 0
+}
+
 export function placementPath(subject: string, chapter: number): string {
   return `/apprendre/${subject.toLowerCase()}/test/${chapter}`
 }

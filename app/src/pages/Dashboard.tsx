@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CARDS, CARD_BY_ID } from '../content/load'
 import { isSubjectId, sectionLabel, sectionLabelEn, SUBJECT_IDS, SUBJECTS, subjectConfig, useSubject, type SubjectId } from '../lib/subjects'
-import { useData, useSettings } from '../state/store'
+import { currentUser, useData, useSettings } from '../state/store'
 import { SubjectPicker } from '../components/SubjectPicker'
 import { useCurrentSubject } from '../components/lesson/useDailyPlan'
 import { useLessonProgress } from '../lib/lessonProgress'
@@ -49,12 +49,13 @@ const RELIABILITY: Record<string, string> = {
   bonne: 'Estimation assez solide, à confirmer en examen blanc.',
 }
 
-/** Matière affichée sur la page Progrès : mémorisée sur l'appareil, sinon la matière du parcours en cours. */
-const PROGRESS_SUBJECT_KEY = 'cima:v1:progress-subject'
+/** Matière affichée sur la page Progrès : mémorisée sur l'appareil par compte, sinon la matière du parcours en cours. */
+const progressSubjectKey = (uid: string) => `cima:v1:${uid}:progress-subject`
 
 function readProgressSubject(): SubjectId | null {
   try {
-    const v = localStorage.getItem(PROGRESS_SUBJECT_KEY)
+    localStorage.removeItem('cima:v1:progress-subject') // ancienne clé commune à tous les comptes
+    const v = localStorage.getItem(progressSubjectKey(currentUser()))
     return isSubjectId(v) ? v : null
   } catch {
     return null
@@ -66,7 +67,7 @@ function useProgressSubject(): [SubjectId, (id: SubjectId) => void] {
   const [subject, setSubject] = useState<SubjectId>(() => readProgressSubject() ?? (isSubjectId(current) ? current : 'P2'))
   useEffect(() => {
     try {
-      localStorage.setItem(PROGRESS_SUBJECT_KEY, subject)
+      localStorage.setItem(progressSubjectKey(currentUser()), subject)
     } catch {
       /* stockage indisponible : choix non mémorisé */
     }
