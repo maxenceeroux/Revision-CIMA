@@ -18,14 +18,34 @@ const PERKS: { icon: IconName; hue: Hue; title: string; text: string }[] = [
 ]
 
 /** Carte de démo qui se retourne en boucle (statique si « réduire les animations »). */
+const MOBILE_TEASER_QUERY = '(max-width: 767px)'
+
+/** Téléphone (largeur < 768 px) : vrai tant que la requête correspond, mis à jour en direct. */
+function useMobileTeaser(): boolean {
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(MOBILE_TEASER_QUERY).matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.(MOBILE_TEASER_QUERY)
+    if (!mq) return
+    const update = () => setMobile(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+  return mobile
+}
+
+/** Une seule vidéo : verticale (9:16) sur téléphone, 16:9 sur ordinateur ; rien n'est chargé avant lecture. */
 function TeaserVideo() {
   const base = import.meta.env.BASE_URL
+  const mobile = useMobileTeaser()
+  const name = mobile ? 'teaser-mobile' : 'teaser'
   return (
-    <figure className="mx-auto w-full max-w-xl">
+    <figure className={`mx-auto w-full ${mobile ? 'max-w-[320px]' : 'max-w-xl'}`}>
       <video
-        className="aspect-video w-full rounded-3xl border-4 border-surface bg-black shadow-pop"
-        src={`${base}teaser.mp4`}
-        poster={`${base}teaser-poster.jpg`}
+        key={name}
+        className={`${mobile ? 'aspect-[9/16]' : 'aspect-video'} w-full rounded-3xl border-4 border-surface bg-black shadow-pop`}
+        src={`${base}${name}.mp4`}
+        poster={`${base}${name}-poster.jpg`}
         controls
         playsInline
         preload="none"

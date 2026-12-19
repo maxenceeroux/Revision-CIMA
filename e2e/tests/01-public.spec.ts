@@ -1,4 +1,4 @@
-import { checkOverflow, expect, open, skipOnboarding, test } from '../lib/app'
+import { checkOverflow, expect, isMobile, open, skipOnboarding, test } from '../lib/app'
 
 test.describe('Pages publiques', () => {
   test('1. Landing : titre, vidéo teaser, lien Confidentialité lisible sans compte', async ({ page, request }, info) => {
@@ -17,7 +17,8 @@ test.describe('Pages publiques', () => {
     await expect(video).toHaveCount(1)
     await expect(video).toHaveAttribute('aria-label', /Vidéo de présentation/)
     const src = await video.evaluate((v: HTMLVideoElement) => v.currentSrc || v.src)
-    expect(src).toMatch(/teaser\.mp4$/)
+    // une seule vidéo : verticale sur téléphone, 16:9 sur ordinateur
+    expect(src).toMatch(isMobile(info) ? /teaser-mobile\.mp4$/ : /\/teaser\.mp4$/)
     const head = await request.get(src)
     expect(head.status(), 'teaser.mp4 répond 200').toBe(200)
     expect(head.headers()['content-type']).toMatch(/video\/mp4/)
