@@ -240,10 +240,20 @@ export function progressLine(o: GapsInput, who: Character): MascotLine {
 
 /* ─── Classement : commentaire du rang ───────────────────────────────────────── */
 
-export function rankLine(o: { rank: number | null; total: number }, who: Character): MascotLine {
-  const { rank, total } = o
+/**
+ * `missing` : l'élève a des points mais n'est pas classé (seuil de réponses de la catégorie, ex. Cerveau
+ * 50 réponses) : nombre de réponses manquantes, 0 si la raison est autre. Absent : aucun point.
+ */
+export function rankLine(o: { rank: number | null; total: number; missing?: number }, who: Character): MascotLine {
+  const { rank, total, missing } = o
   const igloo = who === 'igloo'
   const say = (text: string, pose: MascotPose): MascotLine => ({ who, text, pose })
+  if (rank === null && missing !== undefined && missing > 0)
+    return igloo
+      ? say(`Encore ${plural(missing, 'réponse')} et tu entres au classement !`, 'wave')
+      : say(`Plus que ${plural(missing, 'réponse')} avant le classement. Tu y es presque.`, 'smug')
+  if (rank === null && missing !== undefined)
+    return igloo ? say('Pas encore classé ici cette semaine. Continue, ça vient !', 'wave') : say('Pas encore classé ici. Le classement t’attend, il est patient.', 'smug')
   if (rank === null)
     return igloo ? say('Pas encore de points cette semaine. Une leçon et tu entres au classement !', 'wave') : say('Pas encore de points cette semaine. Le classement t’attend, il est patient.', 'smug')
   if (rank === 1) return igloo ? say('Numéro 1 ! Je suis tellement fier de toi.', 'party') : say('Numéro 1. Je savais que tu avais ça en toi. Bon, je l’espérais.', 'party')

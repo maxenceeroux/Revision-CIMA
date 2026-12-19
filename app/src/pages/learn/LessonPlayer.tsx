@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
@@ -77,26 +77,31 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     wrong: resume.current?.wrong ?? 0,
     quizCorrect: resume.current?.quizCorrect ?? 0,
   }))
-  const [finished, setFinished] = useState<{ stars: number; xp: number } | null>(null)
+  // `seconds` figé à la fin : recalculé à chaque rendu, le compteur du temps repartait de 0 (et avançait)
+  // à chaque mise à jour du store pendant l'écran de fin
+  const [finished, setFinished] = useState<{ stars: number; xp: number; seconds: number } | null>(null)
   // Purement visuel : série de bonnes réponses en cours (flamme + éclat de la barre), durée de la leçon
   const [combo, setCombo] = useState(0)
   const [flash, setFlash] = useState(0)
   const startedAt = useRef(Date.now())
-  const stage = useRef<HTMLDivElement>(null)
   // Début d'affichage de l'écran courant (temps de réponse des attempts « lesson »)
   const shownAt = useRef(Date.now())
   useEffect(() => {
     shownAt.current = Date.now()
   }, [i])
-  // Focus sur le nouvel écran (lecteurs d'écran, clavier) sans faire défiler
+  // Focus sur le nouvel écran (lecteurs d'écran, clavier) sans faire défiler.
+  // Ref callback stable : appelée au montage de chaque écran. Un effet sur [i] focalisait l'écran
+  // SORTANT (AnimatePresence mode="wait" garde l'ancien écran pendant sa sortie), puis le focus
+  // retombait sur <body> à son démontage. Un champ déjà focalisé (autoFocus) n'est pas volé.
   const firstScreen = useRef(true)
-  useEffect(() => {
+  const stage = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
     if (firstScreen.current) {
       firstScreen.current = false
       return
     }
-    stage.current?.focus({ preventScroll: true })
-  }, [i])
+    if (!el.contains(document.activeElement)) el.focus({ preventScroll: true })
+  }, [])
 
   // Échap = quitter (avec sauvegarde)
   const quitRef = useRef<() => void>(() => {})
@@ -163,7 +168,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       xp,
       completed_at: new Date().toISOString(),
     })
-    setFinished({ stars, xp })
+    setFinished({ stars, xp, seconds: Math.round((Date.now() - startedAt.current) / 1000) })
   }
 
   const answered = (correct: boolean, quiz = false, scored = true) => {
@@ -203,7 +208,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
           quizTotal={quizTotal}
           correct={c.correct}
           wrong={c.wrong}
-          seconds={Math.round((Date.now() - startedAt.current) / 1000)}
+          seconds={finished.seconds}
           continueLabel={fromSession ? 'Suite de ma session' : nextRef ? 'Leçon suivante' : 'Retour au parcours'}
           onContinue={() => navigate(fromSession ? '/apprendre/session' : nextRef ? lessonPath(nextRef) : subjectPath)}
           onBack={() => navigate(subjectPath)}

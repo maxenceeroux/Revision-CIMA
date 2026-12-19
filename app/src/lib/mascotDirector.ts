@@ -131,10 +131,10 @@ export function lessonEndLines(pref: CoachPref, o: { perfect: boolean; seed: num
 }
 
 /** Classement : Plume commente le rang, Igloo propose quoi faire (ou le seul coach choisi fait les deux). */
-export function leaderboardLines(pref: CoachPref, o: { rank: number | null; total: number; seed: number }): MascotLine[] {
+export function leaderboardLines(pref: CoachPref, o: { rank: number | null; total: number; seed: number; missing?: number }): MascotLine[] {
   const commenter: Character = pref === 'igloo' ? 'igloo' : 'plume'
   const adviser: Character = pref === 'plume' ? 'plume' : 'igloo'
-  return [rankLine({ rank: o.rank, total: o.total }, commenter), line(adviser, 'rankAction', o.seed)]
+  return [rankLine({ rank: o.rank, total: o.total, missing: o.missing }, commenter), line(adviser, 'rankAction', o.seed)]
 }
 
 /** Test de passage : animateur choisi sur le chapitre (même règle que les leçons). */

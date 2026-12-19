@@ -207,7 +207,8 @@ function CategoryPanel({ cat, rows, me }: { cat: CategoryId; rows: Parameters<ty
   const rest = ranking.ranked.slice(3)
   const { coach } = useSettings()
   // Plume commente le rang, Igloo propose quoi faire (affichage seulement, le calcul ne change pas)
-  const talk = leaderboardLines(coach, { rank: mine?.rank ?? null, total: ranking.ranked.length, seed: hashString(cat) })
+  // Non classé mais avec des points (seuil de réponses) : le dire, pas « pas encore de points »
+  const talk = leaderboardLines(coach, { rank: mine?.rank ?? null, total: ranking.ranked.length, seed: hashString(cat), missing: myUnranked?.missing })
 
   // Ta ligne : collée en bas de l'écran quand elle est hors champ.
   const [myEl, setMyEl] = useState<HTMLLIElement | null>(null)

@@ -135,6 +135,15 @@ describe('duos', () => {
     expect(b.who).toBe('igloo')
     expect(leaderboardLines('igloo', { rank: null, total: 0, seed: 0 }).every((x) => x.who === 'igloo')).toBe(true)
   })
+  it('classement : non classé faute de réponses (Cerveau < 50) ≠ « pas encore de points »', () => {
+    const [a] = leaderboardLines('both', { rank: null, total: 12, seed: 0, missing: 20 })
+    expect(a.text).toContain('20 réponses')
+    expect(a.text).not.toMatch(/pas encore de points/i)
+    const [o] = leaderboardLines('igloo', { rank: null, total: 12, seed: 0, missing: 0 })
+    expect(o.text).not.toMatch(/pas encore de points/i)
+    const [n] = leaderboardLines('both', { rank: null, total: 12, seed: 0 })
+    expect(n.text).toMatch(/pas encore de points/i)
+  })
   it('distribution et validation du réglage', () => {
     expect(castFor('both')).toEqual(['igloo', 'plume'])
     expect(castFor('plume')).toEqual(['plume'])
