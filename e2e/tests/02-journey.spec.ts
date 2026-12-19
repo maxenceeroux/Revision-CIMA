@@ -98,11 +98,11 @@ test('2. Inscription : code faux, pseudo pris, mot de passe court refusés ; ins
   await open(page, '/')
   const carousel = page.getByRole('region', { name: 'Découverte de l’application' })
   await expect(carousel).toBeVisible()
-  for (let i = 1; i <= 3; i++) {
-    await expect(carousel.getByText(`${i} / 4`)).toBeVisible()
+  for (let i = 1; i <= 4; i++) {
+    await expect(carousel.getByText(`${i} / 5`)).toBeVisible()
     await page.getByRole('button', { name: 'Suivant' }).click()
   }
-  await expect(carousel.getByText('4 / 4')).toBeVisible()
+  await expect(carousel.getByText('5 / 5')).toBeVisible()
   await page.getByRole('button', { name: 'C’est parti' }).click()
   await expect(page.getByRole('heading', { name: /Réviser le CIMA/ })).toBeVisible()
 

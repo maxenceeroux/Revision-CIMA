@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { QuestionLang } from '../../content/types'
 import { AnswerInput, QuestionText } from '../Answer'
@@ -8,7 +8,8 @@ import { checkAnswer, type Response } from '../../lib/scoring'
 import { questionCard, type LessonQuestion } from '../../lib/lessons'
 import { haptic } from '../../lib/haptics'
 import { ActionBar, BigButton, Kbd, LIcon, pick, useEnter } from './kit'
-import { Igloo } from '../igloo'
+import { CHARACTER_INFO, Mascot, type Character } from '../mascot'
+import type { MascotLine } from '../../lib/mascotLines'
 import { Burst } from '../fx/Burst'
 import { StreakFlame } from '../fx/StreakFlame'
 import { BOUNCE, BOUNCE_T, SHAKE, SHAKE_T, SPRING } from '../fx/springs'
@@ -35,6 +36,8 @@ export function QuestionStep({
   scenario,
   label,
   streak = 0,
+  host = 'igloo',
+  coach,
   onDone,
 }: {
   q: LessonQuestion
@@ -45,6 +48,10 @@ export function QuestionStep({
   label?: string
   /** Bonnes réponses d'affilée avant cette question (affichage seulement). */
   streak?: number
+  /** Animateur de la leçon (mascotte par défaut). */
+  host?: Character
+  /** Réaction de la mascotte à la réponse (voir mascotDirector), appelée une fois à la validation. */
+  coach?: (correct: boolean, ms: number) => MascotLine | null
   onDone: (correct: boolean) => void
 }) {
   const card = useMemo(() => questionCard(q, id), [q, id])
@@ -53,11 +60,17 @@ export function QuestionStep({
   const revealed = result !== null
   const praise = useMemo(() => PRAISE[Math.floor(Math.random() * PRAISE.length)], [])
   const reduce = useReducedMotion()
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
+  const [said, setSaid] = useState<MascotLine | null>(null)
 
   function validate() {
     if (revealed || !filled(response)) return
     const ok = checkAnswer(card, response)
     setResult(ok)
+    if (coach) setSaid(coach(ok, Date.now() - shownAt.current))
     haptic(ok ? 'success' : kind === 'pretest' ? 'tap' : 'error')
   }
   function next() {
@@ -109,7 +122,7 @@ export function QuestionStep({
         ) : null}
         {numeric && !revealed && (
           <div className="flex items-center gap-2 text-sm font-semibold text-muted">
-            <Igloo pose="think" size={44} />
+            <Mascot who={host} pose="think" size={44} />
             <span>Sors la calculette, on réfléchit ensemble.</span>
           </div>
         )}
@@ -151,7 +164,11 @@ export function QuestionStep({
               aria-live="polite"
             >
               <div className="flex items-center gap-3">
-                <Igloo pose={result ? (combo >= 3 ? 'party' : 'happy') : pretest ? 'think' : 'sad'} size={56} />
+                <Mascot
+                  who={said?.who ?? host}
+                  pose={said?.pose ?? (result ? (combo >= 3 ? 'party' : 'happy') : pretest ? 'think' : 'sad')}
+                  size={56}
+                />
                 <div className="min-w-0 flex-1">
                   <p className={`flex items-center gap-2 text-xl font-extrabold ${result ? 'text-ok' : pretest ? 'text-accent' : 'text-bad'}`}>
                     <motion.span
@@ -177,7 +194,12 @@ export function QuestionStep({
                       <StreakFlame size={20} delay={0.15} /> {combo} d’affilée !
                     </motion.p>
                   ) : (
-                    !result && !test && <p className="mt-0.5 text-sm font-semibold text-muted">{pretest ? 'Voici la réponse, tu vas l’apprendre.' : 'Pas grave, on retient :'}</p>
+                    !result && !test && !said && <p className="mt-0.5 text-sm font-semibold text-muted">{pretest ? 'Voici la réponse, tu vas l’apprendre.' : 'Pas grave, on retient :'}</p>
+                  )}
+                  {said && (
+                    <p className="mt-0.5 text-sm font-semibold text-fg" data-speaker={said.who}>
+                      <span className={`font-black ${said.who === 'plume' ? 'text-violet' : 'text-accent'}`}>{CHARACTER_INFO[said.who].name} :</span> {said.text}
+                    </p>
                   )}
                 </div>
               </div>

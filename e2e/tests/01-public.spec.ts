@@ -3,10 +3,10 @@ import { checkOverflow, expect, open, skipOnboarding, test } from '../lib/app'
 test.describe('Pages publiques', () => {
   test('1. Landing : titre, vidéo teaser, lien Confidentialité lisible sans compte', async ({ page, request }, info) => {
     await open(page, '/')
-    // premier lancement : la présentation (4 écrans) précède la landing
+    // premier lancement : la présentation (5 écrans) précède la landing
     const carousel = page.getByRole('region', { name: 'Découverte de l’application' })
     await expect(carousel).toBeVisible()
-    await expect(carousel.getByText('1 / 4')).toBeVisible()
+    await expect(carousel.getByText('1 / 5')).toBeVisible()
     await checkOverflow(page, info, 'présentation')
     await skipOnboarding(page)
 

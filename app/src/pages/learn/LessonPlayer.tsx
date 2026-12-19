@@ -7,7 +7,9 @@ import { Icon } from '../../components/Icon'
 import { LessonBar } from '../../components/fx/LessonBar'
 import { StreakFlame } from '../../components/fx/StreakFlame'
 import { SPRING } from '../../components/fx/springs'
-import { IglooSays } from '../../components/igloo'
+import { MascotSays } from '../../components/mascot'
+import { hashString, lessonEndLines, react, reactionLine, startCast, type CastState } from '../../lib/mascotDirector'
+import { line as mascotLine } from '../../lib/mascotLines'
 import { QuestionStep } from '../../components/lesson/QuestionStep'
 import { WorkedStep } from '../../components/lesson/WorkedStep'
 import { ConceptStep, RecapStep } from '../../components/lesson/InfoSteps'
@@ -57,7 +59,10 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
   const progress = useLessonProgress()
   const ref = useMemo(() => findLesson(lessonId), [lessonId])
   const screens = useMemo(() => (ref ? flatten(ref.lesson.steps) : []), [ref])
-  const { questionLang } = useSettings()
+  const { questionLang, coach } = useSettings()
+  // Distribution de la leçon : animateur, séries, apparitions de Plume (purement présentationnel)
+  const cast = useRef<CastState | null>(null)
+  if (!cast.current) cast.current = startCast(lessonId, coach)
   const [lang, setLang] = useState<QuestionLang>(questionLang)
   // Leçon ouverte (aussi depuis la session du jour ou un lien direct) = dernière matière étudiée
   useEffect(() => {
@@ -118,6 +123,13 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
   }
 
   const lesson = ref.lesson
+  const host = cast.current.host
+  const seed = hashString(lesson.id)
+  const coachFor = (easy: boolean) => (correct: boolean, ms: number) => {
+    const r = react(cast.current!, { correct, ms, easy })
+    cast.current = r.state
+    return reactionLine(r.reaction, seed + r.state.asked)
+  }
   const subjectPath = `/apprendre/${ref.subject.toLowerCase()}`
   const quizTotal = screens.filter((s) => s.kind === 'quiz').length
 
@@ -195,6 +207,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
           continueLabel={fromSession ? 'Suite de ma session' : nextRef ? 'Leçon suivante' : 'Retour au parcours'}
           onContinue={() => navigate(fromSession ? '/apprendre/session' : nextRef ? lessonPath(nextRef) : subjectPath)}
           onBack={() => navigate(subjectPath)}
+          lines={lessonEndLines(coach, { perfect: finished.stars === 3, seed })}
         />
       </Overlay>
     )
@@ -214,6 +227,8 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
         lang={lang}
         label={`Quiz final · question ${screen.n + 1}/${screen.total}`}
         streak={combo}
+        host={host}
+        coach={coachFor(false)}
         onDone={(ok) => answered(ok, true)}
       />
     )
@@ -221,10 +236,12 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     const s = screen.step
     switch (s.type) {
       case 'pretest':
-        body = <QuestionStep q={s} id={id} kind="pretest" lang={lang} onDone={() => answered(false, false, false)} />
+        body = <QuestionStep q={s} id={id} kind="pretest" lang={lang} host={host} onDone={() => answered(false, false, false)} />
         break
       case 'check':
-        body = <QuestionStep q={s} id={id} kind="check" lang={lang} label="Vérifie" streak={combo} onDone={(ok) => answered(ok)} />
+        body = (
+          <QuestionStep q={s} id={id} kind="check" lang={lang} label="Vérifie" streak={combo} host={host} coach={coachFor(true)} onDone={(ok) => answered(ok)} />
+        )
         break
       case 'case':
         body = (
@@ -235,6 +252,8 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
             lang={lang}
             label="Mise en situation"
             streak={combo}
+            host={host}
+            coach={coachFor(false)}
             scenario={{ en: s.scenario_md, fr: s.scenario_fr_md }}
             onDone={(ok) => answered(ok)}
           />
@@ -304,12 +323,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
             <h1 className="text-lg font-bold leading-tight">{pick(lang, lesson.title, lesson.title_fr)}</h1>
             {lesson.objective_fr && <p className="text-sm text-muted">Objectif : {lesson.objective_fr}</p>}
             {!resume.current && (
-              <IglooSays
-                className="mt-3"
-                pose="wave"
-                size={56}
-                text={`C’est parti ! ${lesson.minutes} minutes et c’est dans la poche.`}
-              />
+              <LessonHello who={host} seed={seed} minutes={lesson.minutes} />
             )}
           </div>
         )}
@@ -338,4 +352,9 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       </AnimatePresence>
     </Overlay>
   )
+}
+
+function LessonHello({ who, seed, minutes }: { who: 'igloo' | 'plume'; seed: number; minutes: number }) {
+  const l = mascotLine(who, 'lessonStart', seed, { min: minutes })
+  return <MascotSays className="mt-3" who={l.who} pose={l.pose} size={56} text={l.text} />
 }

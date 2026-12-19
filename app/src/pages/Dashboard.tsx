@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CARDS, CARD_BY_ID } from '../content/load'
 import { isSubjectId, sectionLabel, sectionLabelEn, SUBJECT_IDS, SUBJECTS, subjectConfig, useSubject, type SubjectId } from '../lib/subjects'
-import { useData } from '../state/store'
+import { useData, useSettings } from '../state/store'
 import { SubjectPicker } from '../components/SubjectPicker'
 import { useCurrentSubject } from '../components/lesson/useDailyPlan'
 import { useLessonProgress } from '../lib/lessonProgress'
@@ -33,8 +33,9 @@ import {
 } from '../lib/insights'
 import { Icon, type IconName } from '../components/Icon'
 import { buttonClass, CountUp, HUE, IconBadge, PageHeader, Panel, type Hue } from '../components/ui'
-import { Igloo, IglooSays } from '../components/igloo'
-import { gapsLine } from '../lib/iglooLines'
+import { Mascot, MascotSays, type Character } from '../components/mascot'
+import { progressLine } from '../lib/mascotLines'
+import { screenHost } from '../lib/mascotDirector'
 import { ScoreGauge } from '../components/charts/ScoreGauge'
 import { StackedBar, StackedLegend } from '../components/charts/StackedBar'
 import { ScoreLine } from '../components/charts/ScoreLine'
@@ -80,6 +81,7 @@ function deckLink(subject: string, params: Record<string, string> = {}): string 
 
 export default function Dashboard() {
   const data = useData()
+  const { coach } = useSettings()
   const tl = useTopicLabel()
   const now = useMemo(() => new Date(), [])
   const [subject, setSubject] = useProgressSubject()
@@ -147,7 +149,9 @@ export default function Dashboard() {
   const seen = v.sections.reduce((n, s) => n + s.seen, 0)
   const activeDays = v.days.filter((d) => d.count > 0).length
   const worst = v.gaps.find((g) => g.accuracy < 0.8)
-  const igloo = gapsLine({ attempts: v.attempts.length, worst: worst ? { topic: tl(worst.topic), accuracy: worst.accuracy } : null, exam: isOt })
+  // Progrès : l'autre chat que celui de l'accueil du jour (selon « Mon coach »)
+  const host = screenHost(Math.floor(now.getTime() / 86400e3) + 1, coach)
+  const coachLine = progressLine({ attempts: v.attempts.length, worst: worst ? { topic: tl(worst.topic), accuracy: worst.accuracy } : null, exam: isOt }, host)
 
   return (
     <div className="space-y-5">
@@ -162,7 +166,11 @@ export default function Dashboard() {
         </p>
       </div>
 
-      {isNew ? <Welcome subject={subject} /> : <IglooSays text={igloo.text} pose={igloo.pose} size={68} className="animate-pop" />}
+      {isNew ? (
+        <Welcome subject={subject} who={host} />
+      ) : (
+        <MascotSays who={coachLine.who} text={coachLine.text} pose={coachLine.pose} size={68} className="animate-pop" />
+      )}
 
       <Reveal i={0} className="grid gap-4 lg:grid-cols-5">
         {!isOt ? (
@@ -568,7 +576,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 function Empty({ text, action }: { text: string; action?: { to: string; label: string; onClick?: () => void } }) {
   return (
     <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-5 text-center">
-      <Igloo pose="sleep" size={56} />
+      <Mascot who="igloo" pose="sleep" size={56} />
       <p className="text-sm text-muted">{text}</p>
       {action && (
         <Link to={action.to} onClick={action.onClick} className={buttonClass('primary', 'mt-1 min-h-11 px-4 text-sm')}>
@@ -579,15 +587,15 @@ function Empty({ text, action }: { text: string; action?: { to: string; label: s
   )
 }
 
-function Welcome({ subject }: { subject: string }) {
+function Welcome({ subject, who }: { subject: string; who: Character }) {
   return (
     <Panel className="border-brand/40 bg-accent-soft">
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
-        <Igloo pose="wave" size={96} />
+        <Mascot who={who} pose="wave" size={96} />
         <div className="min-w-0">
           <h2 className="text-lg font-black">Ton tableau de bord {subject} se remplit en révisant</h2>
           <p className="mt-1 text-sm text-muted">
-            Score de préparation, points faibles et historique apparaissent dès tes premières cartes. Igloo te dira où creuser. Commence par une session
+            Score de préparation, points faibles et historique apparaissent dès tes premières cartes. {who === 'plume' ? 'Plume' : 'Igloo'} te dira où creuser. Commence par une session
             courte.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">

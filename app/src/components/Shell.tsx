@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon, type IconName } from './Icon'
-import { Igloo } from './igloo'
+import { Mascot } from './mascot'
 import { useAuth } from '../state/auth'
 import { useSyncStatus } from '../state/store'
 
@@ -70,9 +70,14 @@ export function Shell() {
       </a>
       <nav aria-label="Navigation principale" className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r-2 border-line bg-surface p-4 md:flex">
         <div className="mb-6 flex items-center gap-2 px-1 pt-1">
-          <Igloo pose="wave" size={52} />
-          <span className="leading-tight">
-            <span className="block text-2xl font-black tracking-tight text-accent">Igloo</span>
+          <span className="flex shrink-0 items-end" aria-hidden="true">
+            <Mascot who="igloo" pose="wave" size={46} />
+            <Mascot who="plume" pose="idle" size={46} className="-ml-3" />
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block text-xl font-black tracking-tight">
+              <span className="text-accent">Igloo</span> <span className="text-muted">&amp;</span> <span className="text-violet">Plume</span>
+            </span>
             <span className="block text-xs font-bold text-muted">Révision CIMA</span>
           </span>
         </div>

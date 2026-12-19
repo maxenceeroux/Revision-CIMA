@@ -6,7 +6,9 @@ import { recordLessonAnswer, useSettings } from '../../state/store'
 import { Icon } from '../../components/Icon'
 import { LessonBar } from '../../components/fx/LessonBar'
 import { SPRING } from '../../components/fx/springs'
-import { Igloo } from '../../components/igloo'
+import { CHARACTER_INFO, Mascot, type Character } from '../../components/mascot'
+import { placementHost } from '../../lib/mascotDirector'
+import { line as mascotLine, type MascotLine } from '../../lib/mascotLines'
 import { QuestionStep } from '../../components/lesson/QuestionStep'
 import { Confetti } from '../../components/lesson/EndScreen'
 import { BigButton, Kbd, LIcon, LangSwitch, useEnter } from '../../components/lesson/kit'
@@ -43,7 +45,9 @@ export default function PlacementTestRoute() {
 
 function PlacementTest({ subject, chapter }: { subject: string; chapter: number }) {
   const navigate = useNavigate()
-  const { questionLang } = useSettings()
+  const { questionLang, coach } = useSettings()
+  // Animateur du test : même alternance déterministe que les leçons (présentation seulement)
+  const host = placementHost(`${subject}-${chapter}`, coach)
   const [lang, setLang] = useState<QuestionLang>(questionLang)
   // Portée figée à l'ouverture : la réussite modifie la progression, l'écran final doit rester stable.
   const [scope] = useState<PlacementScope | null>(() => placementScope(subject, chapter, getLessonProgress().lessons))
@@ -146,6 +150,7 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
           primary={{ label: 'Continuer le parcours', onClick: () => navigate(subjectPath) }}
           secondary={canChain ? { label: `Tester aussi le chapitre ${after!.chapter}`, onClick: () => navigate(placementPath(subject, after!.chapter)) } : undefined}
           confetti
+          say={mascotLine(host, 'placementPass')}
         />
       </Overlay>
     )
@@ -165,6 +170,7 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
           ]}
           primary={next ? { label: 'Faire la prochaine leçon', onClick: () => navigate(lessonPath(next)) } : { label: 'Retour au parcours', onClick: () => navigate(subjectPath) }}
           secondary={next ? { label: 'Retour au parcours', onClick: () => navigate(subjectPath) } : undefined}
+          say={mascotLine(host, 'placementFail')}
         />
       </Overlay>
     )
@@ -181,6 +187,7 @@ function PlacementTest({ subject, chapter }: { subject: string; chapter: number 
           wait={wait}
           onStart={start}
           onCancel={() => navigate(subjectPath)}
+          host={host}
         />
       </Overlay>
     )
@@ -246,7 +253,9 @@ function Intro({
   wait,
   onStart,
   onCancel,
+  host,
 }: {
+  host: Character
   chapter: number
   others: number[]
   lessons: number
@@ -265,10 +274,11 @@ function Intro({
           animate={{ scale: 1, y: 0, opacity: 1 }}
           transition={SPRING.pop}
         >
-          <Igloo pose="think" size={104} />
+          <Mascot who={host} pose={mascotLine(host, 'placementIntro').pose} size={104} />
         </motion.span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Passer le chapitre {chapter}</h1>
-        <p className="mt-1 text-muted">Tu connais déjà ce chapitre ? Prouve-le et avance directement.</p>
+        <Said line={mascotLine(host, 'placementIntro')} className="mt-1" />
+        <p className="mt-1 text-muted">Réussis le test et avance directement.</p>
       </div>
       <motion.ul
         initial={{ opacity: 0, y: 16 }}
@@ -316,6 +326,7 @@ function EndPanel({
   primary,
   secondary,
   confetti = false,
+  say,
 }: {
   icon: 'crown' | 'spark'
   title: string
@@ -323,6 +334,8 @@ function EndPanel({
   primary: { label: string; onClick: () => void }
   secondary?: { label: string; onClick: () => void }
   confetti?: boolean
+  /** Réplique de l'animateur du test. */
+  say: MascotLine
 }) {
   useEnter(primary.onClick)
   return (
@@ -334,7 +347,7 @@ function EndPanel({
         animate={{ scale: 1, y: 0, opacity: 1 }}
         transition={SPRING.pop}
       >
-        <Igloo pose={confetti ? 'party' : 'sad'} size={128} />
+        <Mascot who={say.who} pose={confetti ? 'party' : say.pose} size={128} />
         {confetti && (
           <motion.span
             className="absolute -right-2 -top-1 grid size-11 place-items-center rounded-full bg-amber-400 text-white shadow-card"
@@ -355,6 +368,7 @@ function EndPanel({
         >
           {title}
         </motion.h1>
+        <Said line={say} />
         {lines.map((l, k) => (
           <motion.p
             key={l}
@@ -378,5 +392,14 @@ function EndPanel({
         )}
       </div>
     </div>
+  )
+}
+
+/** Une réplique en ligne, précédée du nom de la mascotte (couleur propre). */
+function Said({ line, className = '' }: { line: MascotLine; className?: string }) {
+  return (
+    <p className={`font-semibold text-fg ${className}`} data-speaker={line.who}>
+      <span className={`font-black ${line.who === 'plume' ? 'text-violet' : 'text-accent'}`}>{CHARACTER_INFO[line.who].name} :</span> {line.text}
+    </p>
   )
 }

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { ACCOUNT_DELETED_KEY } from '../lib/account'
 import { useAuth } from '../state/auth'
 import { Button, IconBadge, type Hue } from '../components/ui'
-import { Igloo, IglooSays } from '../components/igloo'
+import { Mascot, MascotSays } from '../components/mascot'
 import { Icon, type IconName } from '../components/Icon'
 import { Field, GoalPicker, PasswordField, UsernameField, useUsernameCheck } from '../components/profile/fields'
 import { DEFAULT_DAILY_GOAL, nativeInvalidMessage, normalizeClassCode, PASSWORD_TOO_SHORT, passwordStrength, type DailyGoal } from '../lib/profile'
@@ -300,13 +300,18 @@ export default function Login() {
       <div className="mx-auto grid w-full max-w-5xl gap-10 py-8 md:grid-cols-[1.1fr_1fr] md:items-center md:py-16">
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} aria-labelledby="landing-title">
           <div className="flex items-center gap-2">
-            <Igloo pose="idle" size={44} />
+            <span className="flex items-end" aria-hidden="true">
+              <Mascot who="igloo" pose="idle" size={44} />
+              <Mascot who="plume" pose="idle" size={44} className="-ml-3" />
+            </span>
             <span className="leading-tight">
-              <span className="block text-xl font-black text-accent">Igloo</span>
+              <span className="block text-xl font-black">
+                <span className="text-accent">Igloo</span> <span className="text-muted">&amp;</span> <span className="text-violet">Plume</span>
+              </span>
               <span className="block text-xs font-bold text-muted">Révision CIMA</span>
             </span>
           </div>
-          <IglooSays text="Salut, moi c’est Igloo ! Je t’aide à décrocher le CIMA, un petit bout chaque jour." pose="wave" size={104} className="mt-6" />
+          <LandingDuo />
           <h1 id="landing-title" className="mt-6 text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl">
             Réviser le CIMA <span className="text-accent">en 10 min</span> par jour
           </h1>
@@ -358,5 +363,27 @@ export default function Login() {
         </Link>
       </footer>
     </main>
+  )
+}
+
+/** Igloo se présente, puis Plume enchaîne une fois sa phrase finie. */
+function LandingDuo() {
+  const [plume, setPlume] = useState(false)
+  return (
+    <div className="mt-6 space-y-3">
+      <MascotSays
+        who="igloo"
+        text="Salut, moi c’est Igloo ! Je t’aide à décrocher le CIMA, un petit bout chaque jour."
+        pose="wave"
+        size={96}
+        onDone={() => setPlume(true)}
+      />
+      {/* place réservée : la page ne saute pas quand Plume arrive */}
+      <div style={{ minHeight: 88 }}>
+        {plume && (
+          <MascotSays who="plume" side="right" pose="smug" size={88} text="Et moi, c’est Plume. Je surveille tes débits et tes crédits." />
+        )}
+      </div>
+    </div>
   )
 }

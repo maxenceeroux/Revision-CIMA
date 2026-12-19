@@ -11,12 +11,14 @@ import { AnswerInput, Explanation, LangToggle, QuestionText } from '../component
 import { Chip, PageHeader, Panel, ProgressBar, toneFor } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { topicLabel } from '../lib/topics'
-import { Igloo } from '../components/igloo'
+import { Mascot } from '../components/mascot'
+import { castFor } from '../lib/mascotDirector'
 import { Confetti } from '../components/fx/Confetti'
 import { CountUp } from '../components/fx/CountUp'
 import { SPRING } from '../components/fx/springs'
 
 export default function ExamResult() {
+  const { coach } = useSettings()
   const { id = '' } = useParams()
   const data = useData()
   const exam = data.exams.find((e) => e.id === id)
@@ -51,7 +53,12 @@ export default function ExamResult() {
             animate={{ scale: 1, y: 0, opacity: 1 }}
             transition={SPRING.pop}
           >
-            <Igloo pose={pass ? 'party' : 'think'} size={fresh ? 104 : 72} />
+            {/* Réussite : les deux chats font la fête. Échec : Igloo (ou le seul coach) réfléchit, sans moquerie. */}
+            <div className="flex items-end justify-center">
+              {(pass ? castFor(coach) : [coach === 'plume' ? ('plume' as const) : ('igloo' as const)]).map((who, i) => (
+                <Mascot key={who} who={who} pose={pass ? 'party' : 'think'} size={fresh ? 104 : 72} className={i ? '-ml-4' : ''} />
+              ))}
+            </div>
           </motion.div>
           {fresh && (
             <motion.p

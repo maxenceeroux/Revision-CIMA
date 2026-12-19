@@ -3,13 +3,16 @@ import { CARDS, cardsOf } from '../content/load'
 import { allocate, drawSubjectExam, estimateScaled, examDurationMs, examFormat, examWeights, PASS_SCALED } from '../lib/exam'
 import { sectionsOf, subjectConfig, useSubject } from '../lib/subjects'
 import { SubjectPicker } from '../components/SubjectPicker'
-import { useData } from '../state/store'
+import { useData, useSettings } from '../state/store'
 import { loadRunning, saveRunning, uuid } from '../state/exam'
 import { Button, buttonClass, IconBadge, PageHeader, Panel, type Hue } from '../components/ui'
-import { Igloo } from '../components/igloo'
+import { CHARACTER_INFO, Mascot } from '../components/mascot'
+import { screenHost } from '../lib/mascotDirector'
 import { Icon } from '../components/Icon'
 
 export default function ExamHome() {
+  const { coach } = useSettings()
+  const host = screenHost(Math.floor(Date.now() / 86400e3), coach)
   const nav = useNavigate()
   const data = useData()
   const running = loadRunning()
@@ -102,8 +105,8 @@ export default function ExamHome() {
         </h2>
         {history.length === 0 ? (
           <div className="flex items-center gap-3 rounded-3xl border-2 border-dashed border-line p-4">
-            <Igloo pose="think" size={64} />
-            <p className="text-muted">Aucun examen blanc pour l'instant. Igloo t'attend pour le premier !</p>
+            <Mascot who={host} pose="think" size={64} />
+            <p className="text-muted">Aucun examen blanc pour l'instant. {CHARACTER_INFO[host].name} t'attend pour le premier !</p>
           </div>
         ) : (
           <ul className="space-y-2">

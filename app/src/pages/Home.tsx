@@ -7,13 +7,14 @@ import { didStudyToday, streak, type Attempt } from '../lib/stats'
 import { Icon } from '../components/Icon'
 import { Avatar } from '../components/Avatar'
 import { CountUp, IconBadge, ProgressBar, type Hue } from '../components/ui'
-import { IglooSays } from '../components/igloo'
+import { MascotSays } from '../components/mascot'
 import { LIcon } from '../components/lesson/kit'
 import { useDailyPlan } from '../components/lesson/useDailyPlan'
 import { useProfileLite } from '../components/lesson/useProfileLite'
 import { useLessonProgress } from '../lib/lessonProgress'
 import { SUBJECT_NAMES, nextLesson, pathProgress } from '../lib/lessons'
-import { homeLine } from '../lib/iglooLines'
+import { welcomeLine } from '../lib/mascotLines'
+import { welcomeHost } from '../lib/mascotDirector'
 import { DEFAULT_EXAM_DATE } from '../config'
 import { ReminderPrompt } from '../components/ReminderPrompt'
 
@@ -33,7 +34,7 @@ function hello(now: Date): string {
 export default function Home() {
   const data = useData()
   const { session, displayName, firstName: authFirst, username } = useAuth()
-  const { examDate } = useSettings()
+  const { examDate, coach } = useSettings()
   const { firstName, avatarUrl } = useProfileLite()
   const lessons = useLessonProgress()
   const plan = useDailyPlan()
@@ -55,14 +56,12 @@ export default function Home() {
   const next = nextLesson(subject, lessons.lessons)
   const remaining = Math.max(1, Math.ceil(plan.estimatedMin))
   const goalPct = plan.goalMin ? Math.min(1, plan.doneMin / plan.goalMin) : 0
-  const line = homeLine({
-    hour: now.getHours(),
-    streak: s,
-    today,
-    finished: plan.finished,
-    daysToExam: j,
-    dayIndex: Math.floor(now.getTime() / 86400e3),
-  })
+  const dayIndex = Math.floor(now.getTime() / 86400e3)
+  // Accueil alterné : un jour Igloo, le lendemain Plume (selon « Mon coach »)
+  const line = welcomeLine(
+    { hour: now.getHours(), streak: s, today, finished: plan.finished, daysToExam: j, dayIndex },
+    welcomeHost(dayIndex, coach),
+  )
   const danger = line.pose === 'sleep'
 
   return (
@@ -100,7 +99,7 @@ export default function Home() {
         </div>
       </header>
 
-      <IglooSays text={line.text} pose={line.pose} size={76} className="animate-pop" />
+      <MascotSays who={line.who} text={line.text} pose={line.pose} size={76} className="animate-pop" />
 
       {usingFixtures && (
         <p className="rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn" role="note">

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Igloo, type IglooPose } from '../igloo'
+import { Mascot, type Character, type MascotPose } from '../mascot'
 import { Confetti } from './Confetti'
 import { StatCard } from './StatCard'
 import { StreakFlame } from './StreakFlame'
@@ -15,7 +15,7 @@ export interface CelebrationStat {
 }
 
 /**
- * End-of-session screen: Igloo jumps in, title, optional extra (stars), stat cards popping in
+ * End-of-session screen: the mascot(s) jump in, title, optional extra (stars), stat cards popping in
  * one after the other with counting numbers, then the day streak flame lights up.
  * Whole sequence ≤ 2.2 s; one tap anywhere skips to the final state.
  */
@@ -23,6 +23,7 @@ export function Celebration({
   title,
   subtitle,
   pose = 'party',
+  cast,
   confetti = true,
   stats,
   streakDays,
@@ -31,7 +32,9 @@ export function Celebration({
 }: {
   title: string
   subtitle?: ReactNode
-  pose?: IglooPose
+  pose?: MascotPose
+  /** Mascots shown side by side (default: Igloo alone, in `pose`). */
+  cast?: { who: Character; pose: MascotPose }[]
   confetti?: boolean
   stats: CelebrationStat[]
   streakDays?: number
@@ -51,7 +54,11 @@ export function Celebration({
         animate={{ scale: 1, y: 0, opacity: 1 }}
         transition={SPRING.pop}
       >
-        <Igloo pose={pose} size={132} />
+        <div className="flex items-end justify-center">
+          {(cast ?? [{ who: 'igloo' as const, pose }]).map((m, i) => (
+            <Mascot key={m.who} who={m.who} pose={m.pose} size={cast && cast.length > 1 ? 116 : 132} className={i ? '-ml-4' : ''} />
+          ))}
+        </div>
       </motion.div>
       <motion.div initial={skip ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING.bouncy, delay: skip ? 0 : 0.15 }}>
         <h1 className="text-3xl font-extrabold tracking-tight text-warn">{title}</h1>

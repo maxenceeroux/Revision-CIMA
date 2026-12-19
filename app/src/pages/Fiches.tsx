@@ -5,11 +5,12 @@ import { SubjectPicker } from '../components/SubjectPicker'
 import { useData, useSettings } from '../state/store'
 import { PageHeader, ProgressBar, toneFor } from '../components/ui'
 import { Icon } from '../components/Icon'
-import { Igloo } from '../components/igloo'
+import { Mascot } from '../components/mascot'
+import { screenHost } from '../lib/mascotDirector'
 
 export default function Fiches() {
   const data = useData()
-  const { questionLang } = useSettings()
+  const { questionLang, coach } = useSettings()
   const [subject, setSubject] = useSubject()
   const fiches = fichesOf(subject)
   const cards = cardsOf(subject)
@@ -56,7 +57,7 @@ export default function Fiches() {
       </ul>
       {fiches.length === 0 && (
         <div className="flex flex-col items-center gap-2 py-8 text-center">
-          <Igloo pose="think" size={88} />
+          <Mascot who={screenHost(Math.floor(Date.now() / 86400e3) + 1, coach)} pose="think" size={88} />
           <p className="text-muted">Aucune fiche {subject} disponible pour l'instant.</p>
         </div>
       )}

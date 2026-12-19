@@ -6,6 +6,14 @@ import { Button, buttonClass, Chip, PageHeader, Panel } from '../components/ui'
 import { ReminderSettings } from '../components/ReminderSettings'
 import { Icon } from '../components/Icon'
 import { DEFAULT_EXAM_DATE } from '../config'
+import { Mascot } from '../components/mascot'
+import { castFor, type CoachPref } from '../lib/mascotDirector'
+
+const COACH_CHOICES: [CoachPref, string][] = [
+  ['both', 'Les deux'],
+  ['igloo', 'Igloo seul'],
+  ['plume', 'Plume seule'],
+]
 
 export default function Settings() {
   const settings = useSettings()
@@ -74,6 +82,25 @@ export default function Settings() {
         <p className="mt-3 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn" role="note">
           À l’examen tout est en anglais : entraîne-toi surtout en anglais.
         </p>
+      </Panel>
+
+      <Panel>
+        <h2 className="text-lg font-black">Mon coach</h2>
+        <p className="mt-1 text-sm text-muted">
+          Igloo t’encourage, Plume te taquine (gentiment). Choisis qui t’accompagne pendant tes révisions.
+        </p>
+        <div className="mt-3 flex items-end gap-1" aria-hidden="true">
+          {castFor(settings.coach).map((who) => (
+            <Mascot key={who} who={who} pose={who === 'plume' ? 'smug' : 'happy'} size={64} />
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Mon coach">
+          {COACH_CHOICES.map(([value, label]) => (
+            <Chip key={value} active={settings.coach === value} onClick={() => updateSettings({ coach: value })}>
+              {label}
+            </Chip>
+          ))}
+        </div>
       </Panel>
 
       <ReminderSettings />

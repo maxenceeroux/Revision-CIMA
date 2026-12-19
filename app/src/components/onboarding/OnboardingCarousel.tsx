@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { Button } from '../ui'
-import { Igloo } from '../igloo'
+import { Mascot } from '../mascot'
 import { Icon } from '../Icon'
 import { CardDemo, ExamFacts, InstallGuide, SpacingDemo } from './illustrations'
 
@@ -11,7 +11,27 @@ interface Slide {
   visual: ReactNode
 }
 
+/** Les deux coachs, présentés côte à côte. */
+function MeetTheCats() {
+  return (
+    <div className="flex items-end justify-center" aria-hidden="true">
+      <Mascot who="igloo" pose="wave" size={150} />
+      <Mascot who="plume" pose="smug" size={150} className="-ml-4" />
+    </div>
+  )
+}
+
 const SLIDES: Slide[] = [
+  {
+    title: 'Igloo et Plume',
+    visual: <MeetTheCats />,
+    body: (
+      <>
+        <strong className="text-accent">Igloo</strong> t’encourage, <strong className="text-violet">Plume</strong> te taquine (gentiment, promis).
+        Ils t’accompagnent à chaque leçon. Tu peux choisir ton coach dans les réglages.
+      </>
+    ),
+  },
   {
     title: 'Une carte, trois gestes',
     visual: <CardDemo />,
@@ -119,7 +139,10 @@ export function OnboardingCarousel({ onDone }: { onDone: () => void }) {
     >
       <div className="mx-auto flex w-full max-w-md items-center justify-between px-4 pt-3">
         <span className="flex items-center gap-2 text-sm font-extrabold tabular-nums text-muted">
-          <Igloo pose={last ? 'party' : 'idle'} size={40} />
+          <span className="flex items-end" aria-hidden="true">
+            <Mascot who="igloo" pose={last ? 'party' : 'idle'} size={34} />
+            <Mascot who="plume" pose={last ? 'party' : 'idle'} size={34} className="-ml-2" />
+          </span>
           {index + 1} / {SLIDES.length}
         </span>
         {!last && (

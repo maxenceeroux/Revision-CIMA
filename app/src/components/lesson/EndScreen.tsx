@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { haptic } from '../../lib/haptics'
 import { streak } from '../../lib/stats'
@@ -7,6 +7,8 @@ import { Celebration } from '../fx/Celebration'
 import { Confetti as CanvasConfetti } from '../fx/Confetti'
 import { SPRING } from '../fx/springs'
 import { BigButton, Kbd, LIcon, useEnter } from './kit'
+import { MascotSays } from '../mascot'
+import type { MascotLine } from '../../lib/mascotLines'
 
 /** Confettis légers (canvas), masqués si mouvement réduit. */
 export function Confetti() {
@@ -27,6 +29,7 @@ export function EndScreen({
   onContinue,
   continueLabel,
   onBack,
+  lines = [],
 }: {
   title: string
   stars: number
@@ -39,6 +42,8 @@ export function EndScreen({
   onContinue: () => void
   continueLabel: string
   onBack: () => void
+  /** Duo de fin : Igloo félicite, puis Plume glisse sa pique (voir mascotDirector). */
+  lines?: MascotLine[]
 }) {
   useEffect(() => haptic('success'), [])
   useEnter(onContinue)
@@ -57,6 +62,7 @@ export function EndScreen({
         </>
       }
       pose={stars >= 2 ? 'party' : 'happy'}
+      cast={lines.length ? lines.map((l) => ({ who: l.who, pose: l.pose })) : undefined}
       streakDays={days}
       extra={(skip) => (
         <div className="flex gap-2" role="img" aria-label={`${stars} étoile${stars > 1 ? 's' : ''} sur 3`}>
@@ -81,6 +87,7 @@ export function EndScreen({
           : [{ label: 'Quiz', value: quizCorrect, format: (n: number) => `${Math.round(n)}/${quizTotal}`, tone: 'accent' as const }]),
       ]}
     >
+      {lines.length > 0 && <EndDialogue lines={lines} />}
       <p className="text-sm font-semibold text-muted">
         Quiz final : <span className="font-extrabold text-fg">{`${quizCorrect}/${quizTotal}`}</span> · {correct} bonne{correct > 1 ? 's' : ''} réponse{correct > 1 ? 's' : ''}
       </p>
@@ -93,5 +100,25 @@ export function EndScreen({
         </button>
       </div>
     </Celebration>
+  )
+}
+
+/** Les répliques de fin, l'une après l'autre (la suivante arrive quand la précédente est dite). */
+function EndDialogue({ lines }: { lines: MascotLine[] }) {
+  const [n, setN] = useState(1)
+  return (
+    <div className="w-full max-w-sm space-y-2 text-left">
+      {lines.slice(0, n).map((l, i) => (
+        <MascotSays
+          key={l.who + i}
+          who={l.who}
+          text={l.text}
+          pose={l.pose}
+          size={52}
+          side={i % 2 ? 'right' : 'left'}
+          onDone={() => setN((k) => Math.max(k, i + 2))}
+        />
+      ))}
+    </div>
   )
 }

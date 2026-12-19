@@ -3,10 +3,12 @@ import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../state/auth'
-import { useData } from '../state/store'
+import { useData, useSettings } from '../state/store'
 import { Icon } from '../components/Icon'
 import { Button, PageHeader, Panel } from '../components/ui'
-import { Igloo, type IglooPose } from '../components/igloo'
+import { Mascot, MascotSays, type MascotPose } from '../components/mascot'
+import { hashString, leaderboardLines } from '../lib/mascotDirector'
+import type { MascotLine } from '../lib/mascotLines'
 import { BadgeGrid } from '../components/leaderboard/BadgeGrid'
 import { ChallengeCard } from '../components/leaderboard/ChallengeCard'
 import { Podium } from '../components/leaderboard/Podium'
@@ -203,6 +205,9 @@ function CategoryPanel({ cat, rows, me }: { cat: CategoryId; rows: Parameters<ty
   const myUnranked = ranking.unranked.find((u) => u.user_id === me)
   const top = ranking.ranked.slice(0, 3)
   const rest = ranking.ranked.slice(3)
+  const { coach } = useSettings()
+  // Plume commente le rang, Igloo propose quoi faire (affichage seulement, le calcul ne change pas)
+  const talk = leaderboardLines(coach, { rank: mine?.rank ?? null, total: ranking.ranked.length, seed: hashString(cat) })
 
   // Ta ligne : collée en bas de l'écran quand elle est hors champ.
   const [myEl, setMyEl] = useState<HTMLLIElement | null>(null)
@@ -232,9 +237,11 @@ function CategoryPanel({ cat, rows, me }: { cat: CategoryId; rows: Parameters<ty
         </p>
       )}
 
+      {!empty && <RankTalk key={cat} lines={talk} />}
+
       {empty ? (
         <div className="py-8 text-center">
-          <Igloo pose="think" size={88} className="mx-auto" />
+          <Mascot who="plume" pose="think" size={88} className="mx-auto" />
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted">{EMPTY[cat]}</p>
         </div>
       ) : (
@@ -292,7 +299,10 @@ function GuestView({ canSignUp, onSignUp }: { canSignUp: boolean; onSignUp: () =
     <div>
       <PageHeader title="Classement" subtitle="La classe, semaine après semaine" />
       <Panel className="text-center">
-        <Igloo pose="party" size={112} className="mx-auto" />
+        <div className="flex items-end justify-center" aria-hidden="true">
+          <Mascot who="igloo" pose="party" size={104} />
+          <Mascot who="plume" pose="party" size={104} className="-ml-4" />
+        </div>
         <h2 className="mt-3 text-lg font-black">Crée un compte pour entrer dans la compétition</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted">
           Cerveau, Marathonien, Machine, Sniper, Fusée : mesure-toi à ta classe chaque semaine. En mode invité, ta progression reste sur cet appareil.
@@ -314,10 +324,30 @@ function GuestView({ canSignUp, onSignUp }: { canSignUp: boolean; onSignUp: () =
   )
 }
 
-function StatePanel({ pose, title, text, children }: { pose: IglooPose; title: string; text: string; children?: ReactNode }) {
+/** Commentaire du rang puis conseil, l'un après l'autre. */
+function RankTalk({ lines }: { lines: MascotLine[] }) {
+  const [n, setN] = useState(1)
+  return (
+    <div className="my-3 space-y-2">
+      {lines.slice(0, n).map((l, i) => (
+        <MascotSays
+          key={l.who + i}
+          who={l.who}
+          text={l.text}
+          pose={l.pose}
+          size={48}
+          side={i % 2 ? 'right' : 'left'}
+          onDone={() => setN((k) => Math.max(k, i + 2))}
+        />
+      ))}
+    </div>
+  )
+}
+
+function StatePanel({ pose, title, text, children }: { pose: MascotPose; title: string; text: string; children?: ReactNode }) {
   return (
     <Panel className="text-center">
-      <Igloo pose={pose} size={96} className="mx-auto" />
+      <Mascot who="igloo" pose={pose} size={96} className="mx-auto" />
       <p className="mt-2 text-lg font-black">{title}</p>
       <p className="mt-1 text-sm text-muted">{text}</p>
       {children}
