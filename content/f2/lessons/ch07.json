@@ -467,8 +467,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "1,000,000 x 0.840.",
-              "explanation_fr": "1 000 000 x 0,840."
+              "explanation_en": "1,000,000 x 0.840 = 840,000.",
+              "explanation_fr": "1 000 000 x 0,840 = 840 000."
             },
             {
               "qtype": "truefalse",
@@ -702,8 +702,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "400,000 + 50,000.",
-              "explanation_fr": "400 000 + 50 000."
+              "explanation_en": "400,000 + 50,000 = 450,000.",
+              "explanation_fr": "400 000 + 50 000 = 450 000."
             },
             {
               "qtype": "numeric",
@@ -966,8 +966,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "3,000,000 + 500,000.",
-              "explanation_fr": "3 000 000 + 500 000."
+              "explanation_en": "3,000,000 + 500,000 = 3,500,000.",
+              "explanation_fr": "3 000 000 + 500 000 = 3 500 000."
             },
             {
               "qtype": "numeric",
@@ -978,8 +978,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "500,000 x 6%.",
-              "explanation_fr": "500 000 x 6 %."
+              "explanation_en": "500,000 x 6% = 30,000.",
+              "explanation_fr": "500 000 x 6 % = 30 000."
             },
             {
               "qtype": "truefalse",

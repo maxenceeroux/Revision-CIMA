@@ -97,7 +97,7 @@
     "answer": [
       1.4
     ],
-    "tolerance": 0.1,
+    "tolerance": 0.05,
     "unit": "$000",
     "explanation_en": "Opening 90/4.2 = 21.4; closing 90/4.5 = 20.0; loss = 1.4 (the franc weakened).",
     "explanation_fr": "Ouverture 90/4,2 = 21,4 ; clôture 90/4,5 = 20,0 ; perte = 1,4 (le franc s'est déprécié).",
@@ -341,7 +341,7 @@
     "answer": [
       19100
     ],
-    "tolerance": 100,
+    "tolerance": 50,
     "unit": "$",
     "explanation_en": "Net gain = 20,556 - 1,429 = 19,127, i.e. about 19,100.",
     "explanation_fr": "Gain net = 20 556 - 1 429 = 19 127, soit environ 19 100.",

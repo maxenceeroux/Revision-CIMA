@@ -549,7 +549,7 @@
     ],
     "explanation_en": "On-time delivery is a measure of how customers see the company, so it belongs to the customer perspective.",
     "explanation_fr": "La livraison à temps mesure la façon dont le client perçoit l'entreprise : axe client.",
-    "trap": "Processus internes : plausible, mais le Study Text classe la ponctualité des livraisons dans l'axe client.",
+    "trap": "Processus internes : plausible, mais la présentation classique de la BSC classe la ponctualité des livraisons dans l'axe client.",
     "question_fr": "Un distributeur de meubles mesure le pourcentage de commandes livrées à la date promise.\nDans quelle perspective du tableau de bord prospectif (balanced scorecard) cet indicateur s'inscrit-il le plus naturellement ?",
     "options_fr": [
       "Financière",

@@ -35,7 +35,7 @@
     "topic": "Health and safety",
     "type": "mcq",
     "difficulty": 2,
-    "question": "Under the UK Health and Safety at Work Act 1974 as described in the study text, which employers must prepare and regularly revise a written health and safety policy statement?",
+    "question": "Under the UK Health and Safety at Work Act 1974, which employers must prepare and regularly revise a written health and safety policy statement?",
     "options": [
       "Every organisation employing five or more persons",
       "Only manufacturing companies",
@@ -48,7 +48,7 @@
     "explanation_en": "The Act requires every organisation with five or more employees to prepare and review a policy statement covering the policy, the organisation to enforce it and the arrangements to implement it, and to bring it to employees' attention.",
     "explanation_fr": "La loi impose à toute organisation de cinq salariés ou plus de rédiger et réviser une déclaration couvrant la politique, l'organisation pour la faire respecter et les modalités de mise en œuvre.",
     "trap": "Croire que la sécurité ne concerne que l'industrie : les services aussi sont concernés.",
-    "question_fr": "Selon la loi britannique de 1974 sur la santé et la sécurité au travail (Health and Safety at Work Act) telle que décrite dans le cours, quels employeurs doivent rédiger et réviser régulièrement une déclaration écrite de politique de santé et sécurité ?",
+    "question_fr": "Selon la loi britannique de 1974 sur la santé et la sécurité au travail (Health and Safety at Work Act), quels employeurs doivent rédiger et réviser régulièrement une déclaration écrite de politique de santé et sécurité ?",
     "options_fr": [
       "Toute organisation employant cinq personnes ou plus",
       "Uniquement les entreprises industrielles",
@@ -204,7 +204,7 @@
     "topic": "Disciplinary procedures",
     "type": "mcq",
     "difficulty": 3,
-    "question": "According to the ACAS-style code of practice described, when should an employee normally NOT be dismissed?",
+    "question": "According to an ACAS-style code of practice, when should an employee normally NOT be dismissed?",
     "options": [
       "For repeated breaches after written warnings",
       "For theft or violence",
@@ -216,7 +216,7 @@
     ],
     "explanation_en": "Except for gross misconduct, no employee should be dismissed for a first breach of discipline. The code also requires investigation first, a chance to reply, the right to be accompanied, an explanation of any penalty and a right of appeal.",
     "explanation_fr": "Sauf faute grave, nul ne doit être licencié pour une première infraction. Le code exige aussi une enquête préalable, un droit de réponse, le droit d'être accompagné, une explication de la sanction et un droit d'appel.",
-    "question_fr": "Selon le code de bonnes pratiques de type ACAS décrit dans le cours, dans quel cas un salarié ne doit-il normalement PAS être licencié ?",
+    "question_fr": "Selon le code de bonnes pratiques de type ACAS, dans quel cas un salarié ne doit-il normalement PAS être licencié ?",
     "options_fr": [
       "Pour des infractions répétées malgré des avertissements écrits",
       "Pour vol ou violence",
@@ -463,7 +463,7 @@
     "topic": "Equality Act 2010",
     "type": "mcq",
     "difficulty": 2,
-    "question": "Which of the following is NOT one of the protected characteristics listed under the Equality Act 2010 as described?",
+    "question": "Which of the following is NOT one of the protected characteristics listed under the Equality Act 2010?",
     "options": [
       "Pregnancy and maternity",
       "Level of formal education",
@@ -475,7 +475,7 @@
     ],
     "explanation_en": "The protected characteristics are age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex and sexual orientation. Education level is not one.",
     "explanation_fr": "Les caractéristiques protégées : âge, handicap, réassignation de genre, mariage et partenariat civil, grossesse et maternité, race, religion ou conviction, sexe, orientation sexuelle. Le niveau d'études n'en fait pas partie.",
-    "question_fr": "Laquelle des caractéristiques suivantes N'EST PAS une caractéristique protégée par l'Equality Act 2010 telle que décrite ?",
+    "question_fr": "Laquelle des caractéristiques suivantes N'EST PAS une caractéristique protégée par l'Equality Act 2010 ?",
     "options_fr": [
       "Grossesse et maternité",
       "Niveau d'études formelles",

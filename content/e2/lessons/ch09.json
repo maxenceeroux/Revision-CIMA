@@ -961,8 +961,8 @@
               ],
               "tolerance": 0.01,
               "unit": "years",
-              "explanation_en": "After 2 years 160; 40 remain; 40/80 = 0.5.",
-              "explanation_fr": "Après 2 ans 160 ; reste 40 ; 40/80 = 0,5."
+              "explanation_en": "After 2 years 160; 40 remain; 40/80 = 0.5. Payback = 2.5 years.",
+              "explanation_fr": "Après 2 ans 160 ; reste 40 ; 40/80 = 0,5. Délai = 2,5 ans."
             },
             {
               "qtype": "numeric",

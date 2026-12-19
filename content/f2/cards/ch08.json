@@ -15,7 +15,7 @@
     "unit": "$",
     "explanation_en": "Research (120,000) is expensed. Development before the criteria are met (80,000) is expensed and cannot be reinstated later. Only development from the date all criteria are met is capitalised: 150,000.",
     "explanation_fr": "La recherche (120 000) est en charges. Le développement avant satisfaction des critères (80 000) est en charges et ne peut pas être réactivé. Seul le développement postérieur au respect de tous les critères est immobilisé : 150 000.",
-    "question_fr": "Halden Co met au point une nouvelle batterie. Coûts engagés sur le projet pendant l'exercice clos le 31 décembre 20X6 :\n\n| Période | Activité | $ |\n|---|---|---|\n| Janv.-mars | Recherche sur les matériaux | 120,000 |\n| Avr.-juin | Développement, avant que tous les critères de comptabilisation soient remplis | 80,000 |\n| Juil.-déc. | Développement, après que tous les critères ont été remplis le 1er juillet | 150,000 |\n\nQuel montant est inscrit à l'actif en immobilisation incorporelle (intangible asset) au 31 décembre 20X6 (en $) ?",
+    "question_fr": "Halden Co met au point une nouvelle batterie. Coûts engagés sur le projet pendant l'exercice clos le 31 décembre 20X6 :\n\n| Période | Activité | $ |\n|---|---|---|\n| Janv.-mars | Recherche sur les matériaux | 120 000 |\n| Avr.-juin | Développement, avant que tous les critères de comptabilisation soient remplis | 80 000 |\n| Juil.-déc. | Développement, après que tous les critères ont été remplis le 1er juillet | 150 000 |\n\nQuel montant est inscrit à l'actif en immobilisation incorporelle (intangible asset) au 31 décembre 20X6 (en $) ?",
     "trap": "Ajouter les 80 000 de développement antérieurs : IAS 38 interdit de réactiver des coûts déjà passés en charges."
   },
   {

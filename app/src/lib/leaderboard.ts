@@ -35,7 +35,7 @@ export const CATEGORIES: Category[] = [
   { id: 'marathon', emoji: '🔥', title: 'Le Marathonien', blurb: 'Plus longue série de jours de révision', winnerTitle: 'Marathonien' },
   { id: 'machine', emoji: '⚡', title: 'La Machine', blurb: 'Le plus d’XP cette semaine', winnerTitle: 'Machine' },
   { id: 'sniper', emoji: '🎯', title: 'Le Sniper', blurb: 'Meilleur examen blanc de la semaine', winnerTitle: 'Sniper' },
-  { id: 'rocket', emoji: '🚀', title: 'La Fusée', blurb: 'Plus forte progression vs la semaine dernière', winnerTitle: 'Fusée' },
+  { id: 'rocket', emoji: '🚀', title: 'La Fusée', blurb: 'Plus forte progression par rapport à la semaine dernière', winnerTitle: 'Fusée' },
 ]
 
 /** Seuil de réponses pour être classé au Cerveau. */
@@ -298,7 +298,7 @@ export function challengeView(c: ClassChallenge | null | undefined): ChallengeVi
   let message: string
   if (ratio >= 1) message = 'Défi relevé ! La classe est en feu cette semaine 🎉'
   else if (ratio >= 0.75) message = `Dernière ligne droite : plus que ${remaining} bonnes réponses !`
-  else if (ratio >= 0.5) message = 'Plus de la moitié ! On lâche rien 💪'
+  else if (ratio >= 0.5) message = 'Plus de la moitié ! On ne lâche rien 💪'
   else if (ratio >= 0.25) message = 'Bon rythme, chaque carte compte pour toute la classe.'
   else if (done > 0) message = 'C’est parti ! Quelques cartes chacun et le défi tombe.'
   else message = 'Personne n’a encore marqué : lance la première carte !'

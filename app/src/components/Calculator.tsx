@@ -70,7 +70,7 @@ export function Calculator() {
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted">Astuce : 1.1^-3 pour un facteur d'actualisation, 15% = 0,15.</p>
+      <p className="text-xs text-muted">Astuce : 1.1^-3 pour un facteur d’actualisation, 15 % = 0,15.</p>
     </div>
   )
 }

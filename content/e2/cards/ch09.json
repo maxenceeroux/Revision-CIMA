@@ -253,7 +253,7 @@
     "explanation_en": "Cumulative inflows: year 1 = 80k, year 2 = 170k, year 3 = 270k. After 2 years $70k is still to recover, and year 3 inflow is $100k. Payback = 2 + 70/100 = 2.7 years.",
     "explanation_fr": "Cumul : 80, 170, 270 k$. Après 2 ans, il reste 70 k$ à récupérer sur 100 k$ en année 3 : 2 + 70/100 = 2,7 ans.",
     "trap": "Diviser l'investissement par le flux moyen (240 / 85 = 2,8 ans) au lieu de cumuler les flux.",
-    "question_fr": "Un projet nécessite un investissement initial de $240,000 et devrait générer des entrées nettes de trésorerie de $80,000, $90,000, $100,000 et $70,000 aux années 1 à 4. Les flux sont répartis uniformément sur chaque année.\nQuelle est la période de récupération (payback) (années, à 1 décimale) ?"
+    "question_fr": "Un projet nécessite un investissement initial de 240 000 $ et devrait générer des entrées nettes de trésorerie de 80 000 $, 90 000 $, 100 000 $ et 70 000 $ aux années 1 à 4. Les flux sont répartis uniformément sur chaque année.\nQuelle est la période de récupération (payback) (années, à 1 décimale) ?"
   },
   {
     "id": "e2-ch09-010",
@@ -272,7 +272,7 @@
     "explanation_en": "PV of inflows = 45,000 × 2.487 = $111,915. NPV = 111,915 - 100,000 = $11,915. Positive NPV means the project is economically feasible on this measure alone.",
     "explanation_fr": "Valeur actuelle des entrées = 45 000 × 2,487 = 111 915 $. VAN = 111 915 - 100 000 = 11 915 $.",
     "trap": "Oublier d'actualiser : 135 000 - 100 000 = 35 000 $.",
-    "question_fr": "Un projet coûte $100,000 aujourd'hui et générera des entrées nettes de $45,000 par an pendant trois ans. Le coût du capital est de 10 % et le facteur d'annuité sur trois ans à 10 % est de 2,487.\nQuelle est la valeur actuelle nette (VAN) ($) ?"
+    "question_fr": "Un projet coûte 100 000 $ aujourd'hui et générera des entrées nettes de 45 000 $ par an pendant trois ans. Le coût du capital est de 10 % et le facteur d'annuité sur trois ans à 10 % est de 2,487.\nQuelle est la valeur actuelle nette (VAN) ($) ?"
   },
   {
     "id": "e2-ch09-011",
@@ -466,7 +466,7 @@
     "explanation_en": "Variance = 528,000 - 480,000 = $48,000 over budget. As a percentage of budget: 48,000 / 480,000 = 10%.",
     "explanation_fr": "Écart = 528 000 - 480 000 = 48 000 $ de dépassement ; 48 000 / 480 000 = 10 %.",
     "trap": "Diviser par les dépenses réelles (9,09 %).",
-    "question_fr": "Le budget du projet à ce jour est de $480,000. Les dépenses réelles à ce jour sont de $528,000.\nQuel est l'écart de coût en pourcentage du budget (positif pour un dépassement, %) ?"
+    "question_fr": "Le budget du projet à ce jour est de 480 000 $. Les dépenses réelles à ce jour sont de 528 000 $.\nQuel est l'écart de coût en pourcentage du budget (positif pour un dépassement, %) ?"
   },
   {
     "id": "e2-ch09-018",
@@ -573,6 +573,6 @@
     "explanation_en": "Expected savings = 3 × $18,000 = $54,000. Net benefit = 54,000 - 41,000 = $13,000, so the audit is justified on cost-benefit grounds.",
     "explanation_fr": "Économies attendues = 3 × 18 000 = 54 000 $. Bénéfice net = 54 000 - 41 000 = 13 000 $ : l'audit est justifié.",
     "trap": "Ne compter que 18 000 $ d'économie (perte de 23 000 $).",
-    "question_fr": "Une société s'attend à ce qu'un audit post-achèvement fasse économiser $18,000 sur chacun des trois prochains projets grâce à des estimations plus réalistes. L'audit coûtera $41,000.\nQuel est le bénéfice net de la réalisation de l'audit ($) ?"
+    "question_fr": "Une société s'attend à ce qu'un audit post-achèvement fasse économiser 18 000 $ sur chacun des trois prochains projets grâce à des estimations plus réalistes. L'audit coûtera 41 000 $.\nQuel est le bénéfice net de la réalisation de l'audit ($) ?"
   }
 ]

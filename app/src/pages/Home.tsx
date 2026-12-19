@@ -91,7 +91,7 @@ export default function Home() {
             <Link
               to="/reglages"
               className="press-3d edge-blue inline-flex min-h-11 items-center rounded-2xl bg-blue px-3 text-lg font-black text-surface [--edge-h:3px]"
-              aria-label={j > 0 ? `Examen dans ${j} jours` : j === 0 ? 'Examen aujourd’hui' : 'Date d’examen passée'}
+              aria-label={j > 0 ? `Examen dans ${j} jour${j > 1 ? 's' : ''}` : j === 0 ? 'Examen aujourd’hui' : 'Date d’examen passée'}
             >
               {j > 0 ? <CountUp value={j} format={(n) => `J-${n}`} /> : j === 0 ? 'Jour J' : 'Passé'}
             </Link>
@@ -117,7 +117,7 @@ export default function Home() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xl leading-tight font-black">{plan.finished ? 'Fini pour aujourd’hui !' : `Ma session du jour (~${remaining} min)`}</span>
-            <span className="mt-0.5 block text-sm font-bold opacity-90">
+            <span className="mt-0.5 block text-sm font-bold">
               {plan.finished
                 ? 'Objectif atteint, reviens demain.'
                 : [
@@ -132,7 +132,7 @@ export default function Home() {
           <Icon name="right" size={26} strokeWidth={3} className="transition group-hover:translate-x-1" />
         </span>
         <span className="mt-4 block">
-          <span className="mb-1.5 flex justify-between text-xs font-extrabold tracking-wide uppercase opacity-90">
+          <span className="mb-1.5 flex justify-between text-xs font-extrabold tracking-wide uppercase">
             <span>Objectif du jour</span>
             <span className="tabular-nums">
               {Math.round(Math.min(plan.doneMin, plan.goalMin))}/{plan.goalMin} min
@@ -156,7 +156,7 @@ export default function Home() {
               <p className="font-black">
                 Parcours {subject} <span className="font-bold text-muted">· {SUBJECT_NAMES[subject] ?? ''}</span>
               </p>
-              <p className="truncate text-sm text-muted">
+              <p className="line-clamp-2 text-sm text-muted">
                 {next ? `Prochaine leçon : ${next.lesson.title_fr || next.lesson.title}` : 'Parcours terminé, bravo !'}
               </p>
             </div>

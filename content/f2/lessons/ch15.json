@@ -251,15 +251,15 @@
             },
             {
               "qtype": "numeric",
-              "question": "Receivables rose by $15k and payables fell by $5k. Total working capital effect?",
-              "question_fr": "Créances +15 k$ et dettes -5 k$. Effet total sur le BFR ?",
+              "question": "Receivables rose by $15k and payables fell by $5k. Total effect on cash generated from operations?",
+              "question_fr": "Créances +15 k$ et dettes -5 k$. Effet total sur la trésorerie générée par l'exploitation ?",
               "answer": [
                 -20
               ],
               "tolerance": 0,
               "unit": "$k",
-              "explanation_en": "-15 - 5 = -20.",
-              "explanation_fr": "-15 - 5 = -20."
+              "explanation_en": "Both movements absorb cash: -15 - 5 = -20.",
+              "explanation_fr": "Les deux variations consomment de la trésorerie : -15 - 5 = -20."
             },
             {
               "qtype": "truefalse",

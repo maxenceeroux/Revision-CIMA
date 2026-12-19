@@ -92,7 +92,7 @@ export const LINES: Record<Character, Record<Situation, readonly Entry[]>> = {
     ],
     correct: [
       ['Juste. Je n’aurais pas dit mieux. Enfin, si, mais bon.', 'smug'],
-      ['Bien vu. Même ton futur comptable serait fier.', 'happy'],
+      ['Bien vu. Ton futur toi, diplômé du CIMA, te dit merci.', 'happy'],
       ['Correct. Je note, je note.', 'smug'],
       ['Pas mal du tout. Je suis presque impressionnée.', 'happy'],
     ],
@@ -110,7 +110,7 @@ export const LINES: Record<Character, Record<Situation, readonly Entry[]>> = {
       ['Pas celle-là. Débit et crédit adorent nous embrouiller.', 'eyeroll'],
     ],
     careless: [
-      ['Plus vite que ton ombre… et que ta réflexion. On relit ?', 'eyeroll'],
+      ['Plus vite que ton ombre… mais l’énoncé, lui, n’était pas pressé. On relit ?', 'eyeroll'],
       ['Celle-là était facile. Elle va se vexer, tu sais.', 'smug'],
       ['Doucement ! Même les questions faciles aiment être lues.', 'eyeroll'],
       ['Trop rapide ! Les chiffres ne vont pas s’envoler.', 'smug'],
@@ -165,7 +165,7 @@ const TIPS: Record<Character, readonly Entry[]> = {
   ],
   plume: [
     ['Astuce : un bilan qui ne s’équilibre pas, c’est rarement la faute du bilan.', 'smug'],
-    ['Rappel : une variance défavorable, ce n’est pas une opinion.', 'smug'],
+    ['Rappel : un écart défavorable, ce n’est pas une opinion.', 'smug'],
     ['Réponds à tout à l’examen. Une case vide, c’est zéro garanti.', 'smug'],
     ['Tes erreurs reviennent te voir exprès. Moi aussi, d’ailleurs.', 'smug'],
   ],

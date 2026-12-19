@@ -74,9 +74,9 @@
           "context_fr_md": "Une bougie se vend à 1 000 unités par mois à 20 $. Le prix passe à 22 $ et les ventes tombent à 850 unités.",
           "rows": [
             {
-              "label": "% change in quantity",
-              "label_fr": "Variation de la quantité",
-              "formula": "(850 - 1,000) / 1,000",
+              "label": "% fall in quantity",
+              "label_fr": "Baisse de la quantité",
+              "formula": "(1,000 - 850) / 1,000",
               "value": 15,
               "unit": "%",
               "explain_fr": "150 unités perdues sur 1 000 : 15 % (signe ignoré).",

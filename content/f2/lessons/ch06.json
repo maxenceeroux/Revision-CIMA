@@ -1011,8 +1011,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "360,000 - 300,000.",
-              "explanation_fr": "360 000 - 300 000."
+              "explanation_en": "360,000 - 300,000 = 60,000.",
+              "explanation_fr": "360 000 - 300 000 = 60 000."
             },
             {
               "qtype": "numeric",
@@ -1023,8 +1023,8 @@
               ],
               "tolerance": 0,
               "unit": "$",
-              "explanation_en": "150,000 + 60,000.",
-              "explanation_fr": "150 000 + 60 000."
+              "explanation_en": "150,000 + 60,000 = 210,000.",
+              "explanation_fr": "150 000 + 60 000 = 210 000."
             },
             {
               "qtype": "truefalse",

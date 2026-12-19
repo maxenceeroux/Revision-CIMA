@@ -523,7 +523,7 @@
     "explanation_en": "Cost = 4 people × 30% × 6 months × $4,000 = $28,800. This is a real cost of the project because the staff are taken from their own tasks.",
     "explanation_fr": "Coût = 4 personnes × 30 % × 6 mois × 4 000 $ = 28 800 $. C'est un vrai coût du projet car ces personnes sont détournées de leurs tâches.",
     "trap": "Compter 100 % du temps (96 000 $).",
-    "question_fr": "Quatre membres du service financier sont libérés de 30 % de leur temps normal pendant 6 mois pour travailler sur un projet. Chacun coûte $4,000 par mois en salaire à l'entreprise.\nQuel est le coût du temps de l'équipe affecté au projet ($) ?"
+    "question_fr": "Quatre membres du service financier sont libérés de 30 % de leur temps normal pendant 6 mois pour travailler sur un projet. Chacun coûte 4 000 $ par mois en salaire à l'entreprise.\nQuel est le coût du temps de l'équipe affecté au projet ($) ?"
   },
   {
     "id": "e2-ch11-019",
@@ -542,6 +542,6 @@
     "explanation_en": "Cost = 5 × 40% × 8 × $3,500 = 5 × 0.4 × 8 × 3,500 = $56,000.",
     "explanation_fr": "Coût = 5 × 40 % × 8 × 3 500 = 56 000 $.",
     "trap": "Oublier le taux d'affectation de 40 % (140 000 $).",
-    "question_fr": "Chacun des 5 membres d'une équipe projet consacre 40 % de son temps au projet pendant 8 mois. Le coût mensuel moyen par membre est de $3,500.\nQuel est le coût total du temps de l'équipe sur le projet ($) ?"
+    "question_fr": "Chacun des 5 membres d'une équipe projet consacre 40 % de son temps au projet pendant 8 mois. Le coût mensuel moyen par membre est de 3 500 $.\nQuel est le coût total du temps de l'équipe sur le projet ($) ?"
   }
 ]

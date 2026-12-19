@@ -78,7 +78,7 @@ export function buildMessage(t: Target, day: string): Payload {
     return {
       title: `📚 ${cards}`,
       body: pick([
-        `${name}c'est le bon moment pour les revoir, ta mémoire te dira merci.`,
+        `${name}c'est le bon moment pour ${due === 1 ? 'la' : 'les'} revoir, ta mémoire te dira merci.`,
         `${name}${goal} min de révision et tu restes dans le rythme.`,
       ], seed),
       url: '#/deck',
