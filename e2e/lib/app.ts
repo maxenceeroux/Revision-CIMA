@@ -128,8 +128,10 @@ export function mainNav(page: Page) {
 
 /** Attend l'accueil connecté (carte « Ma session du jour » / objectif). */
 export async function expectHome(page: Page): Promise<void> {
-  await expect(page.getByRole('heading', { level: 1 }).filter({ hasText: '👋' })).toBeVisible({ timeout: 30_000 })
-  await expect(page.getByText('Objectif du jour')).toBeVisible()
+  // accueil connecté : lien profil (avatar) + titre + carte de la session du jour
+  await expect(page.getByRole('link', { name: 'Mon profil' }).first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  await expect(page.getByText('Objectif du jour', { exact: false }).first()).toBeVisible()
 }
 
 export async function signIn(page: Page, a: Pick<Account, 'email' | 'password'>): Promise<void> {
