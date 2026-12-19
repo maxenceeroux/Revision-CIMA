@@ -104,14 +104,14 @@ export function Shell() {
         aria-label="Navigation principale"
         className="fixed inset-x-0 bottom-0 z-30 transform-gpu border-t-2 border-line bg-surface/95 pb-safe backdrop-blur-xl md:hidden"
       >
-        <ul className="mx-auto flex max-w-lg gap-0.5 px-1 pt-1.5 pb-1">
+        <ul className="mx-auto flex max-w-lg px-0.5 pt-1.5 pb-1">
           {bottom.map((n) => (
             <li key={n.to} className="min-w-0 flex-1">
               <NavLink
                 to={n.to}
                 end={n.to === '/'}
                 className={({ isActive }) =>
-                  `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-[11px] font-extrabold transition-colors ${
+                  `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-[10.5px] font-extrabold tracking-tight transition-colors ${
                     isActive ? HUES[n.hue].active : 'border-transparent text-muted'
                   }`
                 }

@@ -263,7 +263,7 @@ function Deck({ onRestart }: { onRestart: () => void }) {
   return (
     <div className="mx-auto flex h-dvh max-w-xl flex-col px-3 pb-safe pt-safe md:px-4">
       <header className="flex items-center gap-3 py-3">
-        <Link to="/" aria-label="Quitter la session" className="rounded-full p-2 text-muted hover:bg-surface-2">
+        <Link to="/" aria-label="Quitter la session" className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2">
           <Icon name="close" />
         </Link>
         <div className="flex-1">

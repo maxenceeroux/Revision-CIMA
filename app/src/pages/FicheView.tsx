@@ -46,14 +46,14 @@ export default function FicheView() {
       )}
       <nav className="mt-6 flex justify-between gap-3 text-sm" aria-label="Fiches voisines">
         {prev ? (
-          <Link to={`/fiches/${subject}/${prev.chapter}`} className="flex items-center gap-1 rounded-xl p-2 text-muted hover:bg-surface-2">
+          <Link to={`/fiches/${subject}/${prev.chapter}`} className="flex min-h-11 items-center gap-1 rounded-xl px-2 text-muted hover:bg-surface-2">
             <Icon name="left" size={18} /> Ch. {prev.chapter}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link to={`/fiches/${subject}/${next.chapter}`} className="flex items-center gap-1 rounded-xl p-2 text-muted hover:bg-surface-2">
+          <Link to={`/fiches/${subject}/${next.chapter}`} className="flex min-h-11 items-center gap-1 rounded-xl px-2 text-muted hover:bg-surface-2">
             Ch. {next.chapter} <Icon name="right" size={18} />
           </Link>
         )}
@@ -72,11 +72,11 @@ function FicheLangToggle({ lang, onChange }: { lang: QuestionLang; onChange: (l:
       aria-label="Afficher la fiche en français"
       title={fr ? 'Revenir à l’anglais' : 'Afficher en français'}
       onClick={() => onChange(fr ? 'en' : 'fr')}
-      className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold text-muted transition hover:border-accent"
+      className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold text-muted transition hover:border-accent"
     >
-      <span className={fr ? 'opacity-50' : 'text-fg'}>🇬🇧 EN</span>
+      <span className={fr ? '' : 'text-fg'}>🇬🇧 EN</span>
       <span aria-hidden="true" className="opacity-40">/</span>
-      <span className={fr ? 'text-accent' : 'opacity-50'}>🇫🇷 FR</span>
+      <span className={fr ? 'text-accent' : ''}>🇫🇷 FR</span>
     </button>
   )
 }

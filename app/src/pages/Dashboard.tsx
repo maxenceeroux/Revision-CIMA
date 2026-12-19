@@ -265,7 +265,7 @@ export default function Dashboard() {
             <ul className="mt-3 divide-y divide-line">
               {v.chapters.map((c) => (
                 <li key={c.chapter}>
-                  <Link to={deckLink(subject, { ch: String(c.chapter) })} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
+                  <Link to={deckLink(subject, { ch: String(c.chapter) })} className="-mx-2 flex min-h-11 items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
                     <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(c.chapter).padStart(2, '0')}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
@@ -501,7 +501,7 @@ function UnseenChapters({ subject, unseen, className }: { subject: string; unsee
         <ul className="mt-3 divide-y divide-line">
           {unseen.map((u) => (
             <li key={u.chapter}>
-              <Link to={deckLink(subject, { ch: String(u.chapter) })} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
+              <Link to={deckLink(subject, { ch: String(u.chapter) })} className="-mx-2 flex min-h-11 items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
                 <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-muted">{String(u.chapter).padStart(2, '0')}</span>
                 <ChapterTitle chapter={u.chapter} subject={subject} className="flex-1 break-words text-sm leading-snug [overflow-wrap:anywhere]" />
                 <span className="shrink-0 text-xs tabular-nums text-muted">
@@ -631,7 +631,7 @@ function Overview({ rows, value, onChange }: { rows: SubjectOverview[]; value: S
                   onClick={() => onChange(id)}
                   className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-surface-2 ${active ? 'bg-surface-2' : ''}`}
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl text-xs font-black text-white" style={{ backgroundColor: s.color }}>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl text-xs font-black text-white" style={{ backgroundColor: `color-mix(in srgb, ${s.color} 78%, black)` }}>
                     {id}
                   </span>
                   <div className="min-w-0 flex-1">

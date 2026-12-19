@@ -21,7 +21,7 @@ export default function Privacy() {
     <main className="min-h-full px-4 pb-safe pt-safe">
       <div className="mx-auto w-full max-w-2xl space-y-4 py-6 md:py-10">
         <header className="mb-2 flex items-start gap-3">
-          <button type="button" onClick={back} aria-label="Retour" className="-ml-2 rounded-full p-2 text-muted hover:bg-surface-2">
+          <button type="button" onClick={back} aria-label="Retour" className="-ml-2 grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2">
             <Icon name="left" />
           </button>
           <div className="min-w-0 flex-1">

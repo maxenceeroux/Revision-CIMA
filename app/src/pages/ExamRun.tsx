@@ -171,7 +171,7 @@ function Run({ exam, setExam }: { exam: RunningExam; setExam: (e: RunningExam) =
               type="button"
               onClick={() => toggleFlag()}
               aria-pressed={exam.flags[i]}
-              className={`flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-medium ${exam.flags[i] ? 'border-warn bg-warn-soft text-warn' : 'border-line text-muted hover:bg-surface-2'}`}
+              className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm font-medium ${exam.flags[i] ? 'border-warn bg-warn-soft text-warn' : 'border-line text-muted hover:bg-surface-2'}`}
             >
               <Icon name="flag" size={16} /> {exam.flags[i] ? 'Marquée' : 'Marquer pour revoir'}
             </button>

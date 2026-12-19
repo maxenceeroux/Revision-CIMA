@@ -317,7 +317,7 @@ function GuestProfile() {
           </Button>
         )}
         {enabled && <p className="mt-2 text-xs text-muted">Ta progression invitée sera importée dans ton compte.</p>}
-        <Link to="/confidentialite" className="mt-3 text-sm text-muted underline underline-offset-2 hover:text-fg">
+        <Link to="/confidentialite" className="mt-1 inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2 hover:text-fg">
           Confidentialité et données personnelles
         </Link>
       </Panel>
@@ -349,7 +349,7 @@ export default function Profile() {
         title="Profil"
         back="/"
         right={
-          <Link to="/reglages" aria-label="Réglages" className="rounded-full p-2 text-muted hover:bg-surface-2">
+          <Link to="/reglages" aria-label="Réglages" className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
@@ -393,7 +393,7 @@ export default function Profile() {
               <Icon name="user" size={18} />
               Déconnexion
             </Button>
-            <Link to="/confidentialite" className="mt-3 block text-center text-sm text-muted underline underline-offset-2 hover:text-fg">
+            <Link to="/confidentialite" className="mt-1 flex min-h-11 items-center justify-center text-sm text-muted underline underline-offset-2 hover:text-fg">
               Confidentialité et données personnelles
             </Link>
           </Panel>

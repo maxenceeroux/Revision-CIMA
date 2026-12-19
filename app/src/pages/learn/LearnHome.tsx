@@ -79,7 +79,7 @@ export default function LearnHome() {
               to={lessonPath(next)}
               className="mt-4 flex min-h-14 items-center gap-3 rounded-2xl bg-accent px-4 font-bold text-accent-fg transition active:scale-[0.99]"
             >
-              <span className="min-w-0 flex-1 truncate">
+              <span className="line-clamp-2 min-w-0 flex-1 leading-tight">
                 {resumed ? 'Reprendre' : done ? 'Continuer' : 'Commencer'} : {next.lesson.title_fr || next.lesson.title}
               </span>
               <Icon name="right" />
