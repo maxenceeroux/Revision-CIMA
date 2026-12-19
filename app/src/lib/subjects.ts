@@ -41,7 +41,7 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
     id: 'P2',
     name: 'P2 Advanced Management Accounting',
     nameFr: 'Comptabilité de gestion avancée',
-    color: '#2563eb',
+    color: '#c2410c',
     sections: {
       A: 'Managing the costs of creating value',
       B: 'Capital investment decision-making',

@@ -146,7 +146,7 @@ export const PathNodeView = forwardRef<
   return (
     <li style={{ transform: `translateX(${x}px)` }}>
       {locked ? (
-        <span className="flex cursor-not-allowed flex-col items-center opacity-80" aria-label={label} role="img">
+        <span className="flex cursor-not-allowed flex-col items-center" aria-label={label} role="img">
           {inner}
         </span>
       ) : (

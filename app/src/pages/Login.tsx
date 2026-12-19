@@ -119,7 +119,7 @@ function ForgotPassword({ initialEmail }: { initialEmail: string }) {
 
   return (
     <div className="text-center">
-      <button type="button" className="text-sm font-medium text-accent underline-offset-4 hover:underline" aria-expanded={open} aria-controls="forgot-panel" onClick={toggle}>
+      <button type="button" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-accent underline-offset-4 hover:underline" aria-expanded={open} aria-controls="forgot-panel" onClick={toggle}>
         Mot de passe oublié ?
       </button>
       {open && (
@@ -398,11 +398,9 @@ function LandingDuo() {
         size={96}
         onDone={() => setPlume(true)}
       />
-      {/* place réservée : la page ne saute pas quand Plume arrive */}
-      <div style={{ minHeight: 88 }}>
-        {plume && (
-          <MascotSays who="plume" side="right" pose="smug" size={88} text="Et moi, c’est Plume. Je surveille tes débits et tes crédits." />
-        )}
+      {/* Plume est là dès le début (pas de trou) ; sa bulle s'affiche et s'écrit quand Igloo a fini */}
+      <div className={plume ? '' : '[&_[data-testid=plume-bubble]]:invisible'}>
+        <MascotSays who="plume" side="right" pose="smug" size={88} speed={plume ? 24 : 1e9} text="Et moi, c’est Plume. Je surveille tes débits et tes crédits." />
       </div>
     </div>
   )

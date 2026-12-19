@@ -577,7 +577,9 @@ function Fact({ label, value }: { label: string; value: string }) {
 function Empty({ text, action }: { text: string; action?: { to: string; label: string; onClick?: () => void } }) {
   return (
     <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-5 text-center">
-      <Mascot who="igloo" pose="sleep" size={56} />
+      <span className="grid size-11 place-items-center rounded-2xl bg-surface-2 text-muted" aria-hidden="true">
+        <Icon name="cards" size={22} />
+      </span>
       <p className="text-sm text-muted">{text}</p>
       {action && (
         <Link to={action.to} onClick={action.onClick} className={buttonClass('primary', 'mt-1 min-h-11 px-4 text-sm')}>

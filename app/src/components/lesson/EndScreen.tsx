@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { motion } from 'motion/react'
 import { haptic } from '../../lib/haptics'
 import { streak } from '../../lib/stats'
@@ -7,7 +7,7 @@ import { Celebration } from '../fx/Celebration'
 import { Confetti as CanvasConfetti } from '../fx/Confetti'
 import { SPRING } from '../fx/springs'
 import { BigButton, Kbd, LIcon, useEnter } from './kit'
-import { MascotSays } from '../mascot'
+import { CHARACTER_INFO } from '../mascot'
 import type { MascotLine } from '../../lib/mascotLines'
 
 /** Confettis légers (canvas), masqués si mouvement réduit. */
@@ -49,7 +49,7 @@ export function EndScreen({
   useEnter(onContinue)
   const { attempts } = useData()
   const days = useMemo(() => streak(attempts), []) // eslint-disable-line react-hooks/exhaustive-deps
-  const msg = stars === 3 ? 'Sans faute, impressionnant !' : stars === 2 ? 'Très bien joué !' : 'Leçon terminée, c’est ça qui compte !'
+  const msg = stars === 3 ? 'Sans faute, impressionnant !' : stars === 2 ? 'Très bien joué !' : 'Tu l’as finie, c’est ça qui compte !'
   const answered = correct + wrong
   const accuracy = answered ? correct / answered : quizTotal ? quizCorrect / quizTotal : 1
   return (
@@ -103,21 +103,20 @@ export function EndScreen({
   )
 }
 
-/** Les répliques de fin, l'une après l'autre (la suivante arrive quand la précédente est dite). */
+/** Les répliques de fin, sans redessiner les mascottes (le duo est déjà en haut de l'écran). */
 function EndDialogue({ lines }: { lines: MascotLine[] }) {
-  const [n, setN] = useState(1)
   return (
-    <div className="w-full max-w-sm space-y-2 text-left">
-      {lines.slice(0, n).map((l, i) => (
-        <MascotSays
+    <div className="w-full max-w-sm space-y-2 text-left" aria-live="polite">
+      {lines.map((l, i) => (
+        <p
           key={l.who + i}
-          who={l.who}
-          text={l.text}
-          pose={l.pose}
-          size={52}
-          side={i % 2 ? 'right' : 'left'}
-          onDone={() => setN((k) => Math.max(k, i + 2))}
-        />
+          data-speaker={l.who}
+          className={`animate-pop rounded-2xl border bg-surface px-4 py-3 leading-snug text-fg shadow-[var(--shadow)] ${l.who === 'plume' ? 'border-violet/25' : 'border-line'}`}
+          style={{ animationDelay: `${i * 400}ms` }}
+        >
+          <span className={`mb-0.5 block text-xs font-black uppercase tracking-wide ${l.who === 'plume' ? 'text-violet' : 'text-accent'}`}>{CHARACTER_INFO[l.who].name}</span>
+          {l.text}
+        </p>
       ))}
     </div>
   )

@@ -201,7 +201,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     return (
       <Overlay>
         <EndScreen
-          title={pick(lang, lesson.title, lesson.title_fr)}
+          title={lesson.title_fr || lesson.title}
           stars={finished.stars}
           xp={finished.xp}
           quizCorrect={c.quizCorrect}

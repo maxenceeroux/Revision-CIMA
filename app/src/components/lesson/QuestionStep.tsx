@@ -159,16 +159,19 @@ export function QuestionStep({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...SPRING.bouncy, delay: 0.05 }}
-              className="mb-3 max-h-[45dvh] space-y-2 overflow-y-auto overscroll-contain"
+              className="mb-3 max-h-[45dvh] space-y-2 overflow-y-auto overscroll-contain [@media(max-height:720px)]:max-h-[22dvh]"
               role="status"
               aria-live="polite"
             >
               <div className="flex items-center gap-3">
+                {/* petit écran : la réplique nomme déjà la mascotte, on gagne la hauteur du dessin */}
+                <span className="shrink-0 [@media(max-height:720px)]:hidden">
                 <Mascot
                   who={said?.who ?? host}
                   pose={said?.pose ?? (result ? (combo >= 3 ? 'party' : 'happy') : pretest ? 'think' : 'sad')}
                   size={56}
                 />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className={`flex items-center gap-2 text-xl font-extrabold ${result ? 'text-ok' : pretest ? 'text-accent' : 'text-bad'}`}>
                     <motion.span
@@ -206,7 +209,7 @@ export function QuestionStep({
               {!test && expl && <Markdown className="text-[15px]">{expl}</Markdown>}
               {!test && other && (
                 <details className="text-sm text-muted">
-                  <summary className="cursor-pointer font-semibold">{fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}</summary>
+                  <summary className="cursor-pointer py-3 font-semibold">{fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}</summary>
                   <Markdown className="pt-1">{other}</Markdown>
                 </details>
               )}

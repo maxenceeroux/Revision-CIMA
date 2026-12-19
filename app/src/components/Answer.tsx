@@ -26,11 +26,11 @@ export function LangToggle({ card, lang, onChange }: { card: Card; lang: Questio
       aria-label="Afficher la question en français"
       title={fr ? 'Revenir à l’anglais' : 'Afficher en français'}
       onClick={() => onChange(fr ? 'en' : 'fr')}
-      className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold text-muted transition hover:border-accent"
+      className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold text-muted transition hover:border-accent"
     >
-      <span className={fr ? 'opacity-50' : 'text-fg'}>🇬🇧 EN</span>
+      <span className={fr ? '' : 'text-fg'}>🇬🇧 EN</span>
       <span aria-hidden="true" className="opacity-40">/</span>
-      <span className={fr ? 'text-accent' : 'opacity-50'}>🇫🇷 FR</span>
+      <span className={fr ? 'text-accent' : ''}>🇫🇷 FR</span>
     </button>
   )
 }
@@ -155,7 +155,7 @@ export function AnswerInput({
         } else if (reveal && isSel) {
           cls = 'border-bad bg-bad-soft'
           badge = 'bg-bad text-white dark:text-black'
-        } else if (reveal) cls = 'border-line bg-surface opacity-70'
+        } else if (reveal) cls = 'border-line bg-surface text-muted'
         return (
           <motion.button
             key={i}
@@ -209,7 +209,7 @@ export function Explanation({ card, lang = 'en' }: { card: Card; lang?: Question
       </div>
       {other.trim() && (
         <details className="group rounded-2xl bg-surface-2 px-4 py-2" lang={fr ? 'en' : 'fr'}>
-          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-semibold" lang="fr">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold" lang="fr">
             {fr ? 'Version anglaise (langue de l’examen)' : 'Aide en français'}
             <Icon name="right" size={18} className="transition group-open:rotate-90" />
           </summary>

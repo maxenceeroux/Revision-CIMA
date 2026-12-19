@@ -160,7 +160,7 @@ export function PasswordField({
           type="button"
           onClick={() => setShow((v) => !v)}
           aria-pressed={show}
-          className="absolute right-2 top-1/2 mt-0.75 -translate-y-1/2 rounded-xl px-3 py-2 text-sm font-medium text-accent hover:bg-surface-2"
+          className="absolute right-2 top-1/2 mt-0.75 -translate-y-1/2 flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-accent hover:bg-surface-2"
         >
           {show ? 'Masquer' : 'Afficher'}
         </button>

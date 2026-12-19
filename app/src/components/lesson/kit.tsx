@@ -115,7 +115,7 @@ export function BigButton({
 
 /** Petite pastille « clavier » visible seulement sur desktop. */
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="ml-1 hidden rounded-md border border-current/30 px-1.5 text-xs font-medium opacity-70 md:inline">{children}</kbd>
+  return <kbd className="ml-1 hidden rounded-md border border-current/30 px-1.5 text-xs font-medium md:inline">{children}</kbd>
 }
 
 /* ─── Bascule EN / FR de toute la leçon ───────────────────────────────────── */
@@ -129,11 +129,11 @@ export function LangSwitch({ lang, onChange }: { lang: QuestionLang; onChange: (
       aria-label="Afficher la leçon en français"
       title={fr ? 'Revenir à l’anglais (langue de l’examen)' : 'Afficher en français'}
       onClick={() => onChange(fr ? 'en' : 'fr')}
-      className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-muted transition hover:border-accent"
+      className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-muted transition hover:border-accent"
     >
-      <span className={fr ? 'opacity-50' : 'text-fg'}>EN</span>
+      <span className={fr ? '' : 'text-fg'}>EN</span>
       <span aria-hidden="true" className="opacity-40">/</span>
-      <span className={fr ? 'text-accent' : 'opacity-50'}>FR</span>
+      <span className={fr ? 'text-accent' : ''}>FR</span>
     </button>
   )
 }

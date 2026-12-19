@@ -28,7 +28,7 @@ export function Dialog({ open, onClose, title, children, wide = false }: { open:
         <div className="flex max-h-[90dvh] flex-col">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
             <h2 className="font-semibold">{title}</h2>
-            <button onClick={onClose} aria-label="Fermer" className="rounded-full p-2 text-muted hover:bg-surface-2">
+            <button onClick={onClose} aria-label="Fermer" className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2">
               <Icon name="close" size={20} />
             </button>
           </div>
