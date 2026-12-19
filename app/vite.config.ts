@@ -22,7 +22,7 @@ export default defineConfig(({ command }) => {
         strategies: 'injectManifest',
         srcDir: 'src',
         filename: 'sw.ts',
-        includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt'],
+        includeAssets: ['icon.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'robots.txt'],
         manifest: {
           name: 'Révision CIMA',
           short_name: 'Révi CIMA',
@@ -32,8 +32,8 @@ export default defineConfig(({ command }) => {
           scope: base,
           display: 'standalone',
           orientation: 'portrait',
-          background_color: '#0b0b12',
-          theme_color: '#4f46e5',
+          background_color: '#fff9f2',
+          theme_color: '#fff9f2',
           icons: [
             { src: 'pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
             { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
