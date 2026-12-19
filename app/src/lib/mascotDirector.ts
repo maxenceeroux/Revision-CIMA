@@ -120,9 +120,12 @@ export function reactionLine(r: Reaction, seed: number): MascotLine {
   return line(r.who, r.situation, seed)
 }
 
-/** Fin de leçon : Igloo félicite, puis Plume glisse sa pique (ou le seul coach choisi). */
-export function lessonEndLines(pref: CoachPref, o: { perfect: boolean; seed: number }): MascotLine[] {
-  const situation: Situation = o.perfect ? 'lessonEndPerfect' : 'lessonEnd'
+/**
+ * Fin de leçon : Igloo félicite, puis Plume glisse sa pique (ou le seul coach choisi).
+ * Leçon difficile (`struggled`, ex. moins de 50 % de réussite) : pas de pique, des mots doux.
+ */
+export function lessonEndLines(pref: CoachPref, o: { perfect: boolean; seed: number; struggled?: boolean }): MascotLine[] {
+  const situation: Situation = o.struggled ? 'lessonEndGentle' : o.perfect ? 'lessonEndPerfect' : 'lessonEnd'
   const cast: Character[] = pref === 'both' ? ['igloo', 'plume'] : [pref]
   return cast.map((who, k) => line(who, situation, o.seed + k))
 }

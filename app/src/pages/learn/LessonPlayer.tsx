@@ -207,7 +207,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
           continueLabel={fromSession ? 'Suite de ma session' : nextRef ? 'Leçon suivante' : 'Retour au parcours'}
           onContinue={() => navigate(fromSession ? '/apprendre/session' : nextRef ? lessonPath(nextRef) : subjectPath)}
           onBack={() => navigate(subjectPath)}
-          lines={lessonEndLines(coach, { perfect: finished.stars === 3, seed })}
+          lines={lessonEndLines(coach, { perfect: finished.stars === 3, seed, struggled: c.correct + c.wrong > 0 && c.correct / (c.correct + c.wrong) < 0.5 })}
         />
       </Overlay>
     )

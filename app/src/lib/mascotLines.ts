@@ -27,6 +27,7 @@ export type Situation =
   | 'reassure'
   | 'lessonEnd'
   | 'lessonEndPerfect'
+  | 'lessonEndGentle'
   | 'placementIntro'
   | 'placementPass'
   | 'placementFail'
@@ -73,6 +74,7 @@ export const LINES: Record<Character, Record<Situation, readonly Entry[]>> = {
       ['Bien joué, tu as fait du super travail !', 'party'],
     ],
     lessonEndPerfect: [['Zéro faute ! Quelle leçon, bravo !', 'party']],
+    lessonEndGentle: [['Leçon terminée, et c’est ça qui compte. On la reverra ensemble.', 'happy']],
     placementIntro: [['Tu connais déjà ce chapitre ? Montre-le et on passe à la suite !', 'think']],
     placementPass: [['Chapitre validé, bravo ! Tu peux passer à la suite.', 'party']],
     placementFail: [['Pas encore, et ce n’est rien : la leçon t’attend, on y va ensemble.', 'sad']],
@@ -123,6 +125,7 @@ export const LINES: Record<Character, Record<Situation, readonly Entry[]>> = {
       ['Bon. Je dois admettre que c’était propre.', 'smug'],
     ],
     lessonEndPerfect: [['Zéro faute. Rien à redire, et ça m’agace un peu.', 'smug']],
+    lessonEndGentle: [['Celle-là était coriace. Tu l’as finie quand même, chapeau.', 'happy']],
     placementIntro: [['Alors comme ça, tu connais déjà tout ? Prouve-le.', 'smug']],
     placementPass: [['Validé. D’accord, tu ne bluffais pas.', 'party']],
     placementFail: [['Presque ! On repasse par la leçon, c’est plus sûr.', 'idle']],

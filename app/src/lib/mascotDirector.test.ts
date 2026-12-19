@@ -122,6 +122,12 @@ describe('duos', () => {
     expect(l.map((x) => x.who)).toEqual(['igloo', 'plume'])
     expect(lessonEndLines('plume', { perfect: true, seed: 0 }).map((x) => x.who)).toEqual(['plume'])
   })
+  it('fin de leçon difficile : jamais de pique de Plume', () => {
+    const [, p] = lessonEndLines('both', { perfect: false, seed: 1, struggled: true })
+    expect(p.who).toBe('plume')
+    expect(p.pose).not.toBe('smug')
+    expect(p.pose).not.toBe('eyeroll')
+  })
   it('classement : Plume commente le rang, Igloo propose quoi faire', () => {
     const [a, b] = leaderboardLines('both', { rank: 2, total: 12, seed: 0 })
     expect(a.who).toBe('plume')
