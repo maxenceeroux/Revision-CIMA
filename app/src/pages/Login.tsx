@@ -21,9 +21,9 @@ const PERKS: { icon: IconName; hue: Hue; title: string; text: string }[] = [
 function TeaserVideo() {
   const base = import.meta.env.BASE_URL
   return (
-    <figure className="mx-auto w-full max-w-[300px]">
+    <figure className="mx-auto w-full max-w-xl">
       <video
-        className="aspect-[9/16] w-full rounded-3xl border-4 border-surface bg-black shadow-pop"
+        className="aspect-video w-full rounded-3xl border-4 border-surface bg-black shadow-pop"
         src={`${base}teaser.mp4`}
         poster={`${base}teaser-poster.jpg`}
         controls
