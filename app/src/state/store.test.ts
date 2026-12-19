@@ -216,3 +216,23 @@ describe('store : created_at borné par le serveur', () => {
     expect(m.attempts).toHaveLength(1)
   })
 })
+
+describe('store : réglage « Mon coach »', () => {
+  beforeEach(() => vi.restoreAllMocks())
+
+  it('vaut « les deux » par défaut, se règle et persiste', async () => {
+    const s = await freshStore()
+    expect(s.getSettings().coach).toBe('both')
+    s.updateSettings({ coach: 'plume' })
+    expect(s.getSettings().coach).toBe('plume')
+    expect(JSON.parse(storage.getItem('cima:v1:guest:settings')!).coach).toBe('plume')
+  })
+
+  it('fait partie des réglages synchronisés et rejette les valeurs inconnues', async () => {
+    const s = await freshStore()
+    expect(s.cleanSettings({ coach: 'igloo' })).toEqual({ coach: 'igloo' })
+    expect(s.cleanSettings({ coach: 'garfield' })).toEqual({})
+    s.updateSettings({ coach: 'igloo' })
+    expect(s.getSettings().updated_at).not.toBe('') // horodaté = envoyé à profiles.settings
+  })
+})

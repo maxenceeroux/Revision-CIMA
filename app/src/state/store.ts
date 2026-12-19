@@ -37,6 +37,7 @@ import type { Attempt, ExamRecord } from '../lib/stats'
 import type { LessonResult, ProgressMap } from '../lib/lessons'
 import type { Response } from '../lib/scoring'
 import { supabase } from '../lib/supabase'
+import { isCoachPref, type CoachPref } from '../lib/mascotDirector'
 import {
   attemptId,
   clearQueue,
@@ -709,12 +710,14 @@ export interface Settings {
   learnSubject: string | null
   /** Présentation déjà vue. */
   onboardingSeen: boolean
+  /** « Mon coach » : les deux mascottes (défaut), Igloo seul ou Plume seule. */
+  coach: CoachPref
   /** Horodatage des réglages synchronisés ('' = jamais modifiés : le compte fait foi). */
   updated_at: string
 }
 
 /** Réglages partagés entre appareils (profiles.settings). examDate a sa propre colonne. */
-const SYNCED_KEYS = ['confidence', 'sessionSize', 'questionLang', 'subject', 'learnSubject', 'onboardingSeen'] as const
+const SYNCED_KEYS = ['confidence', 'sessionSize', 'questionLang', 'subject', 'learnSubject', 'onboardingSeen', 'coach'] as const
 type SyncedKey = (typeof SYNCED_KEYS)[number]
 
 const DEFAULT_SETTINGS: Settings = {
@@ -726,6 +729,7 @@ const DEFAULT_SETTINGS: Settings = {
   subject: 'P2',
   learnSubject: null,
   onboardingSeen: false,
+  coach: 'both',
   updated_at: '',
 }
 
@@ -739,6 +743,7 @@ export function cleanSettings(src: Record<string, unknown>): Partial<Settings> {
   if (typeof src.subject === 'string' && SUBJECTS.includes(src.subject)) out.subject = src.subject
   if (src.learnSubject === null || (typeof src.learnSubject === 'string' && src.learnSubject.length <= 10)) out.learnSubject = src.learnSubject
   if (typeof src.onboardingSeen === 'boolean') out.onboardingSeen = src.onboardingSeen
+  if (isCoachPref(src.coach)) out.coach = src.coach
   if (typeof src.examDate === 'string' || src.examDate === null) out.examDate = src.examDate as string | null
   if (typeof src.examDateDirty === 'boolean') out.examDateDirty = src.examDateDirty
   if (typeof src.updated_at === 'string') out.updated_at = src.updated_at

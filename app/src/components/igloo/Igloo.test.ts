@@ -42,7 +42,7 @@ describe('IglooSays', () => {
     const text = 'Bonne réponse, bravo !'
     const html = renderToStaticMarkup(createElement(IglooSays, { text, pose: 'happy' }))
     expect(html).toContain('aria-live="polite"')
-    expect(html).toContain(`<span class="sr-only" aria-live="polite">${text}</span>`)
+    expect(html).toContain(`<span class="sr-only" aria-live="polite">Igloo : ${text}</span>`)
     expect(html).toContain('aria-label="Igloo, la mascotte, content, parle"')
   })
 
