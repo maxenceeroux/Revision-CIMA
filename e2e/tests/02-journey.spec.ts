@@ -624,6 +624,9 @@ test('9. Progrès, Classements (5 onglets), Profil (objectif → accueil sans re
   await expect(page.getByRole('heading', { name: 'Score de préparation' })).toBeVisible()
   const seen = page.locator('p', { hasText: /^Cartes vues$/ }).locator('xpath=preceding-sibling::p[1]')
   await expect(seen).toHaveText(/^\d+$/)
+  // compteur animé (CountUp) : attendre la valeur finale, stable
+  await expect.poll(async () => Number(await seen.innerText()), { timeout: 10_000 }).toBeGreaterThanOrEqual(5)
+  await page.waitForTimeout(1500)
   seenCards = await seen.innerText()
   expect(Number(seenCards)).toBeGreaterThanOrEqual(5)
   await checkOverflow(page, info, 'progrès')
@@ -655,6 +658,12 @@ test('9. Progrès, Classements (5 onglets), Profil (objectif → accueil sans re
   await expect(page.getByText(A.email)).toBeVisible() // seul l'intéressé voit son email
   await checkOverflow(page, info, 'profil')
   const xp = page.locator('dt', { hasText: 'XP total' }).locator('xpath=preceding-sibling::dd[1]')
+  // compteur animé (CountUp) : attendre une valeur stable avant de la retenir
+  await expect.poll(async () => {
+    const a = await xp.innerText()
+    await page.waitForTimeout(800)
+    return a === (await xp.innerText()) && Number(a.replace(/\D/g, '')) > 0
+  }, { timeout: 15_000 }).toBe(true)
   xpAfterActivity = await xp.innerText()
   expect(Number(xpAfterActivity.replace(/\D/g, ''))).toBeGreaterThan(0)
   await page.getByRole('button', { name: '30 minutes par jour' }).click()
