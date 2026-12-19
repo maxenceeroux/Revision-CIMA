@@ -442,6 +442,8 @@ function PlumeImpl({ pose = 'idle', size = 96, talking = false, mouth, className
   const reduce = useReducedMotion() ?? false
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const a = reduce ? still(anims(pose)) : anims(pose)
+  // Frozen eyeroll shows where the eyes end up (up), not where the roll starts.
+  if (reduce && pose === 'eyeroll') a.pupils = { x: 2, y: -44, transition: { duration: 0 } }
 
   const eyesOpen = pose !== 'happy' && pose !== 'party' && pose !== 'sleep'
   const lid = useBlink(eyesOpen && !reduce)

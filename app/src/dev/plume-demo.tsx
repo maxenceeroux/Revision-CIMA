@@ -188,7 +188,7 @@ function Duo() {
   )
 }
 
-type Scene = { who?: Character; pose: MascotPose; say?: string; pose2?: MascotPose }
+type Scene = { who?: Character; pose: MascotPose; say?: string; pose2?: MascotPose; duo?: boolean }
 
 declare global {
   interface Window {
@@ -209,7 +209,7 @@ function Stage() {
   }, [])
   const size = Number(params.get('size') ?? 300)
   const who = scene.who ?? 'plume'
-  const duo = params.has('duo')
+  const duo = scene.duo ?? params.has('duo')
   return (
     <MotionConfig reducedMotion="user">
       <div id="stage" className="grid h-screen w-screen place-items-center" style={{ background: '#F7F4EE' }}>
@@ -225,8 +225,8 @@ function Stage() {
           </motion.div>
         ) : duo ? (
           <div className="flex items-end" style={{ paddingTop: size * 0.08 }}>
-            <Mascot who="igloo" pose={scene.pose} size={size} />
-            <Mascot who="plume" pose={scene.pose2 ?? scene.pose} size={size} />
+            <Mascot who="igloo" pose={scene.pose} size={size * 0.66} />
+            <Mascot who="plume" pose={scene.pose2 ?? scene.pose} size={size * 0.66} className="-ml-4" />
           </div>
         ) : (
           <div style={{ paddingTop: size * 0.08 }}>
